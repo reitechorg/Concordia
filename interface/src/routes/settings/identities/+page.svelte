@@ -1,11 +1,17 @@
-<script>
+<script lang="ts">
 	import { listIdentities, saveIdentities } from '$lib/identityManagement';
+	import { getContext } from 'svelte';
 	import StyledButton from '../../../components/core/styledButton.svelte';
 	import ExportIcon from '../../../components/icons/ExportIcon.svelte';
 	import ImportIcon from '../../../components/icons/ImportIcon.svelte';
 	import PlusIcon from '../../../components/icons/PlusIcon.svelte';
 	import AddIdentityModal from './addIdentityModal.svelte';
 	import IdentityCard from './IdentityCard.svelte';
+
+	const settings: { title: string; description: string } = getContext('settings');
+
+	settings.title = 'Manage identities';
+	settings.description = 'Never share your identities with anyone.';
 
 	let open = $state(false);
 	let identities = $state(listIdentities());
@@ -56,7 +62,6 @@
 
 <AddIdentityModal bind:open />
 
-<h2 class="text-xl">Manage identities</h2>
 <div class="mb-6 flex items-center justify-between">
 	<p class="text-sm font-light">
 		Identities are your access keys used to login into Concordia servers. <br />

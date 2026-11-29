@@ -1,11 +1,13 @@
 <script lang="ts">
-	import { onMount } from "svelte";
-	import { serverList } from "../../../components/servers/getServers.svelte";
-	import ServerCard from "../../../components/settings/ServerCard.svelte";
-</script>
+	import { serverList } from '../../../components/servers/getServers.svelte';
+	import ServerCard from '../../../components/settings/ServerCard.svelte';
+	import { getContext } from 'svelte';
 
-<h2 class="text-xl">Manage servers</h2>
-<p class="mb-4 text-sm font-light">You can manage your server list here</p>
+	const settings: { title: string; description: string } = getContext('settings');
+
+	settings.title = 'Manage servers';
+	settings.description = 'You can manage your server list here';
+</script>
 
 <div class="flex flex-wrap gap-1.5">
 	{#each serverList.servers as server}
