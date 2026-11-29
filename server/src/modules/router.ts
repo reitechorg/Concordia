@@ -39,6 +39,8 @@ import ApiPollVote from '../routes/polls/vote.js';
 import ApiConfigAccess from '../routes/config/access.js';
 import { logError, logInfo, logWarn } from '../lib/logger.js';
 import Authenticate from '../middlewares/authenticate.js';
+import { fileURLToPath } from 'node:url';
+import path from 'node:path';
 
 export default async function runHTTPServer() {
 	const fastify = Fastify({
@@ -85,13 +87,24 @@ export default async function runHTTPServer() {
 	fastify.addHook('onRequest', OpenCheck);
 
 	// Register view
-	await fastify.register(fastifyView, {
-		engine: {
-			handlebars: Handlebars,
-		},
-		root: './src/templates',
-		production: !process.env.DEV,
-	});
+	if (process.env.DEV)
+		await fastify.register(fastifyView, {
+			engine: {
+				handlebars: Handlebars,
+			},
+			root: './src/templates',
+			production: !process.env.DEV,
+		});
+	else {
+		const seaRoot = path.dirname(fileURLToPath(import.meta.url));
+		await fastify.register(fastifyView, {
+			engine: {
+				handlebars: Handlebars,
+			},
+			root: path.join(seaRoot, 'src/templates'),
+			production: !process.env.DEV,
+		});
+	}
 
 	// Register multipart
 	fastify.register(Multipart, {

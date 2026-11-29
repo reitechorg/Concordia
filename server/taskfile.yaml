@@ -14,6 +14,12 @@ tasks:
             - pnpm exec prisma generate
             - |
                 sh -c '
+                rm -r ./build
+
+                mkdir -p build/src
+
+                cp -r ./src/templates ./build/src 
+
                 VERSION=$(node -p "require(\"./package.json\").version")
 
                 npx esbuild \
