@@ -1,8 +1,8 @@
 <script lang="ts">
 	import StyledButton from '../core/styledButton.svelte';
 	import CreateChannelModal from './createChannelModal.svelte';
-	import { deleteChannel as DeleteChannel } from '$lib/channels/deleteChannel';
-	import { hasPermission } from '$lib/permissions/hasPermission';
+	import { deleteChannel as DeleteChannel } from '#lib/channels/deleteChannel.js';
+	import { hasPermission } from '#lib/permissions/hasPermission.js';
 	import { Permissions } from '../../generated/enums';
 	let { server } = $props();
 
@@ -51,9 +51,7 @@
 	}} />
 
 {#if visible}
-	<div
-		class="absolute z-10 flex w-40 flex-col items-center gap-1 rounded bg-zinc-950 p-1"
-		style="top: {y}px; left: {x}px;">
+	<div class="absolute z-10 flex w-40 flex-col items-center gap-1 rounded bg-zinc-950 p-1" style="top: {y}px; left: {x}px;">
 		{#if hasPermission(Permissions.CHANNEL_CREATE)}
 			<StyledButton onclick={createChannel}>Add channel</StyledButton>
 		{/if}

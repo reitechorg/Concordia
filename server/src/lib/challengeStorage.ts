@@ -18,7 +18,7 @@ const deleteChallenge = (id: string) => {
 	challengeStrorage.delete(id);
 };
 
-export const setChallenge = (id: string, challengeData: ChallangeData["data"]) => {
+export const setChallenge = (id: string, challengeData: ChallangeData['data']) => {
 	const timeout = setTimeout(() => {
 		deleteChallenge(id);
 	}, 1000 * 60);
@@ -26,12 +26,12 @@ export const setChallenge = (id: string, challengeData: ChallangeData["data"]) =
 	challengeStrorage.set(id, { data: challengeData, timeout });
 };
 
-export const getChallenge = (id: string): ChallangeData["data"] | undefined => {
+export const getChallenge = (id: string): ChallangeData['data'] | undefined => {
 	const data = challengeStrorage.get(id);
 	return data?.data;
 };
 
-export const getAndDeleteChallenge = (id: string): ChallangeData["data"] | undefined => {
+export const getAndDeleteChallenge = (id: string): ChallangeData['data'] | undefined => {
 	const data = challengeStrorage.get(id);
 	deleteChallenge(id);
 	return data?.data;

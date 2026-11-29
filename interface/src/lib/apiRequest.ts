@@ -1,9 +1,4 @@
-export default async function apiRequest(
-	method: 'POST' | 'GET' | 'DELETE',
-	url: string,
-	body?: any,
-	token?: string,
-) {
+export default async function apiRequest(method: 'POST' | 'GET' | 'DELETE', url: string, body?: any, token?: string) {
 	if (method === 'DELETE') return apiDelete(url, token);
 
 	try {

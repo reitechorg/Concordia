@@ -7,11 +7,7 @@ export default async function ApiStatus(req: FastifyRequest, res: FastifyReply) 
 	let ServerData;
 
 	if (process.env.AUTO_UPDATE !== 'false')
-		ServerData = JSON.parse(
-			fs
-				.readFileSync(path.join(process.env.FILE_PATH!, 'server', '.serverdata.json'))
-				.toString(),
-		);
+		ServerData = JSON.parse(fs.readFileSync(path.join(process.env.FILE_PATH!, 'server', '.serverdata.json')).toString());
 
 	res.send({
 		version: ServerData?.version ?? 'not_supported',

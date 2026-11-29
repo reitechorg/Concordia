@@ -1,4 +1,4 @@
-import apiRequest from '$lib/apiRequest';
+import apiRequest from '#lib/apiRequest.js';
 import type { Server } from '../../types/LocalData';
 
 export async function createChannel(name: string, description: string, server: Server) {

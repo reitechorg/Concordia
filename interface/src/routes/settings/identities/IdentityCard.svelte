@@ -1,9 +1,8 @@
 <script lang="ts">
-	import { goto } from '$app/navigation';
-	import { deleteIdentity, getIdentity, setIdentityPicture } from '$lib/identityManagement';
+	import { deleteIdentity, getIdentity, setIdentityPicture } from '#lib/identityManagement.js';
 	import StyledButton from '../../../components/core/styledButton.svelte';
 	import EditIcon from '../../../components/icons/EditIcon.svelte';
-	import { serverList } from '../../../components/guilds/getServers.svelte';
+	import { serverList } from '../../../components/servers/getServers.svelte';
 	import type { RsaIdentity } from '../../../types/RsaIdentity';
 
 	type Props = {
@@ -13,9 +12,7 @@
 	let deleted = $state(false);
 
 	const { identity }: Props = $props();
-	const serverCount = serverList.servers.filter(
-		server => server.identityId === identity.id,
-	).length;
+	const serverCount = serverList.servers.filter(server => server.identityId === identity.id).length;
 
 	let loading = $state(false);
 	const deleteIdentityHandler = async () => {
@@ -53,13 +50,9 @@
 			<div class="relative aspect-square h-20 overflow-hidden rounded">
 				<label for={`pfp-${identity.id}`}>
 					{#if identity.user.profilePictureUrl != null}
-						<img
-							src={identity.user.profilePictureUrl}
-							class="h-20 w-full object-cover"
-							alt="" />
+						<img src={identity.user.profilePictureUrl} class="h-20 w-full object-cover" alt="" />
 					{:else}
-						<div
-							class="flex h-full w-full items-center justify-center rounded bg-purple-700 text-4xl font-bold">
+						<div class="flex h-full w-full items-center justify-center rounded bg-purple-700 text-4xl font-bold">
 							{identity.user.username.slice(0, 2)}
 						</div>
 					{/if}
@@ -103,8 +96,7 @@
 		</div>
 		<div class="flex flex-col justify-end">
 			{#if serverCount === 0}
-				<StyledButton {loading} dangerous onclick={deleteIdentityHandler}
-					>Delete identity</StyledButton>
+				<StyledButton {loading} dangerous onclick={deleteIdentityHandler}>Delete identity</StyledButton>
 			{:else}
 				<p class="text-neutral-400">Can't delete identity with servers</p>
 			{/if}

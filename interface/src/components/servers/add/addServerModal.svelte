@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { autoFocus } from '$lib/use/autoFocus.svelte';
-	import { validateUrl } from '$lib/validators';
+	import { autoFocus } from '#lib/use/autoFocus.svelte.js';
+	import { validateUrl } from '#lib/validators.js';
 	import { openJoinServerPage } from '../../../routes/servers/join/joinController.svelte';
 	import Modal from '../../core/modal.svelte';
 	import StyledButton from '../../core/styledButton.svelte';

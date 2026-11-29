@@ -1,28 +1,28 @@
 <script lang="ts">
-	import apiRequest from "$lib/apiRequest";
-	import { debounce } from "$lib/debounce";
-	import Modal from "../../core/modal.svelte";
-	import { serverList } from "../getServers.svelte";
+	import apiRequest from '#lib/apiRequest.js';
+	import { debounce } from '#lib/debounce.js';
+	import Modal from '../../core/modal.svelte';
+	import { serverList } from '../getServers.svelte';
 
 	let { open = $bindable(false) } = $props();
 	let serverFound = $state(false);
 
 	let server = $state({
-		iconUrl: "",
-		name: "",
-		description: "",
+		iconUrl: '',
+		name: '',
+		description: '',
 	});
 
 	let formData = $state({
-		serverURL: "",
-		username: "",
-		password: "",
+		serverURL: '',
+		username: '',
+		password: '',
 	});
 
 	const closeForm = () => {
-		formData.username = "";
-		formData.password = "";
-		formData.serverURL = "";
+		formData.username = '';
+		formData.password = '';
+		formData.serverURL = '';
 		open = false;
 		window.location.href = `/servers/${serverId}`;
 	};
@@ -32,9 +32,9 @@
 	const fetchServerData = async (url: string) => {
 		try {
 			const serverData = await fetch(`${url}/status`, {
-				method: "GET",
+				method: 'GET',
 				headers: {
-					Accept: "*/*",
+					Accept: '*/*',
 				},
 			});
 
@@ -48,7 +48,7 @@
 			server.name = data.name;
 			server.description = data.description;
 		} catch (e) {
-			console.error("Server not found at URL:", url);
+			console.error('Server not found at URL:', url);
 			serverFound = false;
 		}
 	};
@@ -56,13 +56,14 @@
 	const fetchServerDataDebounce = debounce(fetchServerData, 300);
 
 	$effect(() => {
-		if (formData.serverURL.length > 7 && (formData.serverURL.startsWith("https://") || formData.serverURL.startsWith("http://"))) fetchServerDataDebounce(formData.serverURL);
+		if (formData.serverURL.length > 7 && (formData.serverURL.startsWith('https://') || formData.serverURL.startsWith('http://')))
+			fetchServerDataDebounce(formData.serverURL);
 	});
 
 	const handleLogin = async () => {
 		if (!serverFound) return;
 
-		const data = await apiRequest("POST", `${formData.serverURL}/login`, {
+		const data = await apiRequest('POST', `${formData.serverURL}/login`, {
 			username: formData.username,
 			password: formData.password,
 		});
@@ -72,7 +73,7 @@
 		serverList.servers.push({
 			id: serverId,
 			name: server.name,
-			iconUrl: server.iconUrl ?? "",
+			iconUrl: server.iconUrl ?? '',
 			serverUrl: formData.serverURL,
 			username: formData.username,
 			token: data.token,
@@ -88,18 +89,18 @@
 
 	const handleRegister = async () => {
 		if (!serverFound) return;
-		const data = await apiRequest("POST", `${formData.serverURL}/register`, {
+		const data = await apiRequest('POST', `${formData.serverURL}/register`, {
 			username: formData.username,
 			password: formData.password,
 		});
 
 		if (!data) return; // TODO add error handler
-		if (serverList.servers.find((server) => server.serverUrl === formData.serverURL)) return;
+		if (serverList.servers.find(server => server.serverUrl === formData.serverURL)) return;
 
 		serverList.servers.push({
 			id: serverId,
 			name: server.name,
-			iconUrl: server.iconUrl ?? "",
+			iconUrl: server.iconUrl ?? '',
 			serverUrl: formData.serverURL,
 			username: formData.username,
 			token: data.token,

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { listIdentities, saveIdentities } from '$lib/identityManagement';
+	import { listIdentities, saveIdentities } from '#lib/identityManagement.js';
 	import { getContext } from 'svelte';
 	import StyledButton from '../../../components/core/styledButton.svelte';
 	import ExportIcon from '../../../components/icons/ExportIcon.svelte';
@@ -77,7 +77,8 @@
 				<div class="mr-2 h-6 w-6">
 					<ImportIcon />
 				</div>
-				Import identities</StyledButton>
+				Import identities
+			</StyledButton>
 		</div>
 		<div class="max-w-42">
 			<StyledButton
@@ -87,7 +88,8 @@
 				<div class="mr-2 h-6 w-6">
 					<ExportIcon />
 				</div>
-				Export identities</StyledButton>
+				Export identities
+			</StyledButton>
 		</div>
 	</div>
 </div>
@@ -98,9 +100,7 @@
 	{:else}
 		<p class="text-center">No identities found</p>
 	{/each}
-	<button
-		onclick={createIdentity}
-		class="flex cursor-pointer items-center justify-center gap-2 rounded bg-zinc-900 p-2">
+	<button onclick={createIdentity} class="flex cursor-pointer items-center justify-center gap-2 rounded bg-zinc-900 p-2">
 		<div class="mb-0.5 h-5 w-5">
 			<PlusIcon />
 		</div>

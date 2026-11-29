@@ -18,7 +18,7 @@
 		</p>
 	</button>
 {:else}
-	<div class="flex flex-col h-full w-full justify-center align-center">
+	<div class="align-center flex h-full w-full flex-col justify-center">
 		<h1 class="text-center font-semibold">No channels found</h1>
 	</div>
 {/each}

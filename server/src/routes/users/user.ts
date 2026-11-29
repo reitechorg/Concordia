@@ -23,9 +23,7 @@ export async function ApiUpdateUser(req: RequestWithUser, res: FastifyReply) {
 			id: req.user!.id,
 		},
 		data: {
-			profileUrl: Buffer.from(
-				profileUrl.includes('base64') ? await compressBase64Image(profileUrl) : profileUrl,
-			),
+			profileUrl: Buffer.from(profileUrl.includes('base64') ? await compressBase64Image(profileUrl) : profileUrl),
 		},
 	});
 
@@ -33,19 +31,12 @@ export async function ApiUpdateUser(req: RequestWithUser, res: FastifyReply) {
 	// console.log((await compressBase64Image(profileUrl)).length);
 
 	const updatedUser = req.user;
-	updatedUser!.profileUrl = Buffer.from(
-		profileUrl.includes('base64') ? await compressBase64Image(profileUrl) : profileUrl,
-	);
+	updatedUser!.profileUrl = Buffer.from(profileUrl.includes('base64') ? await compressBase64Image(profileUrl) : profileUrl);
 
 	return res.send({ status: 200, data: updatedUser });
 }
 
-async function compressBase64Image(
-	base64: string,
-	quality = 75,
-	maxWidth = 500,
-	maxHeight = 500,
-): Promise<string> {
+async function compressBase64Image(base64: string, quality = 75, maxWidth = 500, maxHeight = 500): Promise<string> {
 	// Remove data URI prefix if present
 	const cleanBase64 = base64.replace(/^data:image\/\w+;base64,/, '');
 

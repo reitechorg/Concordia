@@ -1,14 +1,14 @@
 <script lang="ts">
-	import { clickOutside } from '$lib/use/clickOutside.svelte';
+	import { clickOutside } from '#lib/use/clickOutside.svelte.js';
 	import Settings from '../../../components/icons/SettingsIcon.svelte';
 	import Leave from '../../../components/icons/LeaveIcon.svelte';
-	import logoutFromServer from '$lib/logoutFromServer';
+	import logoutFromServer from '#lib/logoutFromServer.js';
 	import { goto } from '$app/navigation';
 	import IconButton from '../../../components/core/iconButton.svelte';
-	import { hasPermission } from '$lib/permissions/hasPermission';
+	import { hasPermission } from '#lib/permissions/hasPermission.js';
 	import { Permissions } from '../../../generated/enums';
 	import PfpIcon from '../../../components/icons/PfpIcon.svelte';
-	import { sendPfpUpdate } from '$lib/pfp/sendPfpUpdate';
+	import { sendPfpUpdate } from '#lib/pfp/sendPfpUpdate.js';
 
 	const { closeServerEdit, server } = $props();
 
@@ -52,9 +52,7 @@
 	];
 </script>
 
-<div
-	class="absolute top-9 left-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rotate-45 transform bg-[#161616]">
-</div>
+<div class="absolute top-9 left-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rotate-45 transform bg-[#161616]"></div>
 <div
 	class="absolute top-9 left-1/2 flex w-52 -translate-x-1/2 flex-col gap-1 rounded-lg bg-[#161616] p-1 text-sm"
 	use:clickOutside={() => {

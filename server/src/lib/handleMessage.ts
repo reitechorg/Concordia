@@ -6,10 +6,7 @@ export async function incomingMessage(msg: Buffer, socket: WebSocket) {
 	if (text === 'ping') return socket.send('pong');
 }
 
-export function UpdateConnections(
-	type: 'newMessage' | 'newAttachment' | 'newChannel' | 'deletedChannel',
-	data: any,
-) {
+export function UpdateConnections(type: 'newMessage' | 'newAttachment' | 'newChannel' | 'deletedChannel', data: any) {
 	connections.forEach(connection => {
 		connection.send(
 			JSON.stringify({
