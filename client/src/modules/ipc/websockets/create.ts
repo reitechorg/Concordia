@@ -1,5 +1,5 @@
 import { BrowserWindow, net } from 'electron';
-import { logError, logInfo } from '../../utils/logger.js';
+import { logError, logInfo } from '../../../utils/logger.js';
 
 export var websockets: {
 	server: string;

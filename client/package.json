@@ -42,15 +42,8 @@
 			"dist/main.js",
 			"dist/preload.js",
 			{
-				"from": "dist/ipc",
-				"to": "dist/ipc",
-				"filter": [
-					"**/*"
-				]
-			},
-			{
-				"from": "dist/updates",
-				"to": "dist/updates",
+				"from": "dist/modules",
+				"to": "dist/modules",
 				"filter": [
 					"**/*"
 				]

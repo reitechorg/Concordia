@@ -22,7 +22,7 @@ RUN pnpm install --frozen-lockfile
 RUN pnpm prisma generate
 
 USER        container
-ENV         USER=container HOME=/home/container
+ENV         USER=container HOME=/home/container DISABLE_AUTO_UPDATE=true
 
 
 CMD [ "/bin/ash", "/entrypoint.sh" ]

@@ -1,4 +1,4 @@
-import storage from '../../utils/storage.js';
+import storage from '../../../utils/storage.js';
 
 export function GetPublicRSA(keyId: string) {
 	// Save pub and private keys

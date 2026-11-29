@@ -1,5 +1,5 @@
 import crypto from 'node:crypto';
-import storage from '../../utils/storage.js';
+import storage from '../../../utils/storage.js';
 
 export function ExportRSA(identities: any[], password: string) {
 	const algorithm = 'aes-256-gcm';

@@ -8,24 +8,11 @@ declare const __APP_VERSION__: string | undefined;
 const VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : 'v0.0.0';
 
 const updateHandler = async () => {
+	if (process.env.DISABLE_AUTO_UPDATE) return;
+
 	logInfo(`[Updater] Detected server version ${VERSION}`);
 
 	if (VERSION === 'v0.0.0') return logWarn('[Updater] Dev mode, ignoring updates');
-
-	// const ServerData = JSON.parse(
-	// 	fs.readFileSync(path.join(process.env.FILE_PATH!, 'server', '.serverdata.json')).toString(),
-	// );
-	// const today = new Date();
-	// if (!(today.getTime() > Number.parseInt(ServerData.lastUpdate) + 86400000)) {
-	// 	return logInfo(`[Updater] Skipping check for update, last check less than 24 hours ago`);
-	// }
-	// Update last check date
-	// ServerData.lastUpdate = today.getTime().toString();
-
-	// fs.writeFileSync(
-	// 	path.join(process.env.FILE_PATH!, 'server', '.serverdata.json'),
-	// 	JSON.stringify(ServerData),
-	// );
 
 	// Get latest release version from GitHub
 	const data = await fetch('https://api.github.com/repos/reitechorg/Concordia/releases');

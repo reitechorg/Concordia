@@ -1,14 +1,14 @@
-import { app, BrowserWindow, ipcMain, net, protocol, shell } from 'electron';
-import path, { join, dirname } from 'node:path';
+import { app, BrowserWindow, net, protocol, shell } from 'electron';
+import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { isDev } from './utils/is-dev.js';
 import url from 'node:url';
 import fs from 'node:fs';
-import { RegisterIPC } from './ipc/ipc.js';
+import { RegisterIPC } from './modules/ipc/ipc.js';
 import { logWarn } from './utils/logger.js';
-import OpenDeeplink from './ipc/deeplink/open.js';
-import { initUpdates } from './updates/updater.js';
-const PORT = 3000;
+import OpenDeeplink from './modules/ipc/deeplink/open.js';
+import { initUpdates } from './modules/updater.js';
+import { InitTray } from './modules/tray.js';
 
 function spaPathToFilePath(path: string): string {
 	if (path === '' || path === '/') {
@@ -59,6 +59,7 @@ if (!appLock) {
 
 		win = createWindow();
 
+		InitTray(win, app);
 		initUpdates(win);
 	});
 
@@ -106,6 +107,12 @@ const createWindow = () => {
 	}
 
 	RegisterIPC(win);
+
+	win.on('close', event => {
+		event.preventDefault(); // prevent from closing the window
+
+		win.hide();
+	});
 
 	win.webContents.setWindowOpenHandler(({ url }) => {
 		// Open the URL in the user's default browser

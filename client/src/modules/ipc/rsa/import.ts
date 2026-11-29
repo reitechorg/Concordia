@@ -1,5 +1,5 @@
 import crypto from 'node:crypto';
-import storage from '../../utils/storage.js';
+import storage from '../../../utils/storage.js';
 
 export function ImportRSA(content: string, password: string) {
 	const data = Buffer.from(content, 'base64');
