@@ -35,7 +35,6 @@ async function register(serverUrl: string, identity: RsaIdentity) {
 			username: identity.user.username,
 			profileUrl: identity.user.profilePictureUrl,
 		});
-		console.log(data);
 
 		return data;
 	} catch (e) {

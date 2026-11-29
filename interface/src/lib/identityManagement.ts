@@ -41,8 +41,6 @@ export function listIdentities() {
 
 export function getIdentity(identityId: string) {
 	const identities = listIdentities();
-	console.log(identities);
-
 	const identity = identities.find(identity => identity.id === identityId);
 	return identity;
 }

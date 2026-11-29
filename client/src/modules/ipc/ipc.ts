@@ -7,6 +7,7 @@ import CreateWebSocket from './websockets/create.js';
 import CloseAllWebSockets from './websockets/close.js';
 import { ExportRSA } from './rsa/export.js';
 import { ImportRSA } from './rsa/import.js';
+import { ShowNotification, ShowNotificationIfNotFocused } from '../notifications.js';
 
 export function RegisterIPC(win: BrowserWindow) {
 	// RSA
@@ -41,5 +42,14 @@ export function RegisterIPC(win: BrowserWindow) {
 
 	ipcMain.on('ws:closeAll', _event => {
 		return CloseAllWebSockets();
+	});
+
+	// notifications
+	ipcMain.on('notifications:notify', (_event, title: string, body: string) => {
+		return ShowNotificationIfNotFocused(title, body);
+	});
+
+	ipcMain.on('notifications:forceNotify', (_event, title: string, body: string) => {
+		return ShowNotification(title, body);
 	});
 }

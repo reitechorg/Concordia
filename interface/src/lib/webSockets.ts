@@ -38,12 +38,20 @@ const handleWebsocketMessage = async (data: WebsocketMessage) => {
 				if (activeChannel.channelId === data.data.message.channelId) {
 					logInfo('[WS] Got new message');
 					pushMessage(data.data.message);
+					window.notifications.notify(
+						`Message from ${data.data.message.author?.name ?? 'Unknown'}`,
+						data.data.message.text ?? '---',
+					);
 				}
 				break;
 			case 'newAttachment':
 				if (activeChannel.channelId === data.data.message.channelId) {
 					logInfo('[WS] Got new message');
 					pushMessage(data.data.message);
+					window.notifications.notify(
+						`Message from ${data.data.message.author?.name ?? 'Unknown'}`,
+						data.data.message.text ?? '---',
+					);
 				}
 				break;
 			case 'newChannel':

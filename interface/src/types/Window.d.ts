@@ -26,5 +26,10 @@ declare global {
 			available: (callback: () => void) => void;
 			install: () => boolean;
 		};
+
+		notifications: {
+			notify: (title: string, body: string) => void;
+			forceNotify: (title: string, body: string) => void;
+		};
 	}
 }
