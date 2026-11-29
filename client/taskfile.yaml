@@ -35,7 +35,7 @@ tasks:
     await-port:
         internal: true
         cmds:
-            - pnpm tsx ./src/scripts/await-port.js
+            - pnpm tsx ./src/scripts/await-port.ts
 
     check:
         cmds:

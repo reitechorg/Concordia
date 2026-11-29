@@ -3,7 +3,7 @@
 	import { deleteIdentity, getIdentity, setIdentityPicture } from '$lib/identityManagement';
 	import StyledButton from '../../../components/core/styledButton.svelte';
 	import EditIcon from '../../../components/icons/EditIcon.svelte';
-	import { serverList } from '../../../components/servers/getServers.svelte';
+	import { serverList } from '../../../components/guilds/getServers.svelte';
 	import type { RsaIdentity } from '../../../types/RsaIdentity';
 
 	type Props = {

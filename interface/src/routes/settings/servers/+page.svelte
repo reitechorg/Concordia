@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { serverList } from '../../../components/servers/getServers.svelte';
+	import { serverList } from '../../../components/guilds/getServers.svelte';
 	import ServerCard from '../../../components/settings/ServerCard.svelte';
 	import { getContext } from 'svelte';
 

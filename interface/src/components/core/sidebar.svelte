@@ -1,8 +1,8 @@
 <script lang="ts">
 	import Settings from '../settings/settings.svelte';
-	import AddServer from '../servers/add/addServer.svelte';
-	import { serverList } from '../servers/getServers.svelte';
-	import ServerWidget from '../servers/ServerWidget.svelte';
+	import AddServer from '../guilds/add/addServer.svelte';
+	import { serverList } from '../guilds/getServers.svelte';
+	import ServerWidget from '../guilds/ServerWidget.svelte';
 	import UpdateIndicator from '../update/UpdateIndicator.svelte';
 </script>
 

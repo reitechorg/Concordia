@@ -1,4 +1,4 @@
-import { serverList } from '../components/servers/getServers.svelte';
+import { serverList } from '../components/guilds/getServers.svelte';
 import {
 	activeChannel,
 	activeServer,

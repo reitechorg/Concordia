@@ -3,7 +3,7 @@
 	import { registerUpdateCheckerEffect } from '$lib/updater.svelte';
 	import initWebSockets from '$lib/webSockets';
 	import { onMount } from 'svelte';
-	import { initServerListStorage } from '../components/servers/getServers.svelte';
+	import { initServerListStorage } from '../components/guilds/getServers.svelte';
 	import initTray from '$lib/tray';
 
 	// import { getCurrentWindow } from "@tauri-apps/api/window";
