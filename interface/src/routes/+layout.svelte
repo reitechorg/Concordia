@@ -2,8 +2,9 @@
 	import { initDeepLinks } from '$lib/deepLink';
 	import { registerUpdateCheckerEffect } from '$lib/updater.svelte';
 	import initWebSockets from '$lib/webSockets';
-	import { initServerListStorage } from '../components/servers/getServers.svelte';
+	import { initServerListStorage } from '../components/guilds/getServers.svelte';
 	import Toast from '../components/toasts/toast.svelte';
+
 
 	const unlisten = async () => {
 		window.ws.closeAll();

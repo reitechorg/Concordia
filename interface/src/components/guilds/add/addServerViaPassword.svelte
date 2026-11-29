@@ -78,6 +78,7 @@
 			token: data.token,
 			channels: data?.channels ?? [],
 			identityId: 'password',
+			identity: null,
 		});
 
 		serverList.servers = serverList.servers; // Trigger reactivity
@@ -104,6 +105,7 @@
 			token: data.token,
 			channels: data?.channels ?? [],
 			identityId: 'password',
+			identity: null,
 		});
 
 		serverList.servers = serverList.servers; // Trigger reactivity

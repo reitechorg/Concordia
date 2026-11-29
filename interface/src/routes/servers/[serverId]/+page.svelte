@@ -3,14 +3,14 @@
 	import type { Message } from '../../../../../core/types/Message';
 	import { getChannels } from './serverCache';
 	import ChatWindow from '../../../components/chat/chatWindow.svelte';
-	import ChannelList from '../../../components/server/channelList.svelte';
+	import ChannelList from '../../../components/guild/channelList.svelte';
 	import { goto } from '$app/navigation';
-	import { serverList } from '../../../components/servers/getServers.svelte';
+	import { serverList } from '../../../components/guilds/getServers.svelte';
 	import { page } from '$app/state';
 	import MessageBox from '../../../components/chat/messageBox.svelte';
 	import { activeChannel, channels, messages } from '../../../components/store.svelte';
 	import ServerActions from './ServerActions.svelte';
-	import ContextMenu from '../../../components/server/channelContextMenu.svelte';
+	import ContextMenu from '../../../components/guild/channelContextMenu.svelte';
 	import { activeServer } from '../../../components/store.svelte';
 	import UserCard from '../../../components/core/UserCard.svelte';
 	import { user as permUser } from '$lib/permissions/hasPermission';
@@ -30,7 +30,9 @@
 	const servers: Server[] = serverList.servers;
 
 	$effect(() => {
-		getData(parseInt(page.params.serverId));
+		const serverId = page.params.serverId;
+		if (serverId === undefined) return;
+		getData(parseInt(serverId));
 	});
 
 	async function getData(serverId: number) {

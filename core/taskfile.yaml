@@ -1,6 +1,6 @@
 version: '3'
 
 tasks:
-    install:
+    check:
         cmds:
-            - pnpm install
+            - pnpm tsc --noEmit

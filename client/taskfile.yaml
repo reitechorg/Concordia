@@ -21,12 +21,12 @@ tasks:
     build:
         deps: [ts-build]
         cmds:
-            - npx electron-builder build
+            - pnpm electron-builder build
 
     publish:
         deps: [ts-build]
         cmds:
-            - npx electron-builder --publish always
+            - pnpm electron-builder --publish always
 
     install:
         cmds:
@@ -35,4 +35,8 @@ tasks:
     await-port:
         internal: true
         cmds:
-            - node ./scripts/await-port.js
+            - pnpm tsx ./src/scripts/await-port.ts
+
+    check:
+        cmds:
+            - pnpm tsc --noEmit

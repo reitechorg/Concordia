@@ -7,6 +7,11 @@ on:
             - main
         paths:
             - 'server/**'
+            - 'package.json'
+            - 'pnpm-lock.yaml'
+            - 'pnpm-workspace.yaml'
+            - '.dockerignore'
+            - '.github/workflows/server-helkor-deploy.yml'
 
 jobs:
     build:
@@ -29,7 +34,7 @@ jobs:
             - name: Build and push Docker image
               uses: docker/build-push-action@v4
               with:
-                  context: ./server/
+                  context: .
                   file: ./server/deploy/helkor/Dockerfile
                   platforms: linux/amd64,linux/arm64
                   push: true

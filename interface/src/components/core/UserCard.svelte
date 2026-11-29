@@ -2,7 +2,7 @@
 	import { activeServer } from '../store.svelte';
 	import { listIdentities } from '$lib/identityManagement';
 	import type { Server } from '../../types/LocalData';
-	import { serverList } from '../servers/getServers.svelte';
+	import { serverList } from '../guilds/getServers.svelte';
 
 	let user: null | { username: string; description: string; profileUrl: null | string } =
 		$state(null);

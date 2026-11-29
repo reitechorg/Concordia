@@ -1,6 +1,6 @@
 const port = 1420;
 
-async function checkPort(port) {
+async function checkPort(port: number) {
 	try {
 		const response = await fetch(`http://localhost:${port}/`, {
 			method: 'GET',
@@ -12,13 +12,13 @@ async function checkPort(port) {
 	}
 }
 
-async function delay(ms) {
+async function delay(ms: number) {
 	return new Promise(resolve => setTimeout(resolve, ms));
 }
 
 async function main() {
 	do {
-		console.log(`Waiting for server to start on port ${port}...`)
+		console.log(`Waiting for server to start on port ${port}...`);
 		const isPortOpen = await checkPort(port);
 		if (isPortOpen) {
 			console.log(`Server detected on port ${port}`);

@@ -1,0 +1,11 @@
+packages:
+    - client
+    - core
+    - interface
+    - server
+allowBuilds:
+  '@prisma/engines': true
+  electron-winstaller: true
+  electron: true
+  esbuild: true
+  prisma: true

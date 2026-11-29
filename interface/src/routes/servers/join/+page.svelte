@@ -3,7 +3,7 @@
 	import { getIdentity, listIdentities } from '$lib/identityManagement';
 	import loginRSA from '$lib/loginRSA';
 	import { createWebsocket } from '$lib/webSockets';
-	import { serverList } from '../../../components/servers/getServers.svelte';
+	import { serverList } from '../../../components/guilds/getServers.svelte';
 	import { joinData } from './joinController.svelte';
 
 	const identities = listIdentities();
@@ -45,7 +45,7 @@
 
 		const clearUrl = server.serverUrl.replace('http://', 'ws://').replace('https://', 'wss://');
 
-		createWebsocket(clearUrl);
+		createWebsocket(clearUrl, server.token);
 
 		// Redirect to the server
 		goto(`/servers/${serverId}`, {

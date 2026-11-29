@@ -1,0 +1,13 @@
+.git
+**/node_modules
+**/.task
+**/.env
+**/.DS_Store
+
+client/dist
+interface/.svelte-kit
+
+server/build
+server/files
+server/src/generated
+server/.serverdata.json

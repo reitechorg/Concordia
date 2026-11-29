@@ -48,7 +48,7 @@ export default async function fileUpload(
 	let files: L_File[] = [];
 	// Process all files
 	await Promise.all(
-		data.map(async file => {
+		data.files.map(async (file: any) => {
 			console.log(file.mimetype);
 			// Make sure filetype is accepted
 			if (options?.acceptTypes && !options.acceptTypes.includes(file.mimetype))
