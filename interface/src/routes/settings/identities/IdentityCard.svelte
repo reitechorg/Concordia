@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { deleteIdentity, getIdentity, setIdentityPicture } from '#lib/identityManagement.js';
+	import type { RsaIdentity } from '@concordia/core/schema/rsaIdentitySchema';
 	import StyledButton from '../../../components/core/styledButton.svelte';
 	import EditIcon from '../../../components/icons/EditIcon.svelte';
 	import { serverList } from '../../../components/servers/getServers.svelte';
-	import type { RsaIdentity } from '../../../types/RsaIdentity';
 
 	type Props = {
 		identity: RsaIdentity;
@@ -12,7 +12,9 @@
 	let deleted = $state(false);
 
 	const { identity }: Props = $props();
-	const serverCount = serverList.servers.filter(server => server.identityId === identity.id).length;
+	const serverCount = serverList.servers.filter(
+		server => server.identityId === identity.id,
+	).length;
 
 	let loading = $state(false);
 	const deleteIdentityHandler = async () => {
@@ -26,8 +28,17 @@
 		deleted = getIdentity(identity.id) === undefined;
 	};
 
-	function change(event: any, id: string) {
-		const file = event.target.files[0];
+	function change(
+		event: Event & {
+			currentTarget: EventTarget & HTMLInputElement;
+		},
+		id: string,
+	) {
+		const target = event.target as HTMLInputElement;
+		const files = target.files;
+		if (!files) return;
+		const [file] = files;
+		if (!file) return;
 
 		var fileReader = new FileReader();
 
@@ -50,15 +61,19 @@
 			<div class="relative aspect-square h-20 overflow-hidden rounded">
 				<label for={`pfp-${identity.id}`}>
 					{#if identity.user.profilePictureUrl != null}
-						<img src={identity.user.profilePictureUrl} class="h-20 w-full object-cover" alt="" />
+						<img
+							src={identity.user.profilePictureUrl}
+							class="h-20 w-full object-cover"
+							alt="" />
 					{:else}
-						<div class="flex h-full w-full items-center justify-center rounded bg-purple-700 text-4xl font-bold">
+						<div
+							class="flex h-full w-full items-center justify-center rounded bg-purple-700 text-4xl font-bold">
 							{identity.user.username.slice(0, 2)}
 						</div>
 					{/if}
 				</label>
 				<input
-					onchange={_e => change(_e, identity.id)}
+					onchange={e => change(e, identity.id)}
 					id={`pfp-${identity.id}`}
 					name={`pfp-${identity.id}`}
 					type="file"
@@ -96,7 +111,8 @@
 		</div>
 		<div class="flex flex-col justify-end">
 			{#if serverCount === 0}
-				<StyledButton {loading} dangerous onclick={deleteIdentityHandler}>Delete identity</StyledButton>
+				<StyledButton {loading} dangerous onclick={deleteIdentityHandler}
+					>Delete identity</StyledButton>
 			{:else}
 				<p class="text-neutral-400">Can't delete identity with servers</p>
 			{/if}

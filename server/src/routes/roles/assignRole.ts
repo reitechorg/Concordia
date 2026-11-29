@@ -31,7 +31,7 @@ export default async function ApiAssignRole(req: RequestWithUser, res: FastifyRe
 		logInfo(`[AssignRole] Assigned role ${roleId}`);
 
 		res.status(200).send(role);
-	} catch (e) {
+	} catch {
 		return res.status(500).send({ error: `Error assigning role ${roleId}` });
 	}
 }

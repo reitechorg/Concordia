@@ -9,13 +9,13 @@
 	let username = $state('');
 	let description = $state('');
 
-	const createIdentityHandler = async (e: SubmitEvent) => {
+	const createIdentityHandler = (e: SubmitEvent) => {
 		e.preventDefault();
 		if (loading) return;
 		loading = true;
 
 		// Create identity
-		const identity = await createIdentity({
+		const identity = createIdentity({
 			username: username,
 			description: description,
 		});
@@ -36,10 +36,20 @@
 	<h1 class="mb-2 text-xl font-bold">Add an identity</h1>
 	<form class="flex flex-col" onsubmit={createIdentityHandler}>
 		<label for="name">Username</label>
-		<input type="text" bind:value={username} class="rounded" placeholder="CookieLover723" id="name" />
+		<input
+			type="text"
+			bind:value={username}
+			class="rounded"
+			placeholder="CookieLover723"
+			id="name" />
 
 		<label for="desc">Description</label>
-		<input type="text" bind:value={description} class="rounded" placeholder="A simple description" id="desc" />
+		<input
+			type="text"
+			bind:value={description}
+			class="rounded"
+			placeholder="A simple description"
+			id="desc" />
 		<div class="mt-2"></div>
 		<StyledButton type="submit" {loading}>Create identity</StyledButton>
 	</form>

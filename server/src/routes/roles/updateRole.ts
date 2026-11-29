@@ -14,7 +14,8 @@ export default async function ApiUpdateRoles(req: RequestWithUser, res: FastifyR
 		title?: string;
 		permissions: [];
 	};
-	if (!roleId || roleId == ':roleId' || !req.body) return res.status(400).send('Malformed request');
+	if (!roleId || roleId == ':roleId' || !req.body)
+		return res.status(400).send('Malformed request');
 
 	try {
 		const role = await db.role.update({
@@ -33,7 +34,7 @@ export default async function ApiUpdateRoles(req: RequestWithUser, res: FastifyR
 		logInfo(`[UpdateRole] Updated role ${role.title}`);
 
 		res.status(200).send(role);
-	} catch (e) {
+	} catch {
 		return res.status(500).send({ error: 'Error updating role' });
 	}
 }

@@ -21,7 +21,7 @@ export default async function ApiDeleteRole(req: RequestWithUser, res: FastifyRe
 		logInfo(`[DeleteRole] Deleted role ${roleId}`);
 
 		res.status(200).send('Deleted role');
-	} catch (e) {
+	} catch {
 		return res.status(500).send({ error: 'Error deleting role' });
 	}
 }

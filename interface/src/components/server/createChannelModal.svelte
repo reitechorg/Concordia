@@ -8,8 +8,8 @@
 	let name = $state('');
 	let description = $state('');
 
-	function create() {
-		if (name.length > 0) createChannel(name, description, server);
+	async function create() {
+		if (name.length > 0) await createChannel(name, description, server);
 		open = false;
 		name = '';
 		description = '';

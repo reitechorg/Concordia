@@ -13,7 +13,7 @@
 			if (!toast) {
 				throw new Error('Failed to show toast');
 			}
-			showToast(toast);
+			void showToast(toast);
 		}
 	});
 
@@ -26,7 +26,10 @@
 		visible = false;
 	}
 
-	function notificationTransition(node: HTMLElement, params: { delay?: number; duration?: number }) {
+	function notificationTransition(
+		node: HTMLElement,
+		params: { delay?: number; duration?: number },
+	) {
 		return {
 			depay: params.delay || 0,
 			duration: params.duration || 400,
@@ -41,7 +44,12 @@
 		transition:notificationTransition={{ delay: 0, duration: 150 }}
 		class="absolute top-2 right-2 z-10 h-20 w-72 transition-all duration-200">
 		<div class="absolute flex w-full items-center gap-2 rounded bg-zinc-950 p-2">
-			<div class="rounded {toast.level === 'INFO' ? 'bg-green-600' : toast.level === 'WARN' ? 'bg-yellow-600' : 'bg-red-600'} p-2">
+			<div
+				class="rounded {toast.level === 'INFO'
+					? 'bg-green-600'
+					: toast.level === 'WARN'
+						? 'bg-yellow-600'
+						: 'bg-red-600'} p-2">
 				<div class="h-6 w-6">
 					<toast.icon />
 				</div>

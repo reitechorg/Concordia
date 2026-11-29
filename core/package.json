@@ -14,5 +14,9 @@
 	},
 	"devDependencies": {
 		"typescript": "^7.0.2"
+	},
+	"exports": {
+		"./schema/*": "./schema/*.ts",
+		"./types/*": "./types/*.ts"
 	}
 }

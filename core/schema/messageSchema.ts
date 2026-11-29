@@ -1,16 +1,19 @@
 import { z } from 'zod';
 import { idSchema } from './idSchema';
-import { shortProfileSchema } from './shortProfileSchema';
+import { memberSchema } from './memberSchema';
+import { dateSchema } from './dateSchema';
+import { fileSchema } from './fileSchema';
 
 export const messageSchema = z.object({
 	id: idSchema,
 	text: z.string().optional(),
+	files: fileSchema,
 	authorId: idSchema,
 	channelId: idSchema,
-	createdAt: z.date(),
-	updatedAt: z.date(),
+	createdAt: dateSchema,
+	updatedAt: dateSchema,
 
-	author: shortProfileSchema.optional(),
+	author: memberSchema.optional(),
 });
 
 export type Message = z.infer<typeof messageSchema>;

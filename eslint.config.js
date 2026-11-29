@@ -17,8 +17,19 @@ export default tseslint.config(
 	},
 
 	js.configs.recommended,
-
 	...tseslint.configs.recommendedTypeChecked,
+	{
+		rules: {
+			'@typescript-eslint/no-explicit-any': 'warn',
+			'@typescript-eslint/no-unused-vars': [
+				'error',
+				{
+					argsIgnorePattern: '^_',
+					varsIgnorePattern: '^_',
+				},
+			],
+		},
+	},
 	{
 		languageOptions: {
 			parserOptions: {
@@ -34,6 +45,11 @@ export default tseslint.config(
 
 	// Svelte frontend
 	...svelte.configs.recommended,
+	{
+		rules: {
+			'svelte/no-navigation-without-resolve': 'off',
+		},
+	},
 	{
 		files: ['interface/**'],
 		languageOptions: { globals: globals.browser },

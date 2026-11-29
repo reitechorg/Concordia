@@ -9,7 +9,7 @@ function parseMysqlConnectionString(conn: string) {
 
 	const regexp = /\/\/([^:/?#]+)(?::(.+))?@([^:/?#]+)(?::(\d+))?\/([^/?#]+)/;
 
-	const data = regexp.exec(conn);
+	const data = regexp.exec(normalized);
 
 	if (!data) throw new Error('Invalid DATABASE_URL!');
 
@@ -64,7 +64,9 @@ function convertBytesToStrings(obj: any): any {
 	}
 
 	if (typeof obj === 'object') {
-		return Object.fromEntries(Object.entries(obj).map(([key, value]) => [key, convertBytesToStrings(value)]));
+		return Object.fromEntries(
+			Object.entries(obj).map(([key, value]) => [key, convertBytesToStrings(value)]),
+		);
 	}
 
 	return obj;

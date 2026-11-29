@@ -1,4 +1,4 @@
-import { FastifyReply, FastifyRequest } from 'fastify';
+import { FastifyReply } from 'fastify';
 import { randomString } from './randomString.js';
 import fs from 'node:fs';
 import db from '../modules/database.js';
@@ -6,7 +6,14 @@ import { RequestWithUser } from '../types/RequestWithUser.js';
 import path from 'node:path';
 import { logWarn } from './logger.js';
 
-const acceptTypes = ['image/jpeg', 'image/png', 'image/webp', 'application/json', 'text/plain', 'text/x-shellscript'];
+const acceptTypes = [
+	'image/jpeg',
+	'image/png',
+	'image/webp',
+	'application/json',
+	'text/plain',
+	'text/x-shellscript',
+];
 
 type Options = {
 	savePath?: string;
@@ -24,22 +31,28 @@ type L_File = {
 	path: string;
 };
 
-export default async function fileUpload(req: RequestWithUser, res: FastifyReply, options?: Options) {
+export default async function fileUpload(
+	req: RequestWithUser,
+	res: FastifyReply,
+	options?: Options,
+) {
 	// Validate server has a location path or an override was given
-	if (!process.env.FILE_PATH && !options?.savePath) return res.status(500).send("This server doesn't have a location to store files!");
+	if (!process.env.FILE_PATH && !options?.savePath)
+		return res.status(500).send("This server doesn't have a location to store files!");
 
 	// Get the files
 	const data = await req.saveRequestFiles();
 
 	// Make sure we got a files
 	if (!data) return [];
-	let files: L_File[] = [];
+	const files: L_File[] = [];
 	// Process all files
 	await Promise.all(
-		data.files.map(async (file: any) => {
+		data.files.map(async file => {
 			console.log(file.mimetype);
 			// Make sure filetype is accepted
-			if (options?.acceptTypes && !options.acceptTypes.includes(file.mimetype)) return errorUnsuported(res, file.mimetype); // Check for overriden types
+			if (options?.acceptTypes && !options.acceptTypes.includes(file.mimetype))
+				return errorUnsuported(res, file.mimetype); // Check for overriden types
 
 			if (!acceptTypes.includes(file.mimetype)) return errorUnsuported(res, file.mimetype); // Check for safe types
 
@@ -66,7 +79,7 @@ export default async function fileUpload(req: RequestWithUser, res: FastifyReply
 				});
 
 			// Genereta a filename
-			let fileName = randomString(32, true); // Create a name
+			const fileName = randomString(32, true); // Create a name
 
 			// Create a path
 			let generatedPath = makePath(options, fileName, type);
@@ -109,5 +122,7 @@ export default async function fileUpload(req: RequestWithUser, res: FastifyReply
 }
 
 const makePath = (options: Options | undefined, fileName: string, type: string | undefined) => {
-	return options?.savePath ? `${options.savePath}/${fileName}${type}` : path.join(process.env.FILE_PATH!, 'upload', `${fileName}${type}`);
+	return options?.savePath
+		? `${options.savePath}/${fileName}${type}`
+		: path.join(process.env.FILE_PATH!, 'upload', `${fileName}${type}`);
 };

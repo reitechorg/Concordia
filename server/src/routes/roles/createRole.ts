@@ -29,7 +29,7 @@ export default async function ApiCreateRoles(req: RequestWithUser, res: FastifyR
 		logInfo(`[CreateRole] Created role ${role.title}`);
 
 		res.status(200).send(role);
-	} catch (e) {
+	} catch {
 		return res.status(500).send({ error: 'Error creating role' });
 	}
 }

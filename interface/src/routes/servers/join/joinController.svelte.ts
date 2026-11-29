@@ -1,6 +1,7 @@
 import { goto } from '$app/navigation';
 import { getServerStatus } from '#lib/getServerStatus.js';
 import type { ServerStatus } from '../../../types/ServerStatus';
+import { SvelteURL } from 'svelte/reactivity';
 
 type JoinData = {
 	url: string | undefined;
@@ -14,8 +15,8 @@ export const joinData = $state<JoinData>({
 
 export async function openJoinServerPage(url: string) {
 	try {
-		new URL(url);
-	} catch (e) {
+		new SvelteURL(url);
+	} catch {
 		console.error('Invalid server url');
 		return;
 	}
@@ -30,5 +31,5 @@ export async function openJoinServerPage(url: string) {
 	joinData.url = url;
 	joinData.serverStatus = serverData;
 
-	goto('/servers/join');
+	await goto('/servers/join');
 }

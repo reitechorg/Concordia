@@ -1,5 +1,5 @@
 import apiRequest from '#lib/apiRequest.js';
-import type { Server } from '../../types/LocalData';
+import type { Server } from '@concordia/core/schema/serverSchema';
 
 export async function createChannel(name: string, description: string, server: Server) {
 	await apiRequest(

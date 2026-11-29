@@ -31,7 +31,7 @@ export default async function ApiUnassignRole(req: RequestWithUser, res: Fastify
 		logInfo(`[UnassignRole] Unassigned role ${roleId}`);
 
 		res.status(200).send(role);
-	} catch (e) {
+	} catch {
 		return res.status(500).send({ error: `Error unassigning role ${roleId}` });
 	}
 }

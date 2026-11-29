@@ -8,17 +8,20 @@ if (process.env.DEV) {
 }
 
 // Load icon
-loadServerIcon();
+void loadServerIcon();
 
 // Start API server
-runHTTPServer();
+void runHTTPServer();
 
 // Start update handler
-if (process.env.AUTO_UPDATE !== 'false' && (process.env.SERVER_UUID === undefined || process.env.SERVER_UUID === null)) {
-	updateHandler();
+if (
+	process.env.AUTO_UPDATE !== 'false' &&
+	(process.env.SERVER_UUID === undefined || process.env.SERVER_UUID === null)
+) {
+	void updateHandler();
 	setInterval(
 		() => {
-			updateHandler();
+			void updateHandler();
 		},
 		1000 * 60 * 60 * 25,
 	); // 25 hours

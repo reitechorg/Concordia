@@ -1,6 +1,5 @@
 import { logInfo } from '../src/lib/logger.js';
 import db from '../src/modules/database.js';
-import chalk from 'chalk';
 
 const createChannel = async () => {
 	if (!process.env.ADMIN_PASSWORD) {
@@ -20,4 +19,4 @@ const createChannel = async () => {
 	process.exit();
 };
 
-createChannel();
+void createChannel();

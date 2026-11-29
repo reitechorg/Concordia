@@ -1,4 +1,3 @@
-import type { KeyObject } from 'crypto';
 import type { RsaIdentity } from './RsaIdentity';
 
 declare global {

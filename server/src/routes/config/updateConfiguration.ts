@@ -2,7 +2,6 @@ import { FastifyReply } from 'fastify';
 import { RequestWithUser } from '../../types/RequestWithUser.js';
 import hasPermission from '../../lib/hasPermission.js';
 import fs from 'node:fs';
-import { exec } from 'node:child_process';
 import ApiConfig from './configuration.js';
 
 type Config = {
@@ -16,11 +15,19 @@ type Config = {
 
 export default async function ApiUpdateConfig(req: RequestWithUser, res: FastifyReply) {
 	// Validate user permission
-	if (!hasPermission(req.user!, 'SERVER_UPDATE')) return res.status(403).send('You do not have permission to access this resource.');
+	if (!hasPermission(req.user!, 'SERVER_UPDATE'))
+		return res.status(403).send('You do not have permission to access this resource.');
 
 	const config = req.body as Config;
 
-	if (!config.name || !config.description || !config.logEvents || !config.open || !config.url || !config.filePath)
+	if (
+		!config.name ||
+		!config.description ||
+		!config.logEvents ||
+		!config.open ||
+		!config.url ||
+		!config.filePath
+	)
 		return res.status(400).send('Missing required fields');
 
 	// Update server config
@@ -43,5 +50,5 @@ FILE_PATH=${config.filePath}`,
 	process.env.URL = config.url;
 	process.env.FILE_PATH = config.filePath;
 
-	ApiConfig(req, res);
+	await ApiConfig(req, res);
 }

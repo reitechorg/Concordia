@@ -5,7 +5,6 @@
 	import Modal from '../../core/modal.svelte';
 	import StyledButton from '../../core/styledButton.svelte';
 	import ChevronRight from '../../icons/ChevronRight.svelte';
-	import { serverList } from '../getServers.svelte';
 
 	let { open = $bindable(false) } = $props();
 	let serverFound = $state(false);
@@ -19,14 +18,6 @@
 	let serverUrl = $state('');
 	let errorMessage = $state<string | true>(true);
 	let loading = $state(false);
-
-	const closeForm = () => {
-		serverUrl = '';
-		open = false;
-		window.location.href = `/servers/${serverId}`;
-	};
-
-	const serverId = serverList.servers.length;
 
 	const fetchServerData = async (url: string) => {
 		try {
@@ -47,7 +38,7 @@
 			server.iconUrl = data.iconUrl;
 			server.name = data.name;
 			server.description = data.description;
-		} catch (e) {
+		} catch {
 			console.error('Server not found at URL:', url);
 			serverFound = false;
 		}
@@ -68,7 +59,7 @@
 				errorMessage = 'Server not found at URL';
 				return;
 			}
-		} catch (e) {
+		} catch {
 			errorMessage = 'Could not connect to server';
 			serverFound = false;
 		} finally {
@@ -76,7 +67,7 @@
 		}
 
 		if (!serverFound) return;
-		openJoinServerPage(serverUrl);
+		await openJoinServerPage(serverUrl);
 		closeDialog();
 	};
 

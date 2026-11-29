@@ -47,7 +47,7 @@
 			server.iconUrl = data.iconUrl;
 			server.name = data.name;
 			server.description = data.description;
-		} catch (e) {
+		} catch {
 			console.error('Server not found at URL:', url);
 			serverFound = false;
 		}
@@ -56,7 +56,10 @@
 	const fetchServerDataDebounce = debounce(fetchServerData, 300);
 
 	$effect(() => {
-		if (formData.serverURL.length > 7 && (formData.serverURL.startsWith('https://') || formData.serverURL.startsWith('http://')))
+		if (
+			formData.serverURL.length > 7 &&
+			(formData.serverURL.startsWith('https://') || formData.serverURL.startsWith('http://'))
+		)
 			fetchServerDataDebounce(formData.serverURL);
 	});
 
@@ -135,7 +138,10 @@
 		</div>
 		<form>
 			<label>Server URL:</label>
-			<input type="text" bind:value={formData.serverURL} placeholder="https://ca.example.com" />
+			<input
+				type="text"
+				bind:value={formData.serverURL}
+				placeholder="https://ca.example.com" />
 
 			<label>Username:</label>
 			<input type="text" bind:value={formData.username} placeholder="ACoolName!" />

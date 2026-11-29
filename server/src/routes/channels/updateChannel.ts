@@ -1,6 +1,6 @@
 import { FastifyReply } from 'fastify';
 import db from '../../modules/database.js';
-import { Permission, Permissions, PermissionState } from '../../generated/client.js';
+import { Permission, Permissions } from '../../generated/client.js';
 import { RequestWithUser, SafeUser } from '../../types/RequestWithUser.js';
 import hasPermission from '../../lib/hasPermission.js';
 import { logInfo } from '../../lib/logger.js';
@@ -8,7 +8,7 @@ import { logInfo } from '../../lib/logger.js';
 export default async function ApiUpdateChannel(req: RequestWithUser, res: FastifyReply) {
 	const { channelId } = req.params as { channelId: string };
 
-	const { title, description, permissions } = req.body as {
+	const { title, description } = req.body as {
 		title?: string;
 		description?: string;
 		permissions: Permission[];
@@ -30,7 +30,7 @@ export default async function ApiUpdateChannel(req: RequestWithUser, res: Fastif
 					data: { description },
 				});
 			}
-		} catch (e) {
+		} catch {
 			return res.status(500).send({ error: 'Error updating channel' });
 		}
 	} else {

@@ -1,9 +1,22 @@
-export default async function apiRequest(method: 'POST' | 'GET' | 'DELETE', url: string, body?: any, token?: string) {
-	if (method === 'DELETE') return apiDelete(url, token);
+import { HttpMethod } from '@concordia/core/schema/httpMethodSchema';
+
+export default async function apiRequest(
+	method: HttpMethod.DELETE,
+	url: string,
+	body?: unknown,
+	token?: string,
+): Promise<boolean>;
+export default async function apiRequest<TResponse = unknown>(
+	method: HttpMethod,
+	url: string,
+	body?: unknown,
+	token?: string,
+): Promise<TResponse | boolean> {
+	if (method === HttpMethod.DELETE) return apiDelete(url, token);
 
 	try {
 		const response = await fetch(url, {
-			method: method,
+			method,
 			headers: {
 				'Content-Type': 'application/json',
 				'authorization': token ?? '',
@@ -13,10 +26,11 @@ export default async function apiRequest(method: 'POST' | 'GET' | 'DELETE', url:
 
 		if (response.status !== 200) return false;
 
-		const data = await response.json();
+		const data = (await response.json()) as TResponse;
 		return data;
 	} catch (e) {
 		console.error('Error in apiRequest', e);
+		return false;
 	}
 }
 
@@ -34,5 +48,6 @@ async function apiDelete(url: string, token?: string) {
 		return true;
 	} catch (e) {
 		console.error('Error in apiRequest', e);
+		return false;
 	}
 }

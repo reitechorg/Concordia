@@ -1,6 +1,6 @@
 <script lang="ts">
 	import logoutFromServer from '#lib/logoutFromServer.js';
-	import type { Server } from '../../types/LocalData';
+	import type { Server } from '@concordia/core/schema/serverSchema';
 
 	type Props = {
 		server: Server;
@@ -11,9 +11,13 @@
 
 <div class="flex w-38 flex-col items-center justify-between rounded-lg bg-zinc-900 p-1.5 px-3">
 	{#if server.iconUrl}
-		<img src={server.iconUrl} alt="Server Icon" class="mb-2 h-20 w-20 rounded-lg object-cover" />
+		<img
+			src={server.iconUrl}
+			alt="Server Icon"
+			class="mb-2 h-20 w-20 rounded-lg object-cover" />
 	{:else}
-		<div class="mb-2 flex h-20 w-20 items-center justify-center rounded-lg bg-teal-500 font-bold text-white">
+		<div
+			class="mb-2 flex h-20 w-20 items-center justify-center rounded-lg bg-teal-500 font-bold text-white">
 			<p class="text-center text-2xl">
 				{server.name[0] ?? ''}{server.name[1]?.toLowerCase() ?? ''}
 			</p>

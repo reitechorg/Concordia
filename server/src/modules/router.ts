@@ -63,7 +63,7 @@ export default async function runHTTPServer() {
 	fastify.register(websocket);
 
 	// Websocket handle
-	fastify.register(async function (fastify) {
+	fastify.register(function (fastify) {
 		fastify.get('/ws', { websocket: true, preValidation: Authenticate }, socket => {
 			socket.on('message', (msg: any) => {
 				incomingMessage(msg, socket);

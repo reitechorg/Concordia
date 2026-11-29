@@ -1,12 +1,13 @@
-import Fastify from 'fastify';
+import Fastify, { HTTPMethods } from 'fastify';
 import { FastifyRequest } from 'fastify';
 import Authenticate from '../middlewares/authenticate.js';
 
-type Method = 'GET' | 'POST' | 'PUT' | 'DELETE';
-
 const authenticatedPathRegistrator =
-	(fastify: Fastify.FastifyInstance, method: Method) =>
-	(url: string, handler: (req: FastifyRequest, res: Fastify.FastifyReply) => void) => {
+	(fastify: Fastify.FastifyInstance, method: HTTPMethods) =>
+	(
+		url: string,
+		handler: (req: FastifyRequest, res: Fastify.FastifyReply) => void | Promise<void>,
+	) => {
 		fastify.route({
 			method,
 			url,

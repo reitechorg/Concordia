@@ -19,21 +19,21 @@ export async function loadServerIcon() {
 
 		// Set the server's icon
 		serverIcon = `data:image/webp;base64,${Buffer.from(iconBuffer).toString('base64')}`;
-	} catch (e) {
-		generateIconPlaceholder();
+	} catch {
+		await generateIconPlaceholder();
 		return;
 	}
 }
 async function generateIconPlaceholder() {
 	const size = 256;
 
-	const serverName = process.env.SERVER_NAME || 'CC';
-	const initials = serverName
-		.split(' ')
-		.map(word => word[0])
-		.join('');
+	//const serverName = process.env.SERVER_NAME || 'CC';
+	// const initials = serverName
+	//	.split(' ')
+	//	.map(word => word[0])
+	//	.join('');
 
-	const text = initials.toUpperCase().slice(0, 2);
+	// const text = initials.toUpperCase().slice(0, 2);
 
 	const image = new Image(size, size);
 
@@ -43,7 +43,7 @@ async function generateIconPlaceholder() {
 	// Load a TTF font
 	// const font = Font.from(await readFile('./assets/font.ttf'));
 
-	const fontSize = size / 2;
+	// const fontSize = size / 2;
 	// const textImage = Image.renderText(text, {
 	// 	size: fontSize,
 	// 	font:

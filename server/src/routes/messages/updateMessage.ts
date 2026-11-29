@@ -24,7 +24,7 @@ export default async function ApiUpdateMessage(req: RequestWithUser, res: Fastif
 			},
 		});
 		res.send(newMessage);
-	} catch (e) {
+	} catch {
 		res.status(404).send('Message not found on your account');
 	}
 }

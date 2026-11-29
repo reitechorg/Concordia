@@ -1,6 +1,6 @@
 <script lang="ts">
-	import type { Server } from '../../../types/LocalData';
-	import type { Message } from '../../../../../core/types/Message';
+	import type { Server } from '@concordia/core/schema/serverSchema';
+	import type { Message } from '@concordia/core/schema/messageSchema';
 	import { getChannels } from './serverCache';
 	import ChatWindow from '../../../components/chat/chatWindow.svelte';
 	import ChannelList from '../../../components/server/channelList.svelte';
@@ -61,7 +61,8 @@
 		await getUser(server);
 
 		// If we got a channel, get the messages
-		if (activeChannel.channelId) messages.messages = await getMessages(selectedServer!, activeChannel.channelId);
+		if (activeChannel.channelId)
+			messages.messages = await getMessages(selectedServer!, activeChannel.channelId);
 		return 0;
 	}
 
@@ -127,14 +128,20 @@
 	<div class="flex h-full w-full max-w-full">
 		<div id="sidebar" class="flex w-50 min-w-50 flex-col bg-zinc-950 px-2">
 			<div class="relative w-full">
-				<button onclick={toggleServerEdit} class="w-full rounded rounded-tr-lg p-1 outline-0">
-					<div class="overflow flex w-full cursor-pointer justify-between overflow-hidden text-left font-semibold text-ellipsis">
-						{(server as Server).name}
-						<div class={`mt-0.5 h-4 w-4 ${!isServerEditOpen ? '-rotate-180' : ''} transition-all duration-150`}>
+				<button
+					onclick={toggleServerEdit}
+					class="w-full rounded rounded-tr-lg p-1 outline-0">
+					<div
+						class="overflow flex w-full cursor-pointer justify-between overflow-hidden text-left font-semibold text-ellipsis">
+						{server.name}
+						<div
+							class={`mt-0.5 h-4 w-4 ${!isServerEditOpen ? '-rotate-180' : ''} transition-all duration-150`}>
 							<ChevronUp />
 						</div>
 					</div>
-					<p class="overflow-elipsis max-h-10 overflow-hidden text-left text-sm text-neutral-500" title={server.description}>
+					<p
+						class="overflow-elipsis max-h-10 overflow-hidden text-left text-sm text-neutral-500"
+						title={server.description}>
 						{server.description}
 					</p>
 				</button>
@@ -148,7 +155,10 @@
 			</div>
 			<div class="mt-1 h-full w-full overflow-auto rounded" oncontextmenu={openContextMenu}>
 				<ContextMenu bind:this={contextMenu} {server} />
-				<ChannelList channels={channels.channels} {selectChannel} selectedChannel={activeChannel.channelId} />
+				<ChannelList
+					channels={channels.channels}
+					{selectChannel}
+					selectedChannel={activeChannel.channelId} />
 			</div>
 		</div>
 		{#if activeChannel.channelId}
@@ -161,7 +171,9 @@
 		{:else}
 			<div class="flex h-full w-full flex-col content-center justify-center">
 				<h1 class="text-center font-bold">No channels found</h1>
-				<h2 class="text-center">Please contact the server administrator if you believe this to be wrong</h2>
+				<h2 class="text-center">
+					Please contact the server administrator if you believe this to be wrong
+				</h2>
 			</div>
 		{/if}
 	</div>

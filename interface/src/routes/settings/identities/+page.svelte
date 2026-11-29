@@ -29,10 +29,9 @@
 		const identities = listIdentities();
 
 		// Ignore the warning, it does have an effect, idk why, but it is important
-		const content = await window.rsa.export(identities, '751842');
+		const content = window.rsa.export(identities, '751842');
 
 		// Get file
-		// @ts-ignore
 		const handle = await window.showSaveFilePicker({
 			suggestedName: 'identities_export',
 		});
@@ -47,7 +46,6 @@
 	};
 
 	const importIdentities = async () => {
-		//@ts-ignore
 		const [handle] = await window.showOpenFilePicker();
 		const file = await handle.getFile();
 		const content = await file.text();
@@ -70,10 +68,7 @@
 	</p>
 	<div class="flex flex-col gap-2">
 		<div class="max-w-42">
-			<StyledButton
-				onclick={() => {
-					importIdentities();
-				}}>
+			<StyledButton onclick={importIdentities}>
 				<div class="mr-2 h-6 w-6">
 					<ImportIcon />
 				</div>
@@ -81,10 +76,7 @@
 			</StyledButton>
 		</div>
 		<div class="max-w-42">
-			<StyledButton
-				onclick={() => {
-					exportIdentities();
-				}}>
+			<StyledButton onclick={exportIdentities}>
 				<div class="mr-2 h-6 w-6">
 					<ExportIcon />
 				</div>
@@ -95,12 +87,14 @@
 </div>
 
 <div class="flex flex-col gap-2">
-	{#each identities as identity}
+	{#each identities as identity (identity.id)}
 		<IdentityCard {identity} />
 	{:else}
 		<p class="text-center">No identities found</p>
 	{/each}
-	<button onclick={createIdentity} class="flex cursor-pointer items-center justify-center gap-2 rounded bg-zinc-900 p-2">
+	<button
+		onclick={createIdentity}
+		class="flex cursor-pointer items-center justify-center gap-2 rounded bg-zinc-900 p-2">
 		<div class="mb-0.5 h-5 w-5">
 			<PlusIcon />
 		</div>

@@ -9,7 +9,7 @@
 		if (listIdentities().length === 0) return goto('/setup');
 		if (serverList.servers.length === 0) return goto('/servers');
 		const serverId = serverList.servers[0].id;
-		goto(`/servers/${serverId}`);
+		void goto(`/servers/${serverId}`);
 	});
 </script>
 

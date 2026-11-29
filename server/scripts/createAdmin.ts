@@ -52,4 +52,4 @@ const createAdmin = async () => {
 	process.exit();
 };
 
-createAdmin();
+void createAdmin();

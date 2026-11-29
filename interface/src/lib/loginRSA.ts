@@ -1,4 +1,4 @@
-import type { RsaIdentity } from '../types/RsaIdentity';
+import type { RsaIdentity } from '@concordia/core/schema/rsaIdentitySchema';
 import apiRequest from './apiRequest';
 import { signWithRsaKey } from './identityManagement';
 
@@ -44,7 +44,7 @@ async function register(serverUrl: string, identity: RsaIdentity) {
 
 async function login(serverUrl: string, identity: RsaIdentity, loginData: LoginData) {
 	try {
-		const signedChallenge = await signWithRsaKey(loginData.challenge, identity.id);
+		const signedChallenge = signWithRsaKey(loginData.challenge, identity.id);
 		const data = await apiRequest('POST', `${serverUrl}/auth/login`, {
 			cuid: identity.id,
 			challengeId: loginData.challengeId,

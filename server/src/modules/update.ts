@@ -1,7 +1,7 @@
-import path from 'path';
 import fs from 'node:fs';
 import { logError, logInfo, logWarn } from '../lib/logger.js';
 import { Readable } from 'stream';
+import { GithubReleasesResponse } from '@concordia/core/schema/githubReleasesResponseSchema';
 
 declare const __APP_VERSION__: string | undefined;
 
@@ -17,11 +17,11 @@ const updateHandler = async () => {
 	// Get latest release version from GitHub
 	const data = await fetch('https://api.github.com/repos/reitechorg/Concordia/releases');
 
-	const json = await data.json();
-	const newestVersion = json
-		.filter((release: any) => release.tag_name.startsWith('server-'))
-		.toSorted((a: any, b: any) => a.tag_name.localeCompare(b.tag_name))
-		.reverse()[0];
+	const json = (await data.json()) as GithubReleasesResponse;
+	const [newestVersion] = json
+		.filter(release => release.tag_name.startsWith('server-'))
+		.toSorted((a, b) => a.tag_name.localeCompare(b.tag_name))
+		.reverse();
 
 	const version = newestVersion.tag_name.replace('server-v', '');
 
@@ -29,7 +29,11 @@ const updateHandler = async () => {
 	logWarn(`[Updater] Server update found! New version: ${version}, Currently running ${VERSION}`);
 
 	// Update server
-	const asset = newestVersion.assets.find((a: any) => a.name === 'concordia-server');
+	const asset = newestVersion.assets.find(({ name }) => name === 'concordia-server');
+	if (!asset) {
+		logError('Failed to find server asset');
+		return;
+	}
 
 	const response = await fetch(asset.browser_download_url);
 	if (!response.ok) logError('Failed downloading update, response not ok');
@@ -38,7 +42,7 @@ const updateHandler = async () => {
 	const handle = await fs.promises.open(outputPath, 'w');
 
 	try {
-		for await (const chunk of Readable.fromWeb(response.body as any)) {
+		for await (const chunk of Readable.fromWeb(response.body)) {
 			await handle.write(chunk);
 		}
 	} catch {

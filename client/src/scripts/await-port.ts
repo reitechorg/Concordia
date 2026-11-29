@@ -7,7 +7,7 @@ async function checkPort(port: number) {
 		});
 
 		return response.ok;
-	} catch (error) {
+	} catch {
 		return false;
 	}
 }
@@ -17,17 +17,15 @@ async function delay(ms: number) {
 }
 
 async function main() {
-	do {
-		console.log(`Waiting for server to start on port ${port}...`);
-		const isPortOpen = await checkPort(port);
-		if (isPortOpen) {
-			console.log(`Server detected on port ${port}`);
-			break;
-		}
+	let isPortOpen = await checkPort(port);
+	while (!isPortOpen) {
 		await delay(2000);
-	} while (true);
+		console.log(`Waiting for server to start on port ${port}...`);
+		isPortOpen = await checkPort(port);
+	}
+	console.log(`Server detected on port ${port}`);
 
 	process.exit(0);
 }
 
-main();
+void main();

@@ -37,16 +37,19 @@ function createPersistentCacheStorage<Tkey, Tval>(cacheId: string) {
 	return storage;
 }
 
-export function cached<T extends (...args: Parameters<T>) => ReturnType<T>>(fn: T, cacheId: string) {
+export function cached<T extends (...args: Parameters<T>) => ReturnType<T>>(
+	fn: T,
+	cacheId: string,
+) {
 	const cache = createPersistentCacheStorage<string, ReturnType<T>>(cacheId);
 
-	return async (...args: Parameters<T>) => {
+	return (...args: Parameters<T>) => {
 		const key = JSON.stringify(args);
 		if (cache.get(key)) {
 			return cache.get(key);
 		}
 
-		const result = await fn(...args);
+		const result = fn(...args);
 		cache.set(key, result);
 
 		return result;

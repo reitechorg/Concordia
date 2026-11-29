@@ -1,21 +1,16 @@
 <script lang="ts">
 	import { initDeepLinks } from '#lib/deepLink.js';
-	import { registerUpdateCheckerEffect } from '#lib/updater.svelte.js';
 	import initWebSockets from '#lib/webSockets.js';
+	import type { Snippet } from 'svelte';
 	import { initServerListStorage } from '../components/servers/getServers.svelte';
 	import Toast from '../components/toasts/toast.svelte';
 
-	const unlisten = async () => {
-		window.ws.closeAll();
-	};
-
-	unlisten();
+	window.ws.closeAll();
 	initServerListStorage();
 	initDeepLinks();
 	initWebSockets();
-	registerUpdateCheckerEffect();
 
-	const { children } = $props();
+	const { children }: { children: Snippet } = $props();
 </script>
 
 <Toast />

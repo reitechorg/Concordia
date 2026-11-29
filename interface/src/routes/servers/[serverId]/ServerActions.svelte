@@ -52,13 +52,15 @@
 	];
 </script>
 
-<div class="absolute top-9 left-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rotate-45 transform bg-[#161616]"></div>
+<div
+	class="absolute top-9 left-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rotate-45 transform bg-[#161616]">
+</div>
 <div
 	class="absolute top-9 left-1/2 flex w-52 -translate-x-1/2 flex-col gap-1 rounded-lg bg-[#161616] p-1 text-sm"
 	use:clickOutside={() => {
 		closeServerEdit();
 	}}>
-	{#each actions.filter(action => action.hasPermissions()) as action}
+	{#each actions.filter(action => action.hasPermissions()) as action (action)}
 		<IconButton onclick={action.func} dangerous={action.danger} title={action.title}>
 			<action.icon />
 		</IconButton>

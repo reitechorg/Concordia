@@ -10,7 +10,7 @@
 </script>
 
 <div class="flex flex-wrap gap-1.5">
-	{#each serverList.servers as server}
+	{#each serverList.servers as server (server.id)}
 		<ServerCard {server} />
 	{/each}
 </div>

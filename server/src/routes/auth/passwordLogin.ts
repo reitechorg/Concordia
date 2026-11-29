@@ -2,8 +2,6 @@ import { FastifyReply, FastifyRequest } from 'fastify';
 import bcrypt from 'bcryptjs';
 import db from '../../modules/database.js';
 import crypto from 'crypto';
-import { getAndDeleteChallenge } from '../../lib/challengeStorage.js';
-import { isCuid } from '@paralleldrive/cuid2';
 import { safeUser } from '../../lib/safeData.js';
 import { logInfo } from '../../lib/logger.js';
 
@@ -12,7 +10,10 @@ type BodyType = {
 	password: string;
 };
 
-export default async function ApiLoginWithPassword(req: FastifyRequest<{ Body: BodyType }>, res: FastifyReply) {
+export default async function ApiLoginWithPassword(
+	req: FastifyRequest<{ Body: BodyType }>,
+	res: FastifyReply,
+) {
 	const { username, password } = req.body;
 
 	// Get user if exists
@@ -29,7 +30,8 @@ export default async function ApiLoginWithPassword(req: FastifyRequest<{ Body: B
 	if (!user.password) return res.status(500).send({ message: 'User found but no password' });
 
 	// Check if password is correct
-	if (!bcrypt.compareSync(password, user.password!)) return res.status(400).send({ message: 'Invalid password' });
+	if (!bcrypt.compareSync(password, user.password))
+		return res.status(400).send({ message: 'Invalid password' });
 
 	// Create a token
 	const token = await db.token.create({

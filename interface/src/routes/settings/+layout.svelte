@@ -1,19 +1,19 @@
 <script lang="ts">
-	const { children } = $props();
 	import SideBar from '../../components/settings/sideBar.svelte';
 	import { goto } from '$app/navigation';
 	import { popHistory } from '#lib/history.js';
-	import { setContext } from 'svelte';
+	import { setContext, type Snippet } from 'svelte';
+	const { children }: { children: Snippet } = $props();
 
-	const escKeyHandler = (e: KeyboardEvent) => {
+	const escKeyHandler = async (e: KeyboardEvent) => {
 		if (e.key === 'Escape') {
 			e.preventDefault();
-			exitSettings();
+			await exitSettings();
 		}
 	};
 
-	const exitSettings = () => {
-		goto(popHistory() ?? '/');
+	const exitSettings = async () => {
+		await goto(popHistory() ?? '/');
 	};
 
 	let title = $state('');
@@ -36,7 +36,8 @@
 		<SideBar {exitSettings} />
 
 		<div class="w-full">
-			<div class="flex h-15 w-full flex-col justify-center border-l border-l-neutral-700 bg-zinc-900 px-4">
+			<div
+				class="flex h-15 w-full flex-col justify-center border-l border-l-neutral-700 bg-zinc-900 px-4">
 				<h2 class="text-lg font-bold">{title}</h2>
 				<p class="text-neutral-300">
 					{description}

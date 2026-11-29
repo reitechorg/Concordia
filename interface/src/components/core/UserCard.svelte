@@ -1,10 +1,11 @@
 <script lang="ts">
 	import { activeServer } from '../store.svelte';
 	import { listIdentities } from '#lib/identityManagement.js';
-	import type { Server } from '../../types/LocalData';
+	import type { Server } from '@concordia/core/schema/serverSchema';
 	import { serverList } from '../servers/getServers.svelte';
 
-	let user: null | { username: string; description: string; profileUrl: null | string } = $state(null);
+	let user: null | { username: string; description: string; profileUrl: null | string } =
+		$state(null);
 
 	$effect(() => {
 		updateUser(activeServer.serverId);
@@ -27,14 +28,16 @@
 </script>
 
 <!-- User card -->
-<div class="t-1 absolute bottom-2 left-1 flex h-16 w-full max-w-60 items-center gap-2 rounded rounded-br-lg bg-zinc-900 p-2">
+<div
+	class="t-1 absolute bottom-2 left-1 flex h-16 w-full max-w-60 items-center gap-2 rounded rounded-br-lg bg-zinc-900 p-2">
 	<div class="h-12 w-12 min-w-12 overflow-hidden rounded">
 		{#if user?.profileUrl != null}
 			<img src={user.profileUrl} alt="Identity icon" />
 		{/if}
 
 		{#if user != null && user?.profileUrl == null}
-			<div class="flex h-full w-full items-center justify-center rounded bg-purple-700 text-xl font-bold">
+			<div
+				class="flex h-full w-full items-center justify-center rounded bg-purple-700 text-xl font-bold">
 				{user.username.slice(0, 2)}
 			</div>
 		{/if}

@@ -1,8 +1,9 @@
 import { cached } from '#lib/cache.js';
 import { logError } from '#lib/logger.js';
-import type { Server } from '../../../types/LocalData';
+import type { Server } from '@concordia/core/schema/serverSchema';
+
 export async function getChannels(server: Server) {
-	let channels = server.channels;
+	const channels = server.channels;
 	try {
 		const response = await fetch(`${server.serverUrl}/channels`, {
 			headers: {

@@ -18,6 +18,6 @@ export function handleUrl(url: string) {
 			return;
 		}
 
-		openJoinServerPage(serverUrl);
+		void openJoinServerPage(serverUrl);
 	}
 }

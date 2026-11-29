@@ -1,10 +1,10 @@
 import { getIdentity } from '#lib/identityManagement.js';
-import type { Server } from '../../types/LocalData';
+import type { Server } from '@concordia/core/schema/serverSchema';
 
 const serverList: { servers: Server[] } = $state({ servers: [] });
 
-async function loadServers() {
-	const loadedServers: Server[] = JSON.parse(localStorage.getItem('servers') || '[]');
+function loadServers() {
+	const loadedServers = JSON.parse(localStorage.getItem('servers') || '[]') as Server[];
 	loadedServers.forEach(server => {
 		server.identity = getIdentity(server.identityId)!;
 	});

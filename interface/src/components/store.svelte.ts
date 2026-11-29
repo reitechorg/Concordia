@@ -1,8 +1,9 @@
 // TODO: Replace with electron version
 
 // import { LazyStore } from "@tauri-apps/plugin-store";
-import type { Message } from '../../../core/types/Message';
-import type { Channel, Toast } from '../types/LocalData';
+import type { Message } from '@concordia/core/schema/messageSchema';
+import type { Channel } from '@concordia/core/schema/channelSchema';
+import type { Toast } from '../types/LocalData';
 import ErrorIcon from './icons/ErrorIcon.svelte';
 import InfoIcon from './icons/InfoIcon.svelte';
 import WarnIcon from './icons/WarnIcon.svelte';
@@ -45,11 +46,13 @@ export const toasts: { toasts: Toast[] } = $state({ toasts: [] });
 
 export function pushMessage(message: Message) {
 	messages.messages.push(message);
+	// eslint-disable-next-line no-self-assign
 	messages.messages = messages.messages; // force update
 }
 
 export function pushChannel(channel: Channel) {
 	channels.channels.push(channel);
+	// eslint-disable-next-line no-self-assign
 	channels.channels = channels.channels;
 }
 
@@ -59,7 +62,12 @@ export function deleteChannel(channelId: string) {
 	if (activeChannel.channelId === channelId) activeChannel.channelId = 'none';
 }
 
-export function pushToast(title: string, description: string, icon: any, level: 'INFO' | 'WARN' | 'ERROR') {
+export function pushToast(
+	title: string,
+	description: string,
+	icon: any,
+	level: 'INFO' | 'WARN' | 'ERROR',
+) {
 	toasts.toasts.push({ title, description, icon, level });
 }
 

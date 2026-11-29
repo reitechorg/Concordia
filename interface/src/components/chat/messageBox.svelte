@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { Server } from '../../types/LocalData';
+	import type { Server } from '@concordia/core/schema/serverSchema';
 	import EmojiKeyboard from '../emoji/EmojiKeyboard.svelte';
 	import Attachment from './attachment.svelte';
 	import FileIcon from '../icons/FileIcon.svelte';
@@ -82,7 +82,8 @@
 		if (isEmojiKeyboardVisible) toggleEmojiKeyboard();
 	};
 	const insertEmoji = (emoji: string, close: boolean) => {
-		const insertSpaceOnEnd = lastCursorPos === lastCursorPosEnd && lastCursorPos === message.length;
+		const insertSpaceOnEnd =
+			lastCursorPos === lastCursorPosEnd && lastCursorPos === message.length;
 		if (insertSpaceOnEnd) emoji += ' ';
 		message = message.slice(0, lastCursorPos) + emoji + message.slice(lastCursorPosEnd);
 		lastCursorPos += emoji.length;
@@ -94,14 +95,19 @@
 
 <div class="relative flex w-full px-1 pr-5">
 	<!-- Do not delete, used for getting Attachment -->
-	<input type="file" bind:this={fileInput} style="display:none;" onchange={handleAttachment} multiple />
+	<input
+		type="file"
+		bind:this={fileInput}
+		style="display:none;"
+		onchange={handleAttachment}
+		multiple />
 	<div class="flex w-full flex-col overflow-hidden">
 		<!-- Message Box -->
 		<div class="flex w-full flex-col rounded-lg bg-zinc-800">
 			<!-- Attachment list -->
 			{#if attachments.length > 0}
 				<div class="flex w-full gap-2 overflow-x-auto px-4 pt-2">
-					{#each attachments as attachment}
+					{#each attachments as attachment (attachment)}
 						<Attachment
 							{attachment}
 							remove={() => {
@@ -131,7 +137,8 @@
 					onclick={sendMessage}
 					class="m-1 flex h-10 w-10 flex-col items-center justify-center rounded bg-zinc-800"
 					class:color={message.length > 0 || attachments.length > 0}>
-					<div class="h-5 w-5 cursor-pointer text-neutral-300 transition-all duration-200 hover:text-white">
+					<div
+						class="h-5 w-5 cursor-pointer text-neutral-300 transition-all duration-200 hover:text-white">
 						<SendIcon />
 					</div>
 				</button>
@@ -150,7 +157,11 @@
 			</button>
 			<button
 				class="flex cursor-pointer items-center gap-2 rounded-full border-1 border-dashed px-3 py-1 text-xs text-neutral-300 transition-all duration-200 hover:bg-zinc-900 hover:text-white"
-				onclick={() => pushWarningToast('TODO longer text', 'This function is WIP not wokring correctly')}>
+				onclick={() =>
+					pushWarningToast(
+						'TODO longer text',
+						'This function is WIP not wokring correctly',
+					)}>
 				<div class="h-4 w-4">
 					<PollIcon />
 				</div>

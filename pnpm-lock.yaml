@@ -205,6 +205,9 @@ importers:
 
   client:
     dependencies:
+      '@concordia/core':
+        specifier: workspace:*
+        version: link:../core
       chalk:
         specifier: ^6.0.1
         version: 6.0.1
@@ -258,6 +261,9 @@ importers:
 
   interface:
     dependencies:
+      '@concordia/core':
+        specifier: workspace:*
+        version: link:../core
       '@discordapp/twemoji':
         specifier: ^17.0.3
         version: 17.0.3
@@ -322,6 +328,9 @@ importers:
 
   server:
     dependencies:
+      '@concordia/core':
+        specifier: workspace:*
+        version: link:../core
       '@fastify/cors':
         specifier: ^11.4.3
         version: 11.4.3

@@ -9,7 +9,6 @@ import { logWarn } from './utils/logger.js';
 import OpenDeeplink from './modules/ipc/deeplink/open.js';
 import { initUpdates } from './modules/updater.js';
 import { InitTray } from './modules/tray.js';
-import { ShowNotification } from './modules/notifications.js';
 
 function spaPathToFilePath(path: string): string {
 	if (path === '' || path === '/') {
@@ -64,7 +63,7 @@ if (!appLock) {
 		initUpdates(win);
 	});
 
-	app.on('second-instance', (event, commandLine, workingDirectory) => {
+	app.on('second-instance', (event, commandLine, _workingDirectory) => {
 		const deepLink = commandLine.find(arg => arg.startsWith('concordia://'));
 
 		if (deepLink !== undefined && win !== null) OpenDeeplink(deepLink, win);
@@ -101,10 +100,10 @@ const createWindow = () => {
 	win.menuBarVisible = false;
 
 	if (isDev) {
-		win.loadURL('http://localhost:1420');
+		void win.loadURL('http://localhost:1420');
 		logWarn('Running in development mode');
 	} else {
-		win.loadURL('app://concordia.app/');
+		void win.loadURL('app://concordia.app/');
 	}
 
 	RegisterIPC(win);
@@ -117,7 +116,7 @@ const createWindow = () => {
 
 	win.webContents.setWindowOpenHandler(({ url }) => {
 		// Open the URL in the user's default browser
-		shell.openExternal(url);
+		void shell.openExternal(url);
 		// Prevent Electron from opening a new internal window
 		return { action: 'deny' };
 	});

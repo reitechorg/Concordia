@@ -1,7 +1,7 @@
 import z from 'zod';
 import { idSchema } from './idSchema';
 
-export const shortProfileSchema = z.object({
+export const memberSchema = z.object({
 	id: idSchema,
 	name: z.string(),
 	profileUrl: z.url().nullable(),
@@ -9,4 +9,4 @@ export const shortProfileSchema = z.object({
 	updatedAt: z.date(),
 });
 
-export type ShortProfile = z.infer<typeof shortProfileSchema>;
+export type Member = z.infer<typeof memberSchema>;
