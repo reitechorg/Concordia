@@ -51,7 +51,8 @@ export default function CreateWebSocket(server: string, win: BrowserWindow, toke
 	};
 
 	ws.onmessage = (msg: any) => {
-		if (msg.data.startsWith('{')) win.webContents.send('ws:message', JSON.parse(msg.data));
+		if (msg.data.startsWith('{'))
+			return win.webContents.send('ws:message', JSON.parse(msg.data));
 
 		if (msg.data === 'Hello, world!' || msg.data === 'pong') return;
 

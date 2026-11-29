@@ -41,3 +41,9 @@ contextBridge.exposeInMainWorld('update', {
 	},
 	install: () => ipcRenderer.invoke('update:install'),
 });
+
+contextBridge.exposeInMainWorld('notifications', {
+	notify: (title: string, body: string) => ipcRenderer.send('notifications:notify', title, body),
+	forceNotify: (title: string, body: string) =>
+		ipcRenderer.send('notifications:forceNotify', title, body),
+});

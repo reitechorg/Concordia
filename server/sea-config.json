@@ -9,6 +9,7 @@
 	"execArgv": [],
 	"execArgvExtension": "env",
 	"assets": {
-		"start.js": "./build/start.js"
+		"start.js": "./build/start.js",
+		"src/templates/root.handlebars": "./build/src/templates/root.handlebars"
 	}
 }

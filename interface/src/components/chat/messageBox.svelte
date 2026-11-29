@@ -2,13 +2,13 @@
 	import type { Server } from '../../types/LocalData';
 	import EmojiKeyboard from '../emoji/EmojiKeyboard.svelte';
 	import Attachment from './attachment.svelte';
-	import { logInfo } from '$lib/logger';
 	import FileIcon from '../icons/FileIcon.svelte';
 	import ImageIcon from '../icons/ImageIcon.svelte';
 	import PollIcon from '../icons/PollIcon.svelte';
 	import GameIcon from '../icons/GameIcon.svelte';
 	import EmojiIcon from '../icons/EmojiIcon.svelte';
 	import SendIcon from '../icons/SendIcon.svelte';
+	import { pushErrorToast, pushInfoToast, pushWarningToast } from '../store.svelte';
 	type Props = {
 		server: Server;
 		channelId: string;
@@ -40,7 +40,9 @@
 
 		attachments = [];
 		message = '';
-		if (response.status != 200) console.error('Failed sending message');
+		if (response.status != 200) {
+			pushErrorToast('Failed to send message', "Server didn't respond with 200");
+		}
 	};
 
 	const enterCheck = (e: KeyboardEvent) => {
@@ -147,7 +149,7 @@
 		<div class="flex gap-2 px-0 py-2">
 			<button
 				class="flex cursor-pointer items-center gap-2 rounded-full border-1 border-dashed px-3 py-1 text-xs text-neutral-300 transition-all duration-200 hover:bg-zinc-900 hover:text-white"
-				onclick={() => logInfo('TODO')}>
+				onclick={() => pushInfoToast('TODO', 'This function is WIP')}>
 				<div class="h-4 w-4">
 					<ImageIcon />
 				</div>
@@ -155,7 +157,11 @@
 			</button>
 			<button
 				class="flex cursor-pointer items-center gap-2 rounded-full border-1 border-dashed px-3 py-1 text-xs text-neutral-300 transition-all duration-200 hover:bg-zinc-900 hover:text-white"
-				onclick={() => logInfo('TODO')}>
+				onclick={() =>
+					pushWarningToast(
+						'TODO longer text',
+						'This function is WIP not wokring correctly',
+					)}>
 				<div class="h-4 w-4">
 					<PollIcon />
 				</div>
@@ -163,7 +169,7 @@
 			</button>
 			<button
 				class="flex cursor-pointer items-center gap-2 rounded-full border-1 border-dashed px-3 py-1 text-xs text-neutral-300 transition-all duration-200 hover:bg-zinc-900 hover:text-white"
-				onclick={() => logInfo('TODO')}>
+				onclick={() => pushErrorToast('TODO', 'This function is WIP')}>
 				<div class="h-4 w-4">
 					<GameIcon />
 				</div>

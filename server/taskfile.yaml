@@ -16,6 +16,12 @@ tasks:
             - task: generate
             - |
                 sh -c '
+                rm -r ./build
+
+                mkdir -p build/src
+
+                cp -r ./src/templates ./build/src 
+
                 VERSION=$(node -p "require(\"./package.json\").version")
 
                 pnpm esbuild \

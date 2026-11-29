@@ -12,8 +12,6 @@
 	const { message, hideAuthor = false }: Props = $props();
 
 	const parsedMessage = $derived(parseMarkdownToHtml(message.text as string));
-
-	console.log(message);
 </script>
 
 <div class="group relative mx-2 rounded pl-2.5 hover:bg-neutral-900">
