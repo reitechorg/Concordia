@@ -2,7 +2,7 @@
 	const { children } = $props();
 	import SideBar from '../../components/settings/sideBar.svelte';
 	import { goto } from '$app/navigation';
-	import { popHistory } from '$lib/history';
+	import { popHistory } from '#lib/history.js';
 	import { setContext } from 'svelte';
 
 	const escKeyHandler = (e: KeyboardEvent) => {
@@ -31,13 +31,12 @@
 
 <svelte:document onkeydown={escKeyHandler} />
 
-<main class="h-[100vh]">
+<main class="h-screen">
 	<div class="flex h-full">
 		<SideBar {exitSettings} />
 
 		<div class="w-full">
-			<div
-				class="flex h-15 w-full flex-col justify-center border-l-1 border-l-neutral-700 bg-zinc-900 px-4">
+			<div class="flex h-15 w-full flex-col justify-center border-l border-l-neutral-700 bg-zinc-900 px-4">
 				<h2 class="text-lg font-bold">{title}</h2>
 				<p class="text-neutral-300">
 					{description}

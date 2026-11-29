@@ -1,14 +1,7 @@
 <script lang="ts">
 	import Loading from './loading.svelte';
 
-	const {
-		children,
-		title,
-		loading = false,
-		dangerous = false,
-		iconBgOverride = null,
-		...restProps
-	} = $props();
+	const { children, title, loading = false, dangerous = false, iconBgOverride = null, ...restProps } = $props();
 </script>
 
 {#if !loading}
@@ -26,15 +19,12 @@
 			{title}
 		</div>
 		<div
-			class="absolute top-0 bottom-0 left-0 w-7 {iconBgOverride
-				? iconBgOverride
-				: 'bg-zinc-950'} p-1 {dangerous
+			class="absolute top-0 bottom-0 left-0 w-7 {iconBgOverride ? iconBgOverride : 'bg-zinc-950'} p-1 {dangerous
 				? 'group-hover:text-white'
 				: 'group-hover:text-(--accent-color)'} transition-all duration-200">
 			{@render children()}
 		</div>
 	</button>
 {:else}
-	<button class="cursor-not-allowed rounded p-2 text-neutral-400" disabled>
-		<Loading size={0.75} /></button>
+	<button class="cursor-not-allowed rounded p-2 text-neutral-400" disabled> <Loading size={0.75} /></button>
 {/if}

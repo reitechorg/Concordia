@@ -59,12 +59,7 @@ export function deleteChannel(channelId: string) {
 	if (activeChannel.channelId === channelId) activeChannel.channelId = 'none';
 }
 
-export function pushToast(
-	title: string,
-	description: string,
-	icon: any,
-	level: 'INFO' | 'WARN' | 'ERROR',
-) {
+export function pushToast(title: string, description: string, icon: any, level: 'INFO' | 'WARN' | 'ERROR') {
 	toasts.toasts.push({ title, description, icon, level });
 }
 

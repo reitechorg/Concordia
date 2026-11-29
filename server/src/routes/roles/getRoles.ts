@@ -1,5 +1,5 @@
-import { FastifyReply, FastifyRequest } from "fastify";
-import db from "../../modules/database.js";
+import { FastifyReply, FastifyRequest } from 'fastify';
+import db from '../../modules/database.js';
 
 export default async function ApiRoles(req: FastifyRequest, res: FastifyReply) {
 	const roles = await db.role.findMany({

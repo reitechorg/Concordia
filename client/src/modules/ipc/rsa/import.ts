@@ -16,9 +16,7 @@ export function ImportRSA(content: string, password: string) {
 	decipher.setAuthTag(authTag);
 
 	// Decrypt
-	const decrypted = Buffer.concat([decipher.update(encrypted), decipher.final()]).toString(
-		'utf-8',
-	);
+	const decrypted = Buffer.concat([decipher.update(encrypted), decipher.final()]).toString('utf-8');
 
 	const identities = JSON.parse(decrypted);
 

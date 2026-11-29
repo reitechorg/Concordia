@@ -1,6 +1,6 @@
-import { FastifyReply } from "fastify";
-import { RequestWithUser } from "../../types/RequestWithUser.js";
-import db from "../../modules/database.js";
+import { FastifyReply } from 'fastify';
+import { RequestWithUser } from '../../types/RequestWithUser.js';
+import db from '../../modules/database.js';
 
 export default async function ApiDeleteTokens(req: RequestWithUser, res: FastifyReply) {
 	await db.token.deleteMany({
@@ -9,5 +9,5 @@ export default async function ApiDeleteTokens(req: RequestWithUser, res: Fastify
 		},
 	});
 
-	res.status(200).send({ message: "Logged out of all sessions" });
+	res.status(200).send({ message: 'Logged out of all sessions' });
 }

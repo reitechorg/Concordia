@@ -1,5 +1,5 @@
-import apiRequest from '$lib/apiRequest';
-import { serverList } from '../components/guilds/getServers.svelte';
+import apiRequest from '#lib/apiRequest.js';
+import { serverList } from '../components/servers/getServers.svelte';
 import type { Server } from '../types/LocalData';
 
 export default async function logoutFromServer(server: Server) {

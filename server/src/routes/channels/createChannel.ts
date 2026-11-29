@@ -12,8 +12,7 @@ interface Body {
 }
 
 export default async function ApiCreateChannel(req: RequestWithUser, res: FastifyReply) {
-	if (!req.user || !hasPermission(req.user, Permissions.CHANNEL_CREATE))
-		return res.send({ status: 401, message: 'Missing permissions' });
+	if (!req.user || !hasPermission(req.user, Permissions.CHANNEL_CREATE)) return res.send({ status: 401, message: 'Missing permissions' });
 
 	const { title, description } = req.body as Body;
 

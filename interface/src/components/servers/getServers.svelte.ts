@@ -1,4 +1,4 @@
-import { getIdentity } from '$lib/identityManagement';
+import { getIdentity } from '#lib/identityManagement.js';
 import type { Server } from '../../types/LocalData';
 
 const serverList: { servers: Server[] } = $state({ servers: [] });

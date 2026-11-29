@@ -24,9 +24,6 @@ export default defineConfig({
 			version: {
 				name: pkg.version,
 			},
-			alias: {
-				$lib: 'src/lib',
-			},
 			compilerOptions: {
 				warningFilter: warning => {
 					const ignore = [

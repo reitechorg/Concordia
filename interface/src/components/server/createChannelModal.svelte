@@ -26,7 +26,9 @@
 					onclick={() => {
 						open = false;
 					}}
-					dangerous={true}>Cancel</StyledButton>
+					dangerous={true}>
+					Cancel
+				</StyledButton>
 			</div>
 			<div class="max-w-1/2">
 				<StyledButton onclick={create}>Create</StyledButton>

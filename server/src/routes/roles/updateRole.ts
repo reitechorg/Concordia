@@ -14,8 +14,7 @@ export default async function ApiUpdateRoles(req: RequestWithUser, res: FastifyR
 		title?: string;
 		permissions: [];
 	};
-	if (!roleId || roleId == ':roleId' || !req.body)
-		return res.status(400).send('Malformed request');
+	if (!roleId || roleId == ':roleId' || !req.body) return res.status(400).send('Malformed request');
 
 	try {
 		const role = await db.role.update({

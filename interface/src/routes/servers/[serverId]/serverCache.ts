@@ -1,5 +1,5 @@
-import { cached } from '$lib/cache';
-import { logError } from '$lib/logger';
+import { cached } from '#lib/cache.js';
+import { logError } from '#lib/logger.js';
 import type { Server } from '../../../types/LocalData';
 export async function getChannels(server: Server) {
 	let channels = server.channels;

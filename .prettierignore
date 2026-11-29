@@ -5,3 +5,4 @@ server/src/generated
 pnpm-lock.yaml
 pnpm-workspace.yaml
 server/prisma.config.ts
+server/build

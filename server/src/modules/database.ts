@@ -64,9 +64,7 @@ function convertBytesToStrings(obj: any): any {
 	}
 
 	if (typeof obj === 'object') {
-		return Object.fromEntries(
-			Object.entries(obj).map(([key, value]) => [key, convertBytesToStrings(value)]),
-		);
+		return Object.fromEntries(Object.entries(obj).map(([key, value]) => [key, convertBytesToStrings(value)]));
 	}
 
 	return obj;

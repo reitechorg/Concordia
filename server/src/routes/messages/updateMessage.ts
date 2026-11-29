@@ -1,6 +1,6 @@
-import { FastifyReply } from "fastify";
-import db from "../../modules/database.js";
-import { RequestWithUser } from "../../types/RequestWithUser.js";
+import { FastifyReply } from 'fastify';
+import db from '../../modules/database.js';
+import { RequestWithUser } from '../../types/RequestWithUser.js';
 
 interface Body {
 	text: string;
@@ -10,7 +10,7 @@ export default async function ApiUpdateMessage(req: RequestWithUser, res: Fastif
 	const { text } = req.body as Body;
 	const { channelId, messageId } = req.params as { messageId: string; channelId: string }; // 🤮🤮🤮 I ❤️ TS, it's so nice
 
-	if (!text || text.length < 0) return res.send({ status: 400, message: "No message provided" });
+	if (!text || text.length < 0) return res.send({ status: 400, message: 'No message provided' });
 
 	try {
 		const newMessage = await db.message.update({
@@ -25,6 +25,6 @@ export default async function ApiUpdateMessage(req: RequestWithUser, res: Fastif
 		});
 		res.send(newMessage);
 	} catch (e) {
-		res.status(404).send("Message not found on your account");
+		res.status(404).send('Message not found on your account');
 	}
 }

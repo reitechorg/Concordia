@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { installUpdate, updateInfo } from '$lib/updater.svelte';
+	import { installUpdate, updateInfo } from '#lib/updater.svelte.js';
 	import DownloadIcon from '../icons/DownloadIcon.svelte';
 
 	function onclick() {
@@ -28,8 +28,7 @@
 			</div>
 		{/if}
 
-		<div
-			class="invisible absolute top-1/2 left-10 flex -translate-y-1/2 transform items-center group-hover:visible">
+		<div class="invisible absolute top-1/2 left-10 flex -translate-y-1/2 transform items-center group-hover:visible">
 			<div class="transfrom -mr-2 ml-1.5 h-3 w-3 rotate-45 bg-black"></div>
 			<div class="z-10 rounded-md bg-black px-2 py-1 text-left">
 				<div class="text-sm text-nowrap text-white">

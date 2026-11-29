@@ -16,10 +16,7 @@ export function ExportRSA(identities: any[], password: string) {
 
 	const cipher = crypto.createCipheriv(algorithm, key, iv);
 
-	const encrypted = Buffer.concat([
-		cipher.update(JSON.stringify(exportIdentities)),
-		cipher.final(),
-	]);
+	const encrypted = Buffer.concat([cipher.update(JSON.stringify(exportIdentities)), cipher.final()]);
 
 	const authTag = cipher.getAuthTag();
 
