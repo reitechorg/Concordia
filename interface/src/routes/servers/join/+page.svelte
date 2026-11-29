@@ -45,7 +45,7 @@
 
 		const clearUrl = server.serverUrl.replace('http://', 'ws://').replace('https://', 'wss://');
 
-		createWebsocket(clearUrl);
+		createWebsocket(clearUrl, server.token);
 
 		// Redirect to the server
 		goto(`/servers/${serverId}`, {

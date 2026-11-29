@@ -30,7 +30,9 @@
 	const servers: Server[] = serverList.servers;
 
 	$effect(() => {
-		getData(parseInt(page.params.serverId));
+		const serverId = page.params.serverId;
+		if (serverId === undefined) return;
+		getData(parseInt(serverId));
 	});
 
 	async function getData(serverId: number) {

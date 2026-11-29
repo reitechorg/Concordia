@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { version } from '$app/environment';
+	import { version } from '$app/env';
 	import { page } from '$app/state';
 	import IconButton from '../core/iconButton.svelte';
 	import ChevronLeft from '../icons/ChevronLeft.svelte';
