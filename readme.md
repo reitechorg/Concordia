@@ -1,9 +1,3 @@
-## Requirements:
-
-- Node.js
-- pnpm
-- taskfile
-
 ## Server setup
 To setup the server, you will need a mariadb instance or any other mysql database, to setup mariadb refer to [mariadb docs](https://mariadb.com/docs/server/mariadb-quickstart-guides/installing-mariadb-server-guide), after that you will need the server file, you can find the latest one at [releases](https://github.com/reitechorg/Concordia/releases), copy the file's path and run:
  
@@ -45,6 +39,11 @@ sudo journalctl -u concordia -f
 ```
 
 ## Development
+Requirements:
+- Node.js
+- pnpm
+- taskfile
+
 
 To start the development server for the client, run:
 
