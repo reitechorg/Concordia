@@ -27,14 +27,44 @@ tasks:
             - task: interface:build
             - task: client:publish
 
+    pnpm-install:
+        internal: true
+        sources:
+            - pnpm-lock.yaml
+            - pnpm-workspace.yaml
+            - package.json
+            - client/package.json
+            - core/package.json
+            - interface/package.json
+            - server/package.json
+        cmds:
+            - pnpm install
+
     install:
         desc: Install all dependencies
         cmds:
-            - pnpm install
-            - task: core:install
-            - task: client:install
-            - task: interface:install
-            - task: server:install
+            - task: pnpm-install
+            - task: server:generate
+
+    check:
+        desc: Check the codebase for issues
+        cmds:
+            - task: format-check
+            - task: core:check
+            - task: client:check
+            - task: interface:check
+            - task: server:check
+
+    format-check:
+        cmds:
+            - pnpm prettier . --check
+    format:
+        cmds:
+            - pnpm prettier . --write
+
+    outdated:
+        cmds:
+            - pnpm outdated -r
 
     dev:
         deps: [interface:dev, client:dev]

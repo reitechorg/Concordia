@@ -16,9 +16,11 @@ const config = {
 	tabWidth: 4,
 	trailingComma: 'all',
 	useTabs: true,
-	printWidth: 100,
+	printWidth: 140,
 	plugins: ['prettier-plugin-svelte', 'prettier-plugin-tailwindcss'],
 	overrides: [{ files: '*.svelte', options: { parser: 'svelte' } }],
+	svelteSortOrder: 'options-scripts-markup-styles',
+	svelteAllowShorthand: true,
 };
 
 export default config;

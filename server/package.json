@@ -2,16 +2,14 @@
 	"name": "concordia-server",
 	"version": "0.0.4",
 	"description": "",
-	"main": "index.js",
 	"scripts": {
-		"start": "npx tsx src/index.ts",
-		"dev": "cross-env DEV=true npx tsx watch src/start.ts"
+		"start": "pnpm tsx src/index.ts",
+		"dev": "cross-env DEV=true pnpm tsx watch src/start.ts"
 	},
 	"type": "module",
 	"keywords": [],
 	"author": "reitech",
 	"license": "ISC",
-	"packageManager": "pnpm@12.15.0",
 	"dependencies": {
 		"@fastify/cors": "^10.1.0",
 		"@fastify/multipart": "^9.0.3",
@@ -22,29 +20,20 @@
 		"@prisma/adapter-mariadb": "^7.0.0",
 		"@prisma/client": "7.0.0",
 		"bcryptjs": "^3.0.2",
-		"chalk": "^5.4.1",
-		"cross-env": "^7.0.3",
+		"chalk": "^6.0.1",
 		"dotenv": "^16.4.7",
 		"fastify": "^5.12.8",
 		"handlebars": "^4.7.8",
 		"mysql2": "^3.12.0",
-		"prisma": "^7.0.0",
-		"imagescript": "^4.0.1",
-		"tsx": "^4.20.6",
-		"typescript": "^5.7.3"
-	},
-	"pnpm": {
-		"onlyBuiltDependencies": [
-			"@prisma/client",
-			"@prisma/engines",
-			"bcrypt",
-			"esbuild",
-			"prisma"
-		]
+		"imagescript": "^4.0.1"
 	},
 	"devDependencies": {
-		"@types/node": "^22.13.4",
+		"@types/node": "^26.6.11",
 		"@types/ws": "^8.18.0",
-		"esbuild": "^0.28.2"
+		"esbuild": "^0.28.2",
+		"tsx": "^4.20.6",
+		"typescript": "^7.0.2",
+		"cross-env": "^7.0.3",
+		"prisma": "^7.0.0"
 	}
 }

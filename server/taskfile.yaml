@@ -1,22 +1,24 @@
 version: '3'
 
 tasks:
-    install:
-        cmds:
-            - pnpm install
-
     dev:
         cmds:
             - pnpm dev
 
-    build:
+    generate:
+        sources:
+            - prisma/schema.prisma
         cmds:
             - pnpm exec prisma generate
+
+    build:
+        cmds:
+            - task: generate
             - |
                 sh -c '
                 VERSION=$(node -p "require(\"./package.json\").version")
 
-                npx esbuild \
+                pnpm esbuild \
                 src/start.ts \
                 src/index.ts \
                 --bundle \
@@ -40,3 +42,7 @@ tasks:
             - './prisma/**/*.prisma'
         cmds:
             - pnpm prisma migrate dev
+
+    check:
+        - task: generate
+        - pnpm tsc --noEmit

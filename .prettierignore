@@ -1,0 +1,7 @@
+client/dist
+interface/.svelte-kit
+interface/src/generated
+server/src/generated
+pnpm-lock.yaml
+pnpm-workspace.yaml
+server/prisma.config.ts

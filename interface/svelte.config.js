@@ -17,8 +17,8 @@ const config = {
 			assets: '../client/dist/build',
 		}),
 		version: {
-			name: pkg.version
-		}
+			name: pkg.version,
+		},
 	},
 
 	compilerOptions: {
