@@ -1,4 +1,4 @@
-import type { RsaIdentity } from './RsaIdentity';
+import type { RsaIdentity } from '@concordia/core/schema/rsaIdentitySchema';
 
 declare global {
 	interface Window {

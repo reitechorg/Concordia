@@ -13,3 +13,15 @@ export const rsaIdentitySchema = z.object({
 	publicKey: z.string(),
 });
 export type RsaIdentity = z.infer<typeof rsaIdentitySchema>;
+
+export const storedIdentitySchema = z.object({
+	public: z.string(),
+	private: z.string(),
+});
+export type StoredIdentity = z.infer<typeof storedIdentitySchema>;
+
+export const exportedIdentitySchema = z.object({
+	...storedIdentitySchema.shape,
+	...rsaIdentitySchema.shape,
+});
+export type ExportedIdentitySchema = z.infer<typeof exportedIdentitySchema>;

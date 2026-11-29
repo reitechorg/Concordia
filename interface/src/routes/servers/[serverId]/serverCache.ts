@@ -3,7 +3,7 @@ import { logError } from '#lib/logger.js';
 import type { Server } from '@concordia/core/schema/serverSchema';
 
 export async function getChannels(server: Server) {
-	const channels = server.channels;
+	let channels = server.channels;
 	try {
 		const response = await fetch(`${server.serverUrl}/channels`, {
 			headers: {

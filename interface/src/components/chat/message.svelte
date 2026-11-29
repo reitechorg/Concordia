@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { parseMarkdownToHtml } from '#lib/markdown.js';
-	import type { Message as MessageType } from '../../../../core/types/Message';
+	import type { Message as MessageType } from '@concordia/core/schema/messageSchema';
 	import FileDangerIcon from '../icons/FileDangerIcon.svelte';
 	import LinkIcon from '../icons/LinkIcon.svelte';
 
@@ -18,11 +18,15 @@
 	{#if !hideAuthor}
 		<div class="mt-3 mb-1 flex items-center">
 			{#if message.author === null}
-				<div class="flex h-8 w-8 items-center justify-center rounded bg-purple-700 font-bold">De</div>
+				<div
+					class="flex h-8 w-8 items-center justify-center rounded bg-purple-700 font-bold">
+					De
+				</div>
 			{:else if message.author!.profileUrl}
 				<img src={message.author!.profileUrl} class="h-8 w-8 rounded" alt="" />
 			{:else}
-				<div class="flex h-8 w-8 items-center justify-center rounded bg-purple-700 font-bold">
+				<div
+					class="flex h-8 w-8 items-center justify-center rounded bg-purple-700 font-bold">
 					{message.author!.name.slice(0, 2)}
 				</div>
 			{/if}
@@ -32,13 +36,18 @@
 			<p class="ml-2 text-sm text-neutral-400">
 				{new Date(message.createdAt).toDateString() === new Date().toDateString()
 					? 'today'
-					: new Date(message.createdAt).toLocaleDateString()} at {new Date(message.createdAt).toLocaleTimeString().slice(0, 5)}
+					: new Date(message.createdAt).toLocaleDateString()} at {new Date(
+					message.createdAt,
+				)
+					.toLocaleTimeString()
+					.slice(0, 5)}
 			</p>
 		</div>
 	{/if}
 
 	<div class="relative">
 		<div class="ml-10 text-neutral-200">
+			<!-- eslint-disable-next-line svelte/no-at-html-tags -->
 			{@html parsedMessage}
 			<div class="absolute top-0.5 left-0 text-sm text-neutral-400 not-group-hover:hidden">
 				{new Date(message.createdAt).toLocaleTimeString().slice(0, 5)}
@@ -46,9 +55,12 @@
 		</div>
 
 		<div class="mb-0.5 ml-10 flex flex-col gap-2">
-			{#each message.files as file}
+			{#each message.files as file (file)}
 				{#if file.mimetype === 'image/jpeg' || file.mimetype === 'image/png' || file.mimetype === 'image/webp'}
-					<img src={`${file.url}`} class="max-h-80 max-w-80 rounded object-cover" alt={file.filename} />
+					<img
+						src={`${file.url}`}
+						class="max-h-80 max-w-80 rounded object-cover"
+						alt={file.filename} />
 				{:else}
 					<div class="flex w-max items-center gap-3 rounded bg-zinc-800 p-1 px-2">
 						<div class="h-6 w-6">

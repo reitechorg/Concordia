@@ -8,21 +8,25 @@
 		$state(null);
 
 	$effect(() => {
-		updateUser(activeServer.serverId);
+		void updateUser(activeServer.serverId);
 	});
 
-	async function updateUser(serverId: number) {
+	function updateUser(serverId: number) {
 		const server = serverList.servers.find(s => s.id === serverId);
 		if (server !== undefined) getIdentity(server);
 	}
 
-	async function getIdentity(server: Server) {
+	function getIdentity(server: Server) {
 		const identities = listIdentities();
 		const activeIdentity = identities.find(i => i.id == server.identityId);
+		if (!activeIdentity) {
+			throw new Error('No active identity');
+		}
+
 		user = {
-			username: activeIdentity!.user!.username,
-			description: activeIdentity!.user!.description,
-			profileUrl: activeIdentity!.user.profilePictureUrl ?? null,
+			username: activeIdentity.user.username,
+			description: activeIdentity.user.description,
+			profileUrl: activeIdentity.user.profilePictureUrl ?? null,
 		};
 	}
 </script>

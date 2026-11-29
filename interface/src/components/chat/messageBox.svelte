@@ -48,7 +48,7 @@
 	const enterCheck = (e: KeyboardEvent) => {
 		if (e.key === 'Enter') {
 			e.preventDefault();
-			sendMessage();
+			void sendMessage();
 		}
 	};
 
@@ -148,7 +148,7 @@
 		<!-- Tools -->
 		<div class="flex gap-2 px-0 py-2">
 			<button
-				class="flex cursor-pointer items-center gap-2 rounded-full border-1 border-dashed px-3 py-1 text-xs text-neutral-300 transition-all duration-200 hover:bg-zinc-900 hover:text-white"
+				class="flex cursor-pointer items-center gap-2 rounded-full border border-dashed px-3 py-1 text-xs text-neutral-300 transition-all duration-200 hover:bg-zinc-900 hover:text-white"
 				onclick={() => pushInfoToast('TODO', 'This function is WIP')}>
 				<div class="h-4 w-4">
 					<ImageIcon />
@@ -156,7 +156,7 @@
 				GIF
 			</button>
 			<button
-				class="flex cursor-pointer items-center gap-2 rounded-full border-1 border-dashed px-3 py-1 text-xs text-neutral-300 transition-all duration-200 hover:bg-zinc-900 hover:text-white"
+				class="flex cursor-pointer items-center gap-2 rounded-full border border-dashed px-3 py-1 text-xs text-neutral-300 transition-all duration-200 hover:bg-zinc-900 hover:text-white"
 				onclick={() =>
 					pushWarningToast(
 						'TODO longer text',
@@ -168,7 +168,7 @@
 				Poll
 			</button>
 			<button
-				class="flex cursor-pointer items-center gap-2 rounded-full border-1 border-dashed px-3 py-1 text-xs text-neutral-300 transition-all duration-200 hover:bg-zinc-900 hover:text-white"
+				class="flex cursor-pointer items-center gap-2 rounded-full border border-dashed px-3 py-1 text-xs text-neutral-300 transition-all duration-200 hover:bg-zinc-900 hover:text-white"
 				onclick={() => pushErrorToast('TODO', 'This function is WIP')}>
 				<div class="h-4 w-4">
 					<GameIcon />
@@ -176,7 +176,7 @@
 				Game
 			</button>
 			<button
-				class="flex cursor-pointer items-center gap-2 rounded-full border-1 border-dashed px-3 py-1 text-xs text-neutral-300 transition-all duration-200 hover:bg-zinc-900 hover:text-white"
+				class="flex cursor-pointer items-center gap-2 rounded-full border border-dashed px-3 py-1 text-xs text-neutral-300 transition-all duration-200 hover:bg-zinc-900 hover:text-white"
 				onclick={trrigetAttachment}>
 				<div class="h-4 w-4">
 					<FileIcon />

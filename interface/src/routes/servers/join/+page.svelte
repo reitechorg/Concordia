@@ -48,7 +48,7 @@
 		createWebsocket(clearUrl, server.token);
 
 		// Redirect to the server
-		goto(`/servers/${serverId}`, {
+		void goto(`/servers/${serverId}`, {
 			replaceState: true,
 		});
 	};

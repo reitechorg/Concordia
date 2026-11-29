@@ -1,7 +1,7 @@
 import { BrowserWindow, net } from 'electron';
 import { logError, logInfo } from '../../../utils/logger.js';
 
-export var websockets: {
+export let websockets: {
 	server: string;
 	ws: Electron.WebSocket;
 }[] = [];
@@ -13,7 +13,7 @@ setInterval(() => {
 	});
 }, 20 * 1000); // Every 20 seconds
 
-var wsErrors: {
+let wsErrors: {
 	server: string;
 	count: number;
 }[] = [];
@@ -51,7 +51,8 @@ export default function CreateWebSocket(server: string, win: BrowserWindow, toke
 	};
 
 	ws.onmessage = (msg: any) => {
-		if (msg.data.startsWith('{')) return win.webContents.send('ws:message', JSON.parse(msg.data));
+		if (msg.data.startsWith('{'))
+			return win.webContents.send('ws:message', JSON.parse(msg.data));
 
 		if (msg.data === 'Hello, world!' || msg.data === 'pong') return;
 
@@ -75,7 +76,9 @@ function errorHandle(server: string, win: BrowserWindow, token: string) {
 	let retry = 1000 * error.count;
 	if (error.count > 5) retry *= 2;
 
-	logError(`${server} failed ${error.count} time${error.count > 0 ? 's' : ''}, retrying in ${retry / 1000}s`);
+	logError(
+		`${server} failed ${error.count} time${error.count > 0 ? 's' : ''}, retrying in ${retry / 1000}s`,
+	);
 
 	// Delayed retry
 	websockets = websockets.filter(ws => ws.server !== server);

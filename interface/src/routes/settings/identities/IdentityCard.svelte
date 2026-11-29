@@ -17,12 +17,12 @@
 	).length;
 
 	let loading = $state(false);
-	const deleteIdentityHandler = async () => {
+	const deleteIdentityHandler = () => {
 		if (serverCount > 0) return;
 		if (loading) return;
 		loading = true;
 
-		await deleteIdentity(identity.id);
+		deleteIdentity(identity.id);
 		loading = false;
 
 		deleted = getIdentity(identity.id) === undefined;

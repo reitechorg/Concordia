@@ -15,14 +15,14 @@
 	},
 	"license": "MIT",
 	"dependencies": {
+		"@concordia/core": "workspace:*",
 		"@discordapp/twemoji": "^17.0.3",
 		"@fontsource-variable/funnel-sans": "^5.2.5",
 		"@paralleldrive/cuid2": "^3.3.0",
 		"@tailwindcss/vite": "^4.0.15",
 		"insane": "^2.6.2",
 		"tailwindcss": "^4.0.15",
-		"zod": "^4.3.6",
-		"@concordia/core": "workspace:*"
+		"zod": "^4.3.6"
 	},
 	"imports": {
 		"#lib/*": "./src/lib/*"
@@ -33,6 +33,7 @@
 		"@sveltejs/vite-plugin-svelte": "^7.3.2",
 		"@types/insane": "^1.0.0",
 		"@types/node": "^26.6.11",
+		"@types/wicg-file-system-access": "^2023.10.7",
 		"@typescript/native": "npm:typescript@^7.0.2",
 		"chalk": "^6.0.1",
 		"svelte": "^5.23.2",

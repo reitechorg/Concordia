@@ -1,5 +1,5 @@
 import { autoUpdater } from '../../../modules/updater.js';
 
-export async function InstallUpdate() {
+export function InstallUpdate() {
 	autoUpdater.quitAndInstall();
 }

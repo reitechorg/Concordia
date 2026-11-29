@@ -50,7 +50,7 @@
 		const file = await handle.getFile();
 		const content = await file.text();
 
-		const result = await window.rsa.import(content, '751842');
+		const result = window.rsa.import(content, '751842');
 
 		saveIdentities(result);
 

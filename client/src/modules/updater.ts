@@ -26,5 +26,5 @@ export function initUpdates(win: BrowserWindow) {
 		win.webContents.send('update:available');
 	});
 
-	autoUpdater.checkForUpdates();
+	void autoUpdater.checkForUpdates();
 }

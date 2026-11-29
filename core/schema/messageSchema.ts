@@ -7,7 +7,7 @@ import { fileSchema } from './fileSchema';
 export const messageSchema = z.object({
 	id: idSchema,
 	text: z.string().optional(),
-	files: fileSchema,
+	files: fileSchema.array(),
 	authorId: idSchema,
 	channelId: idSchema,
 	createdAt: dateSchema,

@@ -4,7 +4,9 @@
 	import { deleteChannel as DeleteChannel } from '#lib/channels/deleteChannel.js';
 	import { hasPermission } from '#lib/permissions/hasPermission.js';
 	import { Permissions } from '../../generated/enums';
-	let { server } = $props();
+	import type { Server } from '@concordia/core/schema/serverSchema';
+
+	let { server }: { server: Server } = $props();
 
 	let visible = $state(false);
 	let x = $state(0);
@@ -32,7 +34,7 @@
 	}
 
 	function deleteChannel() {
-		DeleteChannel(channelId, server);
+		void DeleteChannel(channelId, server);
 	}
 
 	function createChannel() {
@@ -51,7 +53,9 @@
 	}} />
 
 {#if visible}
-	<div class="absolute z-10 flex w-40 flex-col items-center gap-1 rounded bg-zinc-950 p-1" style="top: {y}px; left: {x}px;">
+	<div
+		class="absolute z-10 flex w-40 flex-col items-center gap-1 rounded bg-zinc-950 p-1"
+		style="top: {y}px; left: {x}px;">
 		{#if hasPermission(Permissions.CHANNEL_CREATE)}
 			<StyledButton onclick={createChannel}>Add channel</StyledButton>
 		{/if}
