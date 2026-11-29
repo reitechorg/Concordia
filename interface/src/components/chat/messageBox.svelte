@@ -9,6 +9,8 @@
 	import GameIcon from '../icons/GameIcon.svelte';
 	import EmojiIcon from '../icons/EmojiIcon.svelte';
 	import SendIcon from '../icons/SendIcon.svelte';
+	import { pushToast, toasts } from '../store.svelte';
+	import InfoIcon from '../icons/InfoIcon.svelte';
 	type Props = {
 		server: Server;
 		channelId: string;
@@ -147,7 +149,7 @@
 		<div class="flex gap-2 px-0 py-2">
 			<button
 				class="flex cursor-pointer items-center gap-2 rounded-full border-1 border-dashed px-3 py-1 text-xs text-neutral-300 transition-all duration-200 hover:bg-zinc-900 hover:text-white"
-				onclick={() => logInfo('TODO')}>
+				onclick={() => pushToast('TODO', 'This function is WIP', InfoIcon)}>
 				<div class="h-4 w-4">
 					<ImageIcon />
 				</div>
@@ -155,7 +157,7 @@
 			</button>
 			<button
 				class="flex cursor-pointer items-center gap-2 rounded-full border-1 border-dashed px-3 py-1 text-xs text-neutral-300 transition-all duration-200 hover:bg-zinc-900 hover:text-white"
-				onclick={() => logInfo('TODO')}>
+				onclick={() => pushToast('TODO', 'This function is WIP', InfoIcon)}>
 				<div class="h-4 w-4">
 					<PollIcon />
 				</div>
@@ -163,7 +165,7 @@
 			</button>
 			<button
 				class="flex cursor-pointer items-center gap-2 rounded-full border-1 border-dashed px-3 py-1 text-xs text-neutral-300 transition-all duration-200 hover:bg-zinc-900 hover:text-white"
-				onclick={() => logInfo('TODO')}>
+				onclick={() => pushToast('TODO', 'This function is WIP', InfoIcon)}>
 				<div class="h-4 w-4">
 					<GameIcon />
 				</div>

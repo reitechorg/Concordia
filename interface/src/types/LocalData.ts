@@ -22,3 +22,9 @@ export type Channel = {
 	title: string;
 	description?: string;
 };
+
+export type Toast = {
+	title: string;
+	description?: string;
+	icon: any;
+};
