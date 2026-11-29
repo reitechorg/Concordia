@@ -50,8 +50,9 @@ export default defineConfig({
 		viteStaticCopy({
 			targets: [
 				{
-					src: 'node_modules/@discordapp/twemoji/dist/svg',
-					dest: 'emoji',
+					src: 'node_modules/@discordapp/twemoji/dist/svg/*.svg',
+					dest: 'emoji/svg',
+					rename: { stripBase: true },
 				},
 			],
 		}),
