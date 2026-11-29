@@ -20,7 +20,7 @@
 	async function showToast(newToast: Toast) {
 		toast = newToast;
 		visible = true;
-		await sleep(1000);
+		await sleep(2000);
 		toast = null;
 		await sleep(150);
 		visible = false;
@@ -42,16 +42,21 @@
 {#if toast && visible}
 	<div
 		transition:notificationTransition={{ delay: 0, duration: 150 }}
-		class="absolute top-2 right-2 z-10 h-20 w-60 transition-all duration-200">
-		<div class="absolute flex w-full items-center gap-2 rounded bg-zinc-800 p-2">
-			<div class="rounded bg-zinc-950 p-2">
+		class="absolute top-2 right-2 z-10 h-20 w-72 transition-all duration-200">
+		<div class="absolute flex w-full items-center gap-2 rounded bg-zinc-950 p-2">
+			<div
+				class="rounded {toast.level === 'INFO'
+					? 'bg-green-600'
+					: toast.level === 'WARN'
+						? 'bg-yellow-600'
+						: 'bg-red-600'} p-2">
 				<div class="h-6 w-6">
 					<toast.icon />
 				</div>
 			</div>
 			<div class="flex flex-col">
 				<h1 class="font-bold">{toast.title}</h1>
-				<p class="text-sm">{toast.description}</p>
+				<p class="text-sm text-pretty">{toast.description}</p>
 			</div>
 		</div>
 	</div>

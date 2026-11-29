@@ -3,6 +3,9 @@
 // import { LazyStore } from "@tauri-apps/plugin-store";
 import type { Message } from '../../../core/types/Message';
 import type { Channel, Toast } from '../types/LocalData';
+import ErrorIcon from './icons/ErrorIcon.svelte';
+import InfoIcon from './icons/InfoIcon.svelte';
+import WarnIcon from './icons/WarnIcon.svelte';
 // import { LazyStore } from "@tauri-apps/plugin-store";
 // import type { Message } from "../types/Message";
 
@@ -56,6 +59,23 @@ export function deleteChannel(channelId: string) {
 	if (activeChannel.channelId === channelId) activeChannel.channelId = 'none';
 }
 
-export function pushToast(title: string, description: string, icon: any) {
-	toasts.toasts.push({ title, description, icon });
+export function pushToast(
+	title: string,
+	description: string,
+	icon: any,
+	level: 'INFO' | 'WARN' | 'ERROR',
+) {
+	toasts.toasts.push({ title, description, icon, level });
+}
+
+export function pushInfoToast(title: string, description: string) {
+	pushToast(title, description, InfoIcon, 'INFO');
+}
+
+export function pushWarningToast(title: string, description: string) {
+	pushToast(title, description, WarnIcon, 'WARN');
+}
+
+export function pushErrorToast(title: string, description: string) {
+	pushToast(title, description, ErrorIcon, 'ERROR');
 }
