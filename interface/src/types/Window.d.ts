@@ -1,4 +1,5 @@
 import type { RsaIdentity } from '@concordia/core/schema/rsaIdentitySchema';
+import type { WebsocketMessage } from '@concordia/core/types/WebsocketMessage';
 
 declare global {
 	interface Window {
@@ -14,11 +15,11 @@ declare global {
 		ws: {
 			closeAll: () => void;
 			connect: (server: string, token: string) => WebSocket;
-			message: (msg: string) => void;
+			message: (callback: (msg: WebsocketMessage) => void) => void;
 		};
 
 		dl: {
-			open: (link: string) => void;
+			open: (callback: (link: string) => void) => void;
 		};
 
 		update: {

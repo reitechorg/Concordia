@@ -36,8 +36,7 @@
 		<SideBar {exitSettings} />
 
 		<div class="w-full">
-			<div
-				class="flex h-15 w-full flex-col justify-center border-l border-l-neutral-700 bg-zinc-900 px-4">
+			<div class="flex h-15 w-full flex-col justify-center border-l border-l-neutral-700 bg-zinc-900 px-4">
 				<h2 class="text-lg font-bold">{title}</h2>
 				<p class="text-neutral-300">
 					{description}

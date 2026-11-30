@@ -14,10 +14,7 @@ void loadServerIcon();
 void runHTTPServer();
 
 // Start update handler
-if (
-	process.env.AUTO_UPDATE !== 'false' &&
-	(process.env.SERVER_UUID === undefined || process.env.SERVER_UUID === null)
-) {
+if (process.env.AUTO_UPDATE !== 'false' && (process.env.SERVER_UUID === undefined || process.env.SERVER_UUID === null)) {
 	void updateHandler();
 	setInterval(
 		() => {

@@ -22,8 +22,8 @@
 	// svelte-ignore non_reactive_update
 	let contextMenu: ContextMenu;
 
-	function openContextMenu(event: PointerEvent) {
-		// it'snot any,but it complains :(
+	function openContextMenu(event: MouseEvent & { currentTarget: EventTarget & HTMLDivElement }) {
+		// it's not any,but it complains :(
 		// eslint-disable-next-line @typescript-eslint/no-unsafe-call
 		contextMenu.handleContextMenu(event);
 	}

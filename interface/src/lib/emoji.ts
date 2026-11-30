@@ -36,10 +36,8 @@ const codepointRedirects: Record<string, string> = {
 	'1f441-fe0f-200d-1f5e8-fe0f': '1f441-200d-1f5e8',
 };
 
-export const hexCodepointFromDecRaw = (codePoints: number[]) =>
-	codePoints.map(point => point.toString(16)).join('-');
-export const emojiFromDecCodepoint = (codePoints: number[]) =>
-	codePoints.map(point => String.fromCodePoint(point)).join('');
+export const hexCodepointFromDecRaw = (codePoints: number[]) => codePoints.map(point => point.toString(16)).join('-');
+export const emojiFromDecCodepoint = (codePoints: number[]) => codePoints.map(point => String.fromCodePoint(point)).join('');
 
 export const hexCodepointFromDec = (codePoints: number[]) => {
 	codePoints = [...codePoints];
@@ -50,8 +48,7 @@ export const hexCodepointFromDec = (codePoints: number[]) => {
 	const redirectedCodepoint = codepointRedirects[hexCodepoint] || hexCodepoint;
 	return redirectedCodepoint;
 };
-export const getEmojiFromCodepoint = (codepoint: string) =>
-	twemoji.convert.fromCodePoint(codepoint);
+export const getEmojiFromCodepoint = (codepoint: string) => twemoji.convert.fromCodePoint(codepoint);
 export const getCodepointFromEmoji = (emoji: string) => twemoji.convert.toCodePoint(emoji);
 export const getEmojiUrlFromCodepoint = (codepoint: string) => `/emoji/svg/${codepoint}.svg`;
 export const getEmojiUrl = (emoji: string) => getEmojiFromCodepoint(getCodepointFromEmoji(emoji));
@@ -69,5 +66,4 @@ export const getEmojiSvgFromCodepoint = async (codepoint: string) => {
 	await prefetchEmoji(codepoint);
 	return emojiCahce.get(codepoint);
 };
-export const getEmojiSvg = (emoji: string) =>
-	getEmojiUrlFromCodepoint(getCodepointFromEmoji(emoji));
+export const getEmojiSvg = (emoji: string) => getEmojiUrlFromCodepoint(getCodepointFromEmoji(emoji));

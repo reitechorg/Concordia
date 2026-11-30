@@ -11,9 +11,7 @@ export default function ApiStatus(req: FastifyRequest, res: FastifyReply) {
 
 	if (process.env.AUTO_UPDATE !== 'false')
 		ServerData = JSON.parse(
-			fs
-				.readFileSync(path.join(process.env.FILE_PATH!, 'server', '.serverdata.json'))
-				.toString(),
+			fs.readFileSync(path.join(process.env.FILE_PATH!, 'server', '.serverdata.json')).toString(),
 		) as ServerDataJson;
 
 	res.send({

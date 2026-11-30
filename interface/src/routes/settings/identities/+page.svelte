@@ -92,9 +92,7 @@
 	{:else}
 		<p class="text-center">No identities found</p>
 	{/each}
-	<button
-		onclick={createIdentity}
-		class="flex cursor-pointer items-center justify-center gap-2 rounded bg-zinc-900 p-2">
+	<button onclick={createIdentity} class="flex cursor-pointer items-center justify-center gap-2 rounded bg-zinc-900 p-2">
 		<div class="mb-0.5 h-5 w-5">
 			<PlusIcon />
 		</div>

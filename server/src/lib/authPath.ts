@@ -4,10 +4,7 @@ import Authenticate from '../middlewares/authenticate.js';
 
 const authenticatedPathRegistrator =
 	(fastify: Fastify.FastifyInstance, method: HTTPMethods) =>
-	(
-		url: string,
-		handler: (req: FastifyRequest, res: Fastify.FastifyReply) => void | Promise<void>,
-	) => {
+	(url: string, handler: (req: FastifyRequest, res: Fastify.FastifyReply) => void | Promise<void>) => {
 		fastify.route({
 			method,
 			url,

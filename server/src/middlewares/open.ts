@@ -12,11 +12,7 @@ const cookiejar = (res: FastifyReply) => {
 	res.status(410).send("I'm a cookiejar."); // 🫖
 };
 
-export default function OpenCheck(
-	req: FastifyRequest,
-	res: FastifyReply,
-	done: HookHandlerDoneFunction,
-) {
+export default function OpenCheck(req: FastifyRequest, res: FastifyReply, done: HookHandlerDoneFunction) {
 	if (process.env.OPEN === 'tea') return teapot(res);
 	if (process.env.OPEN === 'cookie') return cookiejar(res);
 	if (process.env.OPEN === 'true') return done();

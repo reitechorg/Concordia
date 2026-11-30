@@ -42,6 +42,8 @@ const updateHandler = async () => {
 	const handle = await fs.promises.open(outputPath, 'w');
 
 	try {
+		// eslint-disable-next-line @typescript-eslint/ban-ts-comment
+		//@ts-ignore
 		for await (const chunk of Readable.fromWeb(response.body)) {
 			await handle.write(chunk);
 		}

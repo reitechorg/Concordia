@@ -16,9 +16,7 @@
 <div class="relative w-50 bg-zinc-950">
 	<div class="flex flex-col gap-1">
 		<div class="flex h-15 w-full rounded bg-zinc-900 px-2">
-			<button
-				class="flex w-full cursor-pointer items-center justify-start gap-2"
-				onclick={exitSettings}>
+			<button class="flex w-full cursor-pointer items-center justify-start gap-2" onclick={exitSettings}>
 				<div class="h-5 w-5">
 					<ChevronLeft />
 				</div>

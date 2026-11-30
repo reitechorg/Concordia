@@ -16,7 +16,7 @@
 
 	let channelId = '';
 
-	export function handleContextMenu(event: PointerEvent) {
+	export function handleContextMenu(event: Pick<PointerEvent, 'clientX' | 'clientY' | 'target' | 'preventDefault'>) {
 		event.preventDefault();
 
 		let target = event.target as HTMLElement;

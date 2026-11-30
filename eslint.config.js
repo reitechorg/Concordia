@@ -9,6 +9,7 @@ export default tseslint.config(
 		ignores: [
 			'**/node_modules',
 			'client/dist',
+			'core/dist',
 			'server/build',
 			'interface/.svelte-kit',
 			'interface/src/generated',
