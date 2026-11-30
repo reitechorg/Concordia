@@ -29,8 +29,6 @@ export default async function ApiRegister(req: FastifyRequest<{ Body: BodyType }
 
 	if (user) return res.status(400).send({ message: 'User already exists!' });
 
-	console.log(publicKey);
-
 	// Create new user
 	const newUser = await db.user.create({
 		data: {

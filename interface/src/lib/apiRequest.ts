@@ -1,4 +1,5 @@
 import { HttpMethod } from '@concordia/core/schema/httpMethodSchema';
+import { logError } from './logger';
 
 export default async function apiRequest(method: HttpMethod.DELETE, url: string, body?: unknown, token?: string): Promise<boolean>;
 export default async function apiRequest<TResponse = unknown>(
@@ -26,7 +27,7 @@ export default async function apiRequest<TResponse = unknown>(
 		});
 
 		if (response.status !== 200) {
-			console.log(response);
+			logError(`Failed api request to ${url}`, response);
 
 			return false;
 		}

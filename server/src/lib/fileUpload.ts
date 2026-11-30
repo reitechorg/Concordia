@@ -37,11 +37,13 @@ export default async function fileUpload(req: RequestWithUser, res: FastifyReply
 	// Process all files
 	await Promise.all(
 		data.files.map(async file => {
-			console.log(file.mimetype);
 			// Make sure filetype is accepted
 			if (options?.acceptTypes && !options.acceptTypes.includes(file.mimetype)) return errorUnsuported(res, file.mimetype); // Check for overriden types
 
-			if (!acceptTypes.includes(file.mimetype)) return errorUnsuported(res, file.mimetype); // Check for safe types
+			if (!acceptTypes.includes(file.mimetype)) {
+				logWarn('Attempted upload of an unsupported mimetype: ', file.mimetype);
+				return errorUnsuported(res, file.mimetype); // Check for safe types
+			}
 
 			// Get the file type extension
 			let type;

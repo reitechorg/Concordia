@@ -106,7 +106,6 @@
 		if (typeof data === 'boolean') {
 			throw new Error('Failed to get user');
 		}
-		console.log(data);
 
 		permUser.roles = data.data.roles;
 	}

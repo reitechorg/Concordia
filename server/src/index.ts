@@ -33,6 +33,6 @@ else if (process.argv.includes('--start-child')) {
 
 	child.on('error', console.error);
 	child.on('exit', code => {
-		console.log('Child exited:', code);
+		logInfo('Child exited:', code);
 	});
 }

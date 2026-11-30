@@ -31,7 +31,6 @@
 			});
 
 			const data = (await serverData.json()) as ApiStatus;
-			console.log(data);
 
 			if (serverData.status !== 200) {
 				serverFound = false;

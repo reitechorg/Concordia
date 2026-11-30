@@ -5,6 +5,7 @@
 	import { createWebsocket } from '#lib/webSockets.js';
 	import { serverList } from '../../../components/servers-ui/getServers.svelte';
 	import { joinData } from './joinController.svelte';
+	import { pushErrorToast } from '../../../components/store.svelte';
 
 	const identities = listIdentities();
 
@@ -25,12 +26,12 @@
 		if (!identity) return;
 		const result = await loginRSA(identity, joinData.url!);
 		if (typeof result === 'boolean') {
-			// TODO throw  toast
+			pushErrorToast('Connection failed', 'Logging into server failed');
 			throw Error('Failed to login/register RSA');
 		}
 
 		if (typeof result === 'string' && result === 'password') {
-			// TODO throw toast
+			pushErrorToast('Connection failed', 'Login using password is unsupported');
 			throw Error('Not implemented');
 		}
 
@@ -95,11 +96,11 @@
 						}}
 						class="flex w-35 cursor-pointer flex-col items-center rounded bg-zinc-800 p-2"
 						class:color={identity.id === selectedIdentity}>
-						<div class="mb-2">
+						<div class="mb-2 h-20 w-20">
 							{#if identity.user.profilePictureUrl}
 								<img src={identity.user.profilePictureUrl} alt={identity.user.username} />
 							{:else}
-								<div class="flex h-20 w-20 items-center justify-center rounded bg-violet-400 text-2xl font-bold">
+								<div class="flex h-full w-full items-center justify-center rounded bg-violet-400 text-2xl font-bold">
 									{identity.user.username[0] ?? ''}{identity.user.username[1]?.toLowerCase() ?? ''}
 								</div>
 							{/if}

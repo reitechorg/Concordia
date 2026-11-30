@@ -51,6 +51,7 @@ export default async function runHTTPServer() {
 	// Register cors
 	await fastify.register(cors, {
 		origin: true,
+		methods: ['GET', 'POST', 'DELETE', 'PUT', 'PATCH'],
 		allowedHeaders: ['content-type', 'accept', 'authorization'],
 	});
 
