@@ -1,30 +1,18 @@
 import { createId } from '@paralleldrive/cuid2';
-import type {
-	RsaIdentity,
-	RsaIdentityUserDefaults,
-} from '@concordia/core/schema/rsaIdentitySchema';
+import type { RsaIdentity, RsaIdentityUserDefaults } from '@concordia/core/schema/rsaIdentitySchema';
 
 // RSA key fuctions
-const generateRsaKeyPair = (keyId: string) => {
-	return window.rsa.create(keyId);
+const generateRsaKeyPair = async (keyId: string) => {
+	return await window.rsa.create(keyId);
 };
 
-export const signWithRsaKey = (payload: string, keyId: string) => {
-	return window.rsa.sign(payload, keyId);
+export const signWithRsaKey = async (payload: string, keyId: string) => {
+	return await window.rsa.sign(payload, keyId);
 };
-
-// const getPublicRsaKey = (keyId: string) => {
-// 	return window.rsa.getPublic(keyId);
-// };
 
 const deleteRsaKeyPair = (keyId: string) => {
 	return window.rsa.delete(keyId);
 };
-
-// const listRsaKeyIds = () => {
-//	throw new Error('Not implemented'); // TODO: Replace with Electrons API
-//	// const result = await invoke<string[]>('list_rsa_keys');
-//};
 
 // Identity functions
 export function saveIdentities(identities: RsaIdentity[]) {
@@ -55,9 +43,9 @@ export function deleteIdentity(identityId: string) {
 	deleteRsaKeyPair(identityId);
 }
 
-export function createIdentity(defaultUserProperties: RsaIdentityUserDefaults) {
+export async function createIdentity(defaultUserProperties: RsaIdentityUserDefaults) {
 	const identityId = createId();
-	const publicKey = generateRsaKeyPair(identityId);
+	const publicKey = await generateRsaKeyPair(identityId);
 	const identity = {
 		id: identityId,
 		user: defaultUserProperties,

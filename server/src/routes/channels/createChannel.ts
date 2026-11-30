@@ -3,7 +3,7 @@ import db from '../../modules/database.js';
 import { UpdateConnections } from '../../lib/handleMessage.js';
 import { logInfo } from '../../lib/logger.js';
 import hasPermission from '../../lib/hasPermission.js';
-import { Permissions } from '../../generated/client.js';
+import { Permissions } from '@concordia/core/generated/enums';
 import { RequestWithUser } from '../../types/RequestWithUser.js';
 
 interface Body {

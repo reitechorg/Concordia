@@ -1,5 +1,5 @@
 import { PrismaMariaDb } from '@prisma/adapter-mariadb';
-import { PrismaClient } from '../generated/client.js';
+import { PrismaClient } from '@concordia/core/types/prisma';
 import dotenv from 'dotenv';
 dotenv.config();
 
@@ -27,12 +27,13 @@ const adapter = new PrismaMariaDb({
 	...parseMysqlConnectionString(process.env.DATABASE_URL!),
 });
 
+// I have no idea where to even start giving this types
 const db = new PrismaClient({ adapter }).$extends({
 	result: {
 		file: {
 			url: {
 				needs: { id: true },
-				compute(file) {
+				compute(file: { id: string }) {
 					return `${process.env.URL}/files/${file.id}`;
 				},
 			},
@@ -40,15 +41,18 @@ const db = new PrismaClient({ adapter }).$extends({
 	},
 	query: {
 		$allModels: {
-			async $allOperations({ args, query }) {
+			// eslint-disable-next-line @typescript-eslint/no-explicit-any
+			async $allOperations({ args, query }: { args: any; query: any }) {
+				// eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-call
 				const result = await query(args);
+				// eslint-disable-next-line @typescript-eslint/no-unsafe-return
 				return convertBytesToStrings(result);
 			},
 		},
 	},
 });
 
-function convertBytesToStrings(obj: any): any {
+function convertBytesToStrings<T>(obj: T): T | string {
 	if (obj === null || obj === undefined) return obj;
 
 	if (obj instanceof Date) {
@@ -57,16 +61,6 @@ function convertBytesToStrings(obj: any): any {
 
 	if (obj instanceof Uint8Array) {
 		return Buffer.from(obj).toString('utf-8');
-	}
-
-	if (Array.isArray(obj)) {
-		return obj.map(convertBytesToStrings);
-	}
-
-	if (typeof obj === 'object') {
-		return Object.fromEntries(
-			Object.entries(obj).map(([key, value]) => [key, convertBytesToStrings(value)]),
-		);
 	}
 
 	return obj;

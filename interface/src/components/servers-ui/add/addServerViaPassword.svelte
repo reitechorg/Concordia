@@ -1,6 +1,7 @@
 <script lang="ts">
 	import apiRequest from '#lib/apiRequest.js';
-	import { debounce } from '#lib/debounce.js';
+	// import { debounce } from '#lib/debounce.js';
+	import { HttpMethod } from '@concordia/core/schema/httpMethodSchema';
 	import Modal from '../../core/modal.svelte';
 	import { serverList } from '../getServers.svelte';
 
@@ -29,61 +30,61 @@
 
 	const serverId = serverList.servers.length;
 
-	const fetchServerData = async (url: string) => {
-		try {
-			const serverData = await fetch(`${url}/status`, {
-				method: 'GET',
-				headers: {
-					Accept: '*/*',
-				},
-			});
+	// TODO, password login
+	// const fetchServerData = async (url: string) => {
+	// try {
+	// const serverData = await fetch(`${url}/status`, {
+	// 	method: 'GET',
+	// 	headers: {
+	// 		Accept: '*/*',
+	// 	},
+	// });
 
-			const data = await serverData.json();
-			if (serverData.status !== 200) {
-				serverFound = false;
-				return;
-			} else serverFound = true;
+	// const data = await serverData.json();
+	// console.log(data);
 
-			server.iconUrl = data.iconUrl;
-			server.name = data.name;
-			server.description = data.description;
-		} catch {
-			console.error('Server not found at URL:', url);
-			serverFound = false;
-		}
-	};
+	// if (serverData.status !== 200) {
+	// 	serverFound = false;
+	// 	return;
+	// } else serverFound = true;
 
-	const fetchServerDataDebounce = debounce(fetchServerData, 300);
+	// server.iconUrl = data.iconUrl;
+	// server.name = data.name;
+	// server.description = data.description;
+	// 	} catch {
+	// 		console.error('Server not found at URL:', url);
+	// 		serverFound = false;
+	// 	}
+	// };
 
-	$effect(() => {
-		if (
-			formData.serverURL.length > 7 &&
-			(formData.serverURL.startsWith('https://') || formData.serverURL.startsWith('http://'))
-		)
-			fetchServerDataDebounce(formData.serverURL);
-	});
+	// const fetchServerDataDebounce = debounce(fetchServerData, 300);
+
+	// $effect(() => {
+	// 	if (formData.serverURL.length > 7 && (formData.serverURL.startsWith('https://') || formData.serverURL.startsWith('http://')))
+	// 		fetchServerDataDebounce(formData.serverURL);
+	// });
 
 	const handleLogin = async () => {
 		if (!serverFound) return;
 
-		const data = await apiRequest('POST', `${formData.serverURL}/login`, {
+		const data = await apiRequest(HttpMethod.POST, `${formData.serverURL}/login`, {
 			username: formData.username,
 			password: formData.password,
 		});
 
 		if (!data) return; // TODO add error handler
 
-		serverList.servers.push({
-			id: serverId,
-			name: server.name,
-			iconUrl: server.iconUrl ?? '',
-			serverUrl: formData.serverURL,
-			username: formData.username,
-			token: data.token,
-			channels: data?.channels ?? [],
-			identityId: 'password',
-			identity: null,
-		});
+		// serverList.servers.push({
+		// 	id: serverId,
+		// 	name: server.name,
+		// 	iconUrl: server.iconUrl ?? '',
+		// 	serverUrl: formData.serverURL,
+		// 	username: formData.username,
+		// 	token: data.token,
+		// 	channels: data?.channels ?? [],
+		// 	identityId: 'password',
+		// 	identity: null,
+		// });
 
 		serverList.servers = serverList.servers; // Trigger reactivity
 
@@ -92,7 +93,7 @@
 
 	const handleRegister = async () => {
 		if (!serverFound) return;
-		const data = await apiRequest('POST', `${formData.serverURL}/register`, {
+		const data = await apiRequest(HttpMethod.POST, `${formData.serverURL}/register`, {
 			username: formData.username,
 			password: formData.password,
 		});
@@ -100,17 +101,17 @@
 		if (!data) return; // TODO add error handler
 		if (serverList.servers.find(server => server.serverUrl === formData.serverURL)) return;
 
-		serverList.servers.push({
-			id: serverId,
-			name: server.name,
-			iconUrl: server.iconUrl ?? '',
-			serverUrl: formData.serverURL,
-			username: formData.username,
-			token: data.token,
-			channels: data?.channels ?? [],
-			identityId: 'password',
-			identity: null,
-		});
+		// serverList.servers.push({
+		// 	id: serverId,
+		// 	name: server.name,
+		// 	iconUrl: server.iconUrl ?? '',
+		// 	serverUrl: formData.serverURL,
+		// 	username: formData.username,
+		// 	token: data.token,
+		// 	channels: data?.channels ?? [],
+		// 	identityId: 'password',
+		// 	identity: null,
+		// });
 
 		serverList.servers = serverList.servers; // Trigger reactivity
 
@@ -138,10 +139,7 @@
 		</div>
 		<form>
 			<label>Server URL:</label>
-			<input
-				type="text"
-				bind:value={formData.serverURL}
-				placeholder="https://ca.example.com" />
+			<input type="text" bind:value={formData.serverURL} placeholder="https://ca.example.com" />
 
 			<label>Username:</label>
 			<input type="text" bind:value={formData.username} placeholder="ACoolName!" />

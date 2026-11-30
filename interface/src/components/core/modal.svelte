@@ -1,5 +1,7 @@
 <script lang="ts">
-	let { children, open = $bindable(false) } = $props();
+	import type { Snippet } from 'svelte';
+
+	let { children, open = $bindable(false) }: { children: Snippet; open: boolean } = $props();
 
 	const escKeyHandler = (e: KeyboardEvent) => {
 		if (e.key === 'Escape') {

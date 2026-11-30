@@ -1,13 +1,13 @@
 import { FastifyReply } from 'fastify';
 import db from '../../modules/database.js';
 import hasPermission from '../../lib/hasPermission.js';
-import { Permissions } from '../../generated/client.js';
+import { Permissions } from '@concordia/core/generated/enums';
 import { RequestWithUser } from '../../types/RequestWithUser.js';
 import unauthorized from '../../lib/noPermission.js';
 import { logInfo } from '../../lib/logger.js';
 
 export default async function ApiDeleteRole(req: RequestWithUser, res: FastifyReply) {
-	if (!hasPermission(req.user!, Permissions.ROLE_DELETE)) return unauthorized(res);
+	if (req.user === undefined || !hasPermission(req.user, Permissions.ROLE_DELETE)) return unauthorized(res);
 
 	const { roleId } = req.params as { roleId: string };
 	if (!roleId || roleId == ':roleId') return res.status(400).send('Malformed request');

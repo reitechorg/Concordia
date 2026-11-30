@@ -6,7 +6,7 @@
 	const handleClick = () => {
 		pushHistory(window.location.pathname);
 
-		goto('/settings/servers');
+		void goto('/settings/servers');
 	};
 </script>
 

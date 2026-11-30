@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { serverList } from '../components/servers/getServers.svelte';
+	import { serverList } from '../components/servers-ui/getServers.svelte';
 	import { goto } from '$app/navigation';
 	import { listIdentities } from '#lib/identityManagement.js';
 	import Loading from '../components/core/loading.svelte';

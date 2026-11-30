@@ -65,13 +65,9 @@ export default async function runHTTPServer() {
 	// Websocket handle
 	fastify.register(function (fastify) {
 		fastify.get('/ws', { websocket: true, preValidation: Authenticate }, socket => {
-			socket.on('message', (msg: any) => {
-				incomingMessage(msg, socket);
-			});
+			socket.on('message', (msg: Buffer) => incomingMessage(msg, socket));
 
-			socket.on('error', (e: Error) => {
-				logError('Socket failed', e);
-			});
+			socket.on('error', (e: Error) => logError('Socket failed', e));
 
 			socket.on('close', code => {
 				if (code === 1001 || code === 1000) return;

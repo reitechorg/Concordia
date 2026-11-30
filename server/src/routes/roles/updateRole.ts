@@ -1,7 +1,7 @@
 import { FastifyReply } from 'fastify';
 import db from '../../modules/database.js';
 import hasPermission from '../../lib/hasPermission.js';
-import { Permissions } from '../../generated/client.js';
+import { Permissions } from '@concordia/core/generated/enums';
 import { RequestWithUser } from '../../types/RequestWithUser.js';
 import unauthorized from '../../lib/noPermission.js';
 import { logInfo } from '../../lib/logger.js';
@@ -14,8 +14,7 @@ export default async function ApiUpdateRoles(req: RequestWithUser, res: FastifyR
 		title?: string;
 		permissions: [];
 	};
-	if (!roleId || roleId == ':roleId' || !req.body)
-		return res.status(400).send('Malformed request');
+	if (!roleId || roleId == ':roleId' || !req.body) return res.status(400).send('Malformed request');
 
 	try {
 		const role = await db.role.update({

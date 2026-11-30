@@ -10,13 +10,21 @@
 	"author": "",
 	"license": "ISC",
 	"dependencies": {
-		"zod": "^4.3.6"
+		"zod": "^4.3.6",
+		"@prisma/client": "7.10.1"
 	},
 	"devDependencies": {
-		"typescript": "^7.0.2"
+		"typescript": "^7.0.2",
+		"prisma": "^7.0.0"
 	},
 	"exports": {
 		"./schema/*": "./schema/*.ts",
-		"./types/*": "./types/*.ts"
+		"./types/*": "./types/*.ts",
+		"./api/*": "./api/*.ts",
+		"./generated/*": {
+			"types": "./generated/*.ts",
+			"import": "./generated/*.ts"
+		},
+		"./db/*": "./db/*"
 	}
 }

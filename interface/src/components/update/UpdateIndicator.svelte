@@ -19,7 +19,8 @@
 			<DownloadIcon />
 		</div>
 
-		{#if updateInfo.isDownloading}
+		<!-- Probably gonna delete, no longer used, download is done on background, install doesn't have progress-->
+		<!-- {#if updateInfo.isDownloading}
 			<div class="h-0.5 w-8/12 overflow-hidden rounded-full bg-neutral-600">
 				<div
 					class="h-full bg-green-500 transition-all"
@@ -40,6 +41,6 @@
 						: `Version ${updateInfo.newVersion}`}
 				</div>
 			</div>
-		</div>
+		</div> -->
 	</button>
 {/if}

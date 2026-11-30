@@ -1,11 +1,12 @@
 import { HttpMethod } from '@concordia/core/schema/httpMethodSchema';
 
-export default async function apiRequest(
-	method: HttpMethod.DELETE,
+export default async function apiRequest(method: HttpMethod.DELETE, url: string, body?: unknown, token?: string): Promise<boolean>;
+export default async function apiRequest<TResponse = unknown>(
+	method: HttpMethod,
 	url: string,
 	body?: unknown,
 	token?: string,
-): Promise<boolean>;
+): Promise<TResponse | boolean>;
 export default async function apiRequest<TResponse = unknown>(
 	method: HttpMethod,
 	url: string,
@@ -24,8 +25,11 @@ export default async function apiRequest<TResponse = unknown>(
 			body: body ? JSON.stringify(body) : undefined,
 		});
 
-		if (response.status !== 200) return false;
+		if (response.status !== 200) {
+			console.log(response);
 
+			return false;
+		}
 		const data = (await response.json()) as TResponse;
 		return data;
 	} catch (e) {

@@ -48,14 +48,12 @@
 
 <svelte:window
 	onclick={closeMenu}
-	onkeydown={e => {
+	onkeydown={(e: KeyboardEvent) => {
 		if (e.key === 'Escape') closeMenu();
 	}} />
 
 {#if visible}
-	<div
-		class="absolute z-10 flex w-40 flex-col items-center gap-1 rounded bg-zinc-950 p-1"
-		style="top: {y}px; left: {x}px;">
+	<div class="absolute z-10 flex w-40 flex-col items-center gap-1 rounded bg-zinc-950 p-1" style="top: {y}px; left: {x}px;">
 		{#if hasPermission(Permissions.CHANNEL_CREATE)}
 			<StyledButton onclick={createChannel}>Add channel</StyledButton>
 		{/if}

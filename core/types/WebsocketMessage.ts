@@ -1,5 +1,5 @@
-import type { Channel as T_Channel } from '../../interface/src/types/LocalData';
-import type { Message as T_Message } from './Message';
+import type { Channel as T_Channel } from '../schema/channelSchema';
+import type { Message as T_Message } from '../schema/messageSchema';
 
 export type WebsocketMessage =
 	| {

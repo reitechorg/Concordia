@@ -2,7 +2,7 @@
 	import { initDeepLinks } from '#lib/deepLink.js';
 	import initWebSockets from '#lib/webSockets.js';
 	import type { Snippet } from 'svelte';
-	import { initServerListStorage } from '../components/servers/getServers.svelte';
+	import { initServerListStorage } from '../components/servers-ui/getServers.svelte';
 	import Toast from '../components/toasts/toast.svelte';
 
 	window.ws.closeAll();

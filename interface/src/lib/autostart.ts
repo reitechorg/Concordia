@@ -12,8 +12,9 @@ export function disableAutostart(): void {
 	throw new Error('Not implemented'); // disable(); // TODO: Replace with Electrons API
 }
 
-export async function toggleAutostart(): Promise<boolean> {
-	const enabled = await isAutostartEnabled();
-	enabled ? disableAutostart() : enableAutostart();
-	return !enabled;
+export function toggleAutostart(): Promise<boolean> {
+	throw new Error('Not implemented'); // disable(); // TODO: Replace with Electrons API
+	// const enabled = await isAutostartEnabled();
+	// enabled ? disableAutostart() : enableAutostart();
+	// return !enabled;
 }

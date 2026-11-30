@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { memberSchema } from './memberSchema';
+import { memberSchema } from './memberSchema.js';
 
 export const fileSchema = z.object({
 	id: z.string(),

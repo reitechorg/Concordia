@@ -1,9 +1,9 @@
-import { cached } from '#lib/cache.js';
 import { logError } from '#lib/logger.js';
 import type { Server } from '@concordia/core/schema/serverSchema';
+import type { Channel } from '@concordia/core/schema/channelSchema';
 
 export async function getChannels(server: Server) {
-	let channels = server.channels;
+	let channels;
 	try {
 		const response = await fetch(`${server.serverUrl}/channels`, {
 			headers: {
@@ -14,7 +14,8 @@ export async function getChannels(server: Server) {
 			console.error('[ERROR] Failed to fetch channel data');
 			return [];
 		}
-		const data = await response.json();
+		const data = (await response.json()) as Channel[];
+
 		channels = data;
 	} catch (e) {
 		logError(`Failed to get channels for ${server.serverUrl}`, e);
@@ -24,4 +25,4 @@ export async function getChannels(server: Server) {
 	return channels;
 }
 
-export const getChannelsCached = cached(getChannels, 'channels');
+// export const getChannelsCached = cached(getChannels, 'channels');

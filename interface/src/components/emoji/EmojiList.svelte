@@ -13,7 +13,7 @@
 </script>
 
 <div class="grid w-full grid-cols-8">
-	{#each emojis as emoji}
+	{#each emojis as emoji, index (index)}
 		<NativeEmoji {emoji} {onselect} />
 	{/each}
 </div>

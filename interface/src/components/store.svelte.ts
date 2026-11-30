@@ -4,6 +4,7 @@
 import type { Message } from '@concordia/core/schema/messageSchema';
 import type { Channel } from '@concordia/core/schema/channelSchema';
 import type { Toast } from '../types/LocalData';
+import type { Component } from 'svelte';
 import ErrorIcon from './icons/ErrorIcon.svelte';
 import InfoIcon from './icons/InfoIcon.svelte';
 import WarnIcon from './icons/WarnIcon.svelte';
@@ -62,12 +63,7 @@ export function deleteChannel(channelId: string) {
 	if (activeChannel.channelId === channelId) activeChannel.channelId = 'none';
 }
 
-export function pushToast(
-	title: string,
-	description: string,
-	icon: any,
-	level: 'INFO' | 'WARN' | 'ERROR',
-) {
+export function pushToast(title: string, description: string, icon: Component, level: 'INFO' | 'WARN' | 'ERROR') {
 	toasts.toasts.push({ title, description, icon, level });
 }
 

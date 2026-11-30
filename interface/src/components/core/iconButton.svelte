@@ -1,7 +1,23 @@
 <script lang="ts">
+	import type { Snippet } from 'svelte';
 	import Loading from './loading.svelte';
 
-	const { children, title, loading = false, dangerous = false, iconBgOverride = null, ...restProps } = $props();
+	const {
+		children,
+		title,
+		loading = false,
+		dangerous = false,
+		iconBgOverride = null,
+		onclick,
+		...restProps
+	}: {
+		children: Snippet;
+		title: string;
+		loading?: boolean;
+		dangerous?: boolean;
+		iconBgOverride?: null | string;
+		onclick?: () => void;
+	} = $props();
 </script>
 
 {#if !loading}
@@ -11,7 +27,8 @@
 		{dangerous
 			? 'font-bold text-red-500  hover:text-white'
 			: ''} relative flex w-full cursor-pointer items-center justify-end overflow-hidden rounded text-center transition-all duration-200"
-		{...restProps}>
+		{...restProps}
+		{onclick}>
 		<div
 			class="{dangerous
 				? 'group-hover:bg-red-500'

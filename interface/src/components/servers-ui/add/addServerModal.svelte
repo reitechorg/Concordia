@@ -1,4 +1,5 @@
 <script lang="ts">
+	import type { ApiStatus } from '@concordia/core/api/ApiStatus';
 	import { autoFocus } from '#lib/use/autoFocus.svelte.js';
 	import { validateUrl } from '#lib/validators.js';
 	import { openJoinServerPage } from '../../../routes/servers/join/joinController.svelte';
@@ -29,7 +30,9 @@
 				signal: AbortSignal.timeout(2500),
 			});
 
-			const data = await serverData.json();
+			const data = (await serverData.json()) as ApiStatus;
+			console.log(data);
+
 			if (serverData.status !== 200) {
 				serverFound = false;
 				return;
@@ -93,7 +96,7 @@
 					type="text"
 					disabled={loading} />
 				<div class="py-2 pr-2">
-					<StyledButton type="submit" {loading} title="Create identity">
+					<StyledButton type="submit" {loading}>
 						<div class="h-4 w-4">
 							<ChevronRight />
 						</div>

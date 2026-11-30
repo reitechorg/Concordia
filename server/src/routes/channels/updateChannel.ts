@@ -1,9 +1,10 @@
 import { FastifyReply } from 'fastify';
 import db from '../../modules/database.js';
-import { Permission, Permissions } from '../../generated/client.js';
-import { RequestWithUser, SafeUser } from '../../types/RequestWithUser.js';
+import { Permission, Permissions } from '@concordia/core/generated/client';
+import { RequestWithUser } from '../../types/RequestWithUser.js';
 import hasPermission from '../../lib/hasPermission.js';
 import { logInfo } from '../../lib/logger.js';
+import unauthorized from '../../lib/noPermission.js';
 
 export default async function ApiUpdateChannel(req: RequestWithUser, res: FastifyReply) {
 	const { channelId } = req.params as { channelId: string };
@@ -16,7 +17,9 @@ export default async function ApiUpdateChannel(req: RequestWithUser, res: Fastif
 
 	let updatedChannel;
 
-	if (hasPermission(req.user as SafeUser, Permissions.CHANNEL_UPDATE)) {
+	if (req.user === undefined) return unauthorized(res);
+
+	if (hasPermission(req.user, Permissions.CHANNEL_UPDATE)) {
 		try {
 			if (title) {
 				updatedChannel = await db.channel.update({
@@ -37,7 +40,7 @@ export default async function ApiUpdateChannel(req: RequestWithUser, res: Fastif
 		return res.status(403).send({ error: 'You do not have permission to update this channel' });
 	}
 
-	logInfo(`[UpdateChannel] Updated channel ${channelId} by ${req.user!.name}`);
+	logInfo(`[UpdateChannel] Updated channel ${channelId} by ${req.user.name}`);
 
 	return res.status(200).send(updatedChannel);
 }

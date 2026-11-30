@@ -1,10 +1,15 @@
 <script lang="ts">
+	import type { Channel } from '@concordia/core/schema/channelSchema';
 	import ChatIcon from '../icons/ChatIcon.svelte';
 
-	let { channels, selectChannel, selectedChannel } = $props();
+	let {
+		channels,
+		selectChannel,
+		selectedChannel,
+	}: { channels: Channel[]; selectChannel: (id: string) => void; selectedChannel: string } = $props();
 </script>
 
-{#each channels as channel}
+{#each channels as channel (channel.id)}
 	<button
 		data-id={channel.id}
 		onclick={() => selectChannel(channel.id)}

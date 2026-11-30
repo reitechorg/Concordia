@@ -1,12 +1,13 @@
 import crypto from 'node:crypto';
 import storage from '../../../utils/storage.js';
+import type { RsaIdentity, StoredIdentity } from '@concordia/core/schema/rsaIdentitySchema';
 
-export function ExportRSA(identities: any[], password: string) {
+export function ExportRSA(identities: RsaIdentity[], password: string) {
 	const algorithm = 'aes-256-gcm';
 
-	const exportIdentities = identities.map(({ publicKey, ...identity }) => ({
+	const exportIdentities = identities.map(({ publicKey: _publicKey, ...identity }) => ({
 		...identity,
-		...(storage.get(`identity-${identity.id}`) as any),
+		...(storage.get(`identity-${identity.id}`) as StoredIdentity),
 	}));
 
 	const salt = crypto.randomBytes(16);

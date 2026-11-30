@@ -1,11 +1,5 @@
-import { serverList } from '../components/servers/getServers.svelte';
-import {
-	activeChannel,
-	activeServer,
-	deleteChannel,
-	pushChannel,
-	pushMessage,
-} from '../components/store.svelte';
+import { serverList } from '../components/servers-ui/getServers.svelte';
+import { activeChannel, activeServer, deleteChannel, pushChannel, pushMessage } from '../components/store.svelte';
 import type { WebsocketMessage } from '../../../core/types/WebsocketMessage';
 import { logError, logInfo } from './logger';
 import type { Server } from '@concordia/core/schema/serverSchema';

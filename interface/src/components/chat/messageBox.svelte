@@ -9,6 +9,7 @@
 	import EmojiIcon from '../icons/EmojiIcon.svelte';
 	import SendIcon from '../icons/SendIcon.svelte';
 	import { pushErrorToast, pushInfoToast, pushWarningToast } from '../store.svelte';
+
 	type Props = {
 		server: Server;
 		channelId: string;
@@ -57,8 +58,10 @@
 		fileInput.click();
 	};
 
-	const handleAttachment = async (e: any) => {
-		const files: File[] = Array.from(e.target.files);
+	const handleAttachment = (e: Event) => {
+		const target = e.target as HTMLInputElement;
+		if (target.files === null) return;
+		const files: File[] = Array.from(target.files);
 		files.forEach(file => attachments.push(file));
 		attachments = attachments; // Trigger reactivity
 	};
@@ -82,8 +85,7 @@
 		if (isEmojiKeyboardVisible) toggleEmojiKeyboard();
 	};
 	const insertEmoji = (emoji: string, close: boolean) => {
-		const insertSpaceOnEnd =
-			lastCursorPos === lastCursorPosEnd && lastCursorPos === message.length;
+		const insertSpaceOnEnd = lastCursorPos === lastCursorPosEnd && lastCursorPos === message.length;
 		if (insertSpaceOnEnd) emoji += ' ';
 		message = message.slice(0, lastCursorPos) + emoji + message.slice(lastCursorPosEnd);
 		lastCursorPos += emoji.length;
@@ -95,12 +97,7 @@
 
 <div class="relative flex w-full px-1 pr-5">
 	<!-- Do not delete, used for getting Attachment -->
-	<input
-		type="file"
-		bind:this={fileInput}
-		style="display:none;"
-		onchange={handleAttachment}
-		multiple />
+	<input type="file" bind:this={fileInput} style="display:none;" onchange={handleAttachment} multiple />
 	<div class="flex w-full flex-col overflow-hidden">
 		<!-- Message Box -->
 		<div class="flex w-full flex-col rounded-lg bg-zinc-800">
@@ -137,8 +134,7 @@
 					onclick={sendMessage}
 					class="m-1 flex h-10 w-10 flex-col items-center justify-center rounded bg-zinc-800"
 					class:color={message.length > 0 || attachments.length > 0}>
-					<div
-						class="h-5 w-5 cursor-pointer text-neutral-300 transition-all duration-200 hover:text-white">
+					<div class="h-5 w-5 cursor-pointer text-neutral-300 transition-all duration-200 hover:text-white">
 						<SendIcon />
 					</div>
 				</button>
@@ -157,11 +153,7 @@
 			</button>
 			<button
 				class="flex cursor-pointer items-center gap-2 rounded-full border border-dashed px-3 py-1 text-xs text-neutral-300 transition-all duration-200 hover:bg-zinc-900 hover:text-white"
-				onclick={() =>
-					pushWarningToast(
-						'TODO longer text',
-						'This function is WIP not wokring correctly',
-					)}>
+				onclick={() => pushWarningToast('TODO longer text', 'This function is WIP not wokring correctly')}>
 				<div class="h-4 w-4">
 					<PollIcon />
 				</div>

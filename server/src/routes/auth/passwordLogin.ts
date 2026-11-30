@@ -10,10 +10,7 @@ type BodyType = {
 	password: string;
 };
 
-export default async function ApiLoginWithPassword(
-	req: FastifyRequest<{ Body: BodyType }>,
-	res: FastifyReply,
-) {
+export default async function ApiLoginWithPassword(req: FastifyRequest<{ Body: BodyType }>, res: FastifyReply) {
 	const { username, password } = req.body;
 
 	// Get user if exists
@@ -30,8 +27,7 @@ export default async function ApiLoginWithPassword(
 	if (!user.password) return res.status(500).send({ message: 'User found but no password' });
 
 	// Check if password is correct
-	if (!bcrypt.compareSync(password, user.password))
-		return res.status(400).send({ message: 'Invalid password' });
+	if (!bcrypt.compareSync(password, user.password)) return res.status(400).send({ message: 'Invalid password' });
 
 	// Create a token
 	const token = await db.token.create({

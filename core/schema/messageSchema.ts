@@ -1,8 +1,8 @@
 import { z } from 'zod';
-import { idSchema } from './idSchema';
-import { memberSchema } from './memberSchema';
-import { dateSchema } from './dateSchema';
-import { fileSchema } from './fileSchema';
+import { idSchema } from './idSchema.js';
+import { memberSchema } from './memberSchema.js';
+import { dateSchema } from './dateSchema.js';
+import { fileSchema } from './fileSchema.js';
 
 export const messageSchema = z.object({
 	id: idSchema,

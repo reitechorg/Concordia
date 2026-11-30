@@ -2,9 +2,10 @@
 	import Modal from '../core/modal.svelte';
 	import StyledButton from '../core/styledButton.svelte';
 	import TextInput from '../inputs/textInput.svelte';
+	import type { Server } from '@concordia/core/schema/serverSchema';
 	import { createChannel } from '../../lib/channels/createChannel';
 
-	let { open = $bindable(false), server } = $props();
+	let { open = $bindable(false), server }: { open: boolean; server: Server } = $props();
 	let name = $state('');
 	let description = $state('');
 

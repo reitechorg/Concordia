@@ -7,42 +7,40 @@ import { Message } from '@concordia/core/schema/messageSchema';
 
 interface Body {
 	message: Message;
-	poll: unknown;
 }
 
 export default async function ApiSendMessage(req: RequestWithUser, res: FastifyReply) {
 	const { id } = req.params as { id: string };
-	const { message, poll } = req.body as Body;
+	const { message } = req.body as Body;
 
 	const files = await fileUpload(req, res);
 
-	if (!message && files.length === 0 && !poll)
-		return res.status(400).send('No message or file provided');
+	if (!message && files.length === 0) return res.status(400).send('No message or file provided');
 
-	let pollData: {
-		question: string;
-		options: string[];
-	} = { question: '', options: [] };
+	// TODO finish poll support
+	// let pollData: {
+	// 	question: string;
+	// 	options: string[];
+	// } = { question: '', options: [] };
 
-	try {
-		if (poll) pollData = JSON.parse(poll.value);
-	} catch {
-		return res.status(400).send('Invalid poll data');
-	}
+	// try {
+	// 	if (poll) pollData = JSON.parse(poll.value);
+	// } catch {
+	// 	return res.status(400).send('Invalid poll data');
+	// }
 
 	// Validate poll
-	if (poll) {
-		if (pollData.options.length > 6 || pollData.options.length < 2)
-			return res.status(400).send('Poll must have between 2 and 6 options');
-		if (pollData.question.length > 128)
-			return res.status(400).send('Poll question must be less than 128 characters');
-		if (pollData.options.some(option => option.length > 128))
-			return res.status(400).send('Poll options must be less than 128 characters');
-	}
+	// if (poll) {
+	// 	if (pollData.options.length > 6 || pollData.options.length < 2)
+	// 		return res.status(400).send('Poll must have between 2 and 6 options');
+	// 	if (pollData.question.length > 128) return res.status(400).send('Poll question must be less than 128 characters');
+	// 	if (pollData.options.some(option => option.length > 128))
+	// 		return res.status(400).send('Poll options must be less than 128 characters');
+	// }
 
 	const newMessage = await db.message.create({
 		data: {
-			text: message?.value ?? '',
+			text: message.text ?? '',
 			channel: {
 				connect: {
 					id: id,
@@ -56,18 +54,18 @@ export default async function ApiSendMessage(req: RequestWithUser, res: FastifyR
 			files: {
 				connect: files?.map(file => ({ id: file.id })) || [],
 			},
-			polls: {
-				create: poll
-					? {
-							title: pollData.question,
-							options: {
-								create: pollData.options.map(option => ({
-									title: option,
-								})),
-							},
-						}
-					: undefined,
-			},
+			// polls: {
+			// 	create: poll
+			// 		? {
+			// 				title: pollData.question,
+			// 				options: {
+			// 					create: pollData.options.map(option => ({
+			// 						title: option,
+			// 					})),
+			// 				},
+			// 			}
+			// 		: undefined,
+			// },
 		},
 		include: {
 			author: {

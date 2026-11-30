@@ -3,7 +3,7 @@
 	import { getIdentity, listIdentities } from '#lib/identityManagement.js';
 	import loginRSA from '#lib/loginRSA.js';
 	import { createWebsocket } from '#lib/webSockets.js';
-	import { serverList } from '../../../components/servers/getServers.svelte';
+	import { serverList } from '../../../components/servers-ui/getServers.svelte';
 	import { joinData } from './joinController.svelte';
 
 	const identities = listIdentities();
@@ -24,9 +24,17 @@
 		const identity = getIdentity(selectedIdentity);
 		if (!identity) return;
 		const result = await loginRSA(identity, joinData.url!);
+		if (typeof result === 'boolean') {
+			// TODO throw  toast
+			throw Error('Failed to login/register RSA');
+		}
 
-		const serverId =
-			serverList.servers.reduce((max, server) => (server.id > max ? server.id : max), 0) + 1;
+		if (typeof result === 'string' && result === 'password') {
+			// TODO throw toast
+			throw Error('Not implemented');
+		}
+
+		const serverId = serverList.servers.reduce((max, server) => (server.id > max ? server.id : max), 0) + 1;
 
 		const server = {
 			id: serverId,
@@ -35,10 +43,10 @@
 			description: joinData.serverStatus?.description ?? '',
 			iconUrl: joinData.serverStatus?.iconUrl ?? '',
 			serverUrl: joinData.url!,
-			username: result.user.username,
+			username: result.user.name,
 			identity: identity,
 			token: result.token,
-			channels: result.channels ?? [],
+			channels: [],
 		};
 
 		serverList.servers.push(server);
@@ -58,16 +66,11 @@
 	<main class="container">
 		<div class="server">
 			{#if joinData.serverStatus?.iconUrl}
-				<img
-					class="icon"
-					src={joinData.serverStatus?.iconUrl ?? ''}
-					alt={joinData.serverStatus?.name ?? ''} />
+				<img class="icon" src={joinData.serverStatus?.iconUrl ?? ''} alt={joinData.serverStatus?.name ?? ''} />
 			{:else}
-				<div
-					class="icon flex h-full w-full items-center justify-center rounded bg-teal-500 font-bold text-white">
+				<div class="icon flex h-full w-full items-center justify-center rounded bg-teal-500 font-bold text-white">
 					<p class="text-center text-4xl">
-						{joinData.serverStatus!
-							.name[0]}{joinData.serverStatus!.name[1].toLowerCase()}
+						{joinData.serverStatus!.name[0]}{joinData.serverStatus!.name[1].toLowerCase()}
 					</p>
 				</div>
 			{/if}
@@ -94,14 +97,10 @@
 						class:color={identity.id === selectedIdentity}>
 						<div class="mb-2">
 							{#if identity.user.profilePictureUrl}
-								<img
-									src={identity.user.profilePictureUrl}
-									alt={identity.user.username} />
+								<img src={identity.user.profilePictureUrl} alt={identity.user.username} />
 							{:else}
-								<div
-									class="flex h-20 w-20 items-center justify-center rounded bg-violet-400 text-2xl font-bold">
-									{identity.user.username[0] ??
-										''}{identity.user.username[1]?.toLowerCase() ?? ''}
+								<div class="flex h-20 w-20 items-center justify-center rounded bg-violet-400 text-2xl font-bold">
+									{identity.user.username[0] ?? ''}{identity.user.username[1]?.toLowerCase() ?? ''}
 								</div>
 							{/if}
 						</div>
@@ -114,9 +113,7 @@
 				Join
 				<b>{joinData.serverStatus?.name ?? ''}</b>
 				as
-				<b
-					>{identities.find(identity => identity.id === selectedIdentity)?.user
-						.username}</b>
+				<b>{identities.find(identity => identity.id === selectedIdentity)?.user.username}</b>
 			</button>
 		{/if}
 		<div class="download">

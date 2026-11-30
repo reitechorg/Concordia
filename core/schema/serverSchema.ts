@@ -1,6 +1,6 @@
 import { z } from 'zod';
-import { rsaIdentitySchema } from './rsaIdentitySchema';
-import { channelSchema } from './channelSchema';
+import { rsaIdentitySchema } from './rsaIdentitySchema.js';
+import { channelSchema } from './channelSchema.js';
 
 export const serverSchema = z.object({
 	id: z.number(),

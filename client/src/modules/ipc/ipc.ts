@@ -8,10 +8,11 @@ import CloseAllWebSockets from './websockets/close.js';
 import { ExportRSA } from './rsa/export.js';
 import { ImportRSA } from './rsa/import.js';
 import { ShowNotification, ShowNotificationIfNotFocused } from '../notifications.js';
+import type { RsaIdentity } from '@concordia/core/schema/rsaIdentitySchema';
 
 export function RegisterIPC(win: BrowserWindow) {
 	// RSA
-	ipcMain.handle('rsa:sign', (_event, payload, keyId) => {
+	ipcMain.handle('rsa:sign', (_event, payload: string, keyId: string) => {
 		return SignWithRSA(payload, keyId);
 	});
 
@@ -27,7 +28,7 @@ export function RegisterIPC(win: BrowserWindow) {
 		return DeleteRSAKeys(keyId);
 	});
 
-	ipcMain.handle('rsa:export', (_event, identities: any[], password: string) => {
+	ipcMain.handle('rsa:export', (_event, identities: RsaIdentity[], password: string) => {
 		return ExportRSA(identities, password);
 	});
 

@@ -3,25 +3,28 @@
 	import type { Message } from '@concordia/core/schema/messageSchema';
 	import { getChannels } from './serverCache';
 	import ChatWindow from '../../../components/chat/chatWindow.svelte';
-	import ChannelList from '../../../components/server/channelList.svelte';
+	import ChannelList from '../../../components/server-ui/channelList.svelte';
 	import { goto } from '$app/navigation';
-	import { serverList } from '../../../components/servers/getServers.svelte';
+	import { serverList } from '../../../components/servers-ui/getServers.svelte';
 	import { page } from '$app/state';
 	import MessageBox from '../../../components/chat/messageBox.svelte';
 	import { activeChannel, channels, messages } from '../../../components/store.svelte';
 	import ServerActions from './ServerActions.svelte';
-	import ContextMenu from '../../../components/server/channelContextMenu.svelte';
+	import ContextMenu from '../../../components/server-ui/channelContextMenu.svelte';
 	import { activeServer } from '../../../components/store.svelte';
 	import UserCard from '../../../components/core/UserCard.svelte';
 	import { user as permUser } from '#lib/permissions/hasPermission.js';
 	import apiRequest from '#lib/apiRequest.js';
 	import { fade } from 'svelte/transition';
 	import ChevronUp from '../../../components/icons/ChevronUp.svelte';
-
+	import { HttpMethod } from '@concordia/core/schema/httpMethodSchema';
+	import type { ApiUser } from '@concordia/core/api/ApiUser';
 	// svelte-ignore non_reactive_update
-	let contextMenu: any;
+	let contextMenu: ContextMenu;
 
-	function openContextMenu(event: Event) {
+	function openContextMenu(event: PointerEvent) {
+		// it'snot any,but it complains :(
+		// eslint-disable-next-line @typescript-eslint/no-unsafe-call
 		contextMenu.handleContextMenu(event);
 	}
 
@@ -32,7 +35,7 @@
 	$effect(() => {
 		const serverId = page.params.serverId;
 		if (serverId === undefined) return;
-		getData(parseInt(serverId));
+		void getData(parseInt(serverId));
 	});
 
 	async function getData(serverId: number) {
@@ -61,8 +64,7 @@
 		await getUser(server);
 
 		// If we got a channel, get the messages
-		if (activeChannel.channelId)
-			messages.messages = await getMessages(selectedServer!, activeChannel.channelId);
+		if (activeChannel.channelId) messages.messages = await getMessages(selectedServer, activeChannel.channelId);
 		return 0;
 	}
 
@@ -78,12 +80,12 @@
 
 	async function getMessages(server: Server, channelId: string) {
 		try {
-			const response = await fetch(`${server!.serverUrl}/channels/${channelId}/messages`, {
+			const response = await fetch(`${server.serverUrl}/channels/${channelId}/messages`, {
 				headers: {
-					Authorization: server!.token,
+					Authorization: server.token,
 				},
 			});
-			const newMessages: Message[] = await response.json();
+			const newMessages = (await response.json()) as Message[];
 			return newMessages;
 		} catch (e) {
 			console.error(e);
@@ -100,15 +102,19 @@
 	}
 
 	async function getUser(server: Server) {
-		const data = await apiRequest('GET', `${server.serverUrl}/user`, null, server.token);
+		const data = await apiRequest<ApiUser>(HttpMethod.GET, `${server.serverUrl}/user`, null, server.token);
+		if (typeof data === 'boolean') {
+			throw new Error('Failed to get user');
+		}
+		console.log(data);
+
 		permUser.roles = data.data.roles;
-		return data.data.profileUrl;
 	}
 
 	// Update channel in case of change by channel being deleted
 	$effect(() => {
 		const channelId = activeChannel.channelId;
-		selectChannel(channelId);
+		void selectChannel(channelId);
 	});
 
 	function handleKeyboard(e: KeyboardEvent) {
@@ -128,20 +134,14 @@
 	<div class="flex h-full w-full max-w-full">
 		<div id="sidebar" class="flex w-50 min-w-50 flex-col bg-zinc-950 px-2">
 			<div class="relative w-full">
-				<button
-					onclick={toggleServerEdit}
-					class="w-full rounded rounded-tr-lg p-1 outline-0">
-					<div
-						class="overflow flex w-full cursor-pointer justify-between overflow-hidden text-left font-semibold text-ellipsis">
+				<button onclick={toggleServerEdit} class="w-full rounded rounded-tr-lg p-1 outline-0">
+					<div class="overflow flex w-full cursor-pointer justify-between overflow-hidden text-left font-semibold text-ellipsis">
 						{server.name}
-						<div
-							class={`mt-0.5 h-4 w-4 ${!isServerEditOpen ? '-rotate-180' : ''} transition-all duration-150`}>
+						<div class={`mt-0.5 h-4 w-4 ${!isServerEditOpen ? '-rotate-180' : ''} transition-all duration-150`}>
 							<ChevronUp />
 						</div>
 					</div>
-					<p
-						class="overflow-elipsis max-h-10 overflow-hidden text-left text-sm text-neutral-500"
-						title={server.description}>
+					<p class="overflow-elipsis max-h-10 overflow-hidden text-left text-sm text-neutral-500" title={server.description}>
 						{server.description}
 					</p>
 				</button>
@@ -155,10 +155,7 @@
 			</div>
 			<div class="mt-1 h-full w-full overflow-auto rounded" oncontextmenu={openContextMenu}>
 				<ContextMenu bind:this={contextMenu} {server} />
-				<ChannelList
-					channels={channels.channels}
-					{selectChannel}
-					selectedChannel={activeChannel.channelId} />
+				<ChannelList channels={channels.channels} {selectChannel} selectedChannel={activeChannel.channelId} />
 			</div>
 		</div>
 		{#if activeChannel.channelId}
@@ -171,9 +168,7 @@
 		{:else}
 			<div class="flex h-full w-full flex-col content-center justify-center">
 				<h1 class="text-center font-bold">No channels found</h1>
-				<h2 class="text-center">
-					Please contact the server administrator if you believe this to be wrong
-				</h2>
+				<h2 class="text-center">Please contact the server administrator if you believe this to be wrong</h2>
 			</div>
 		{/if}
 	</div>

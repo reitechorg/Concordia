@@ -1,9 +1,8 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import MessageList from './messageList.svelte';
-	import Message from './message.svelte';
-
-	const { messages } = $props();
+	import type { Message } from '@concordia/core/schema/messageSchema';
+	const { messages }: { messages: Message[] } = $props();
 
 	let messageContainer: HTMLDivElement | null = null;
 

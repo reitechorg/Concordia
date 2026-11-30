@@ -8,7 +8,7 @@ interface Body {
 
 export default async function ApiUpdateMessage(req: RequestWithUser, res: FastifyReply) {
 	const { text } = req.body as Body;
-	const { channelId, messageId } = req.params as { messageId: string; channelId: string }; // 🤮🤮🤮 I ❤️ TS, it's so nice
+	const { channelId, messageId } = req.params as { messageId: string; channelId: string };
 
 	if (!text || text.length < 0) return res.send({ status: 400, message: 'No message provided' });
 
