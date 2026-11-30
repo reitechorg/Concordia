@@ -41,7 +41,7 @@
 	</div>
 	<div>
 		<!-- Metadata -->
-		<div class="w-30 overflow-hidden text-xs font-semibold text-nowrap overflow-ellipsis" title={attachment.name}>
+		<div class="w-30 overflow-hidden text-xs font-semibold text-nowrap text-ellipsis" title={attachment.name}>
 			{attachment.name}
 		</div>
 		<div class="w-30 text-xs text-neutral-300">{formatBytes(attachment.size)}</div>

@@ -9,7 +9,5 @@
 </script>
 
 {#each messages as message, index (message.id)}
-	<Message
-		{message}
-		hideAuthor={!(index === 0 || message.authorId !== messages[index - 1]?.authorId)} />
+	<Message {message} hideAuthor={!(index === 0 || message.authorId !== messages[index - 1]?.authorId)} />
 {/each}

@@ -9,7 +9,7 @@ tasks:
         sources:
             - prisma/schema.prisma
         cmds:
-            - pnpm exec prisma generate
+            - pnpm exec prisma generate --no-hints
 
     build:
         cmds:

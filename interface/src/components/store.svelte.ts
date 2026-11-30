@@ -54,7 +54,7 @@ export function pushMessage(message: Message) {
 export function pushChannel(channel: Channel) {
 	channels.channels.push(channel);
 	// eslint-disable-next-line no-self-assign
-	channels.channels = channels.channels;
+	channels.channels = channels.channels; // force update
 }
 
 export function deleteChannel(channelId: string) {

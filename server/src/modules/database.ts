@@ -52,7 +52,7 @@ const db = new PrismaClient({ adapter }).$extends({
 	},
 });
 
-function convertBytesToStrings<T>(obj: T): T | string {
+function convertBytesToStrings<T>(obj: T): T | string | { [k: string]: unknown } | unknown[] {
 	if (obj === null || obj === undefined) return obj;
 
 	if (obj instanceof Date) {
@@ -61,6 +61,15 @@ function convertBytesToStrings<T>(obj: T): T | string {
 
 	if (obj instanceof Uint8Array) {
 		return Buffer.from(obj).toString('utf-8');
+	}
+
+	if (Array.isArray(obj)) {
+		// eslint-disable-next-line @typescript-eslint/no-unsafe-return
+		return obj.map(convertBytesToStrings);
+	}
+
+	if (typeof obj === 'object') {
+		return Object.fromEntries(Object.entries(obj).map(([key, value]) => [key, convertBytesToStrings(value)]));
 	}
 
 	return obj;

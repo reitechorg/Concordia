@@ -10,6 +10,7 @@ export async function getChannels(server: Server) {
 				Authorization: server.token,
 			},
 		});
+
 		if (response.status !== 200) {
 			console.error('[ERROR] Failed to fetch channel data');
 			return [];

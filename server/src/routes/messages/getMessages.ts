@@ -28,30 +28,31 @@ export default async function ApiMessages(req: RequestWithUser, res: FastifyRepl
 					messageId: false,
 				},
 			},
-			polls: {
-				include: {
-					options: {
-						select: {
-							title: true,
-							votes: true,
-						},
-					},
-				},
-			},
+			// polls: {
+			// 	include: {
+			// 		options: {
+			// 			select: {
+			// 				title: true,
+			// 				votes: true,
+			// 			},
+			// 		},
+			// 	},
+			// },
 		},
 	});
 
-	messages.forEach(message => {
-		if (message.polls.length > 0) {
-			message.polls[0].options.forEach(option => {
-				option.votes.forEach(vote => {
-					if (vote.userId == req.user!.id) {
-						option.voted = true;
-					}
-				});
-			});
-		}
-	});
+	// TODO For polls
+	// messages.forEach(message => {
+	// 	if (message.polls.length > 0) {
+	// 		message.polls[0].options.forEach(option => {
+	// 			option.votes.forEach(vote => {
+	// 				if (vote.userId == req.user!.id) {
+	// 					option.voted = true;
+	// 				}
+	// 			});
+	// 		});
+	// 	}
+	// });
 
 	res.send(messages);
 }

@@ -25,7 +25,7 @@ const updateHandler = async () => {
 
 	const version = newestVersion.tag_name.replace('server-v', '');
 
-	if (version === VERSION) return logInfo('[Updater] Server is up to date!');
+	if (compareVersions(version, VERSION.replace('v', '')) !== 1) return logInfo('[Updater] Server is up to date!');
 	logWarn(`[Updater] Server update found! New version: ${version}, Currently running ${VERSION}`);
 
 	// Update server
@@ -36,7 +36,7 @@ const updateHandler = async () => {
 	}
 
 	const response = await fetch(asset.browser_download_url);
-	if (!response.ok) logError('Failed downloading update, response not ok');
+	if (!response.ok) return logError('Failed downloading update, response not ok');
 
 	const outputPath = process.execPath.replace('concordia-server', 'concordia-server-new');
 	const handle = await fs.promises.open(outputPath, 'w');
@@ -59,3 +59,15 @@ const updateHandler = async () => {
 };
 
 export default updateHandler;
+
+function compareVersions(v1: string, v2: string) {
+	const a = v1.split('.').map(Number);
+	const b = v2.split('.').map(Number);
+
+	for (let i = 0; i < 3; i++) {
+		if (a[i] > b[i]) return 1;
+		if (a[i] < b[i]) return -1;
+	}
+
+	return 0;
+}

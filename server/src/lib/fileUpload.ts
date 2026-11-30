@@ -37,6 +37,8 @@ export default async function fileUpload(req: RequestWithUser, res: FastifyReply
 	// Process all files
 	await Promise.all(
 		data.files.map(async file => {
+			console.log(file);
+
 			// Make sure filetype is accepted
 			if (options?.acceptTypes && !options.acceptTypes.includes(file.mimetype)) return errorUnsuported(res, file.mimetype); // Check for overriden types
 
@@ -57,6 +59,11 @@ export default async function fileUpload(req: RequestWithUser, res: FastifyReply
 				case 'image/webp':
 					type = '.webp';
 					break;
+				default: {
+					const sliced = file.filename.split('.');
+					type = `.${sliced[sliced.length - 1]}`;
+					break;
+				}
 			}
 
 			// Create upload path if it doesn't exist yet

@@ -1,10 +1,6 @@
 import crypto from 'node:crypto';
 import storage from '../../../utils/storage.js';
-import {
-	rsaIdentitySchema,
-	type ExportedIdentitySchema,
-	type RsaIdentity,
-} from '@concordia/core/schema/rsaIdentitySchema';
+import { rsaIdentitySchema, type ExportedIdentitySchema, type RsaIdentity } from '@concordia/core/schema/rsaIdentitySchema';
 
 export function ImportRSA(content: string, password: string): RsaIdentity[] {
 	const data = Buffer.from(content, 'base64');
@@ -21,9 +17,7 @@ export function ImportRSA(content: string, password: string): RsaIdentity[] {
 	decipher.setAuthTag(authTag);
 
 	// Decrypt
-	const decrypted = Buffer.concat([decipher.update(encrypted), decipher.final()]).toString(
-		'utf-8',
-	);
+	const decrypted = Buffer.concat([decipher.update(encrypted), decipher.final()]).toString('utf-8');
 
 	const identities = JSON.parse(decrypted) as ExportedIdentitySchema[];
 

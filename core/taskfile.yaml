@@ -1,6 +1,9 @@
 version: '3'
 
 tasks:
+    build:
+        cmds:
+            - pnpm run build
     check:
         cmds:
-            - pnpm tsc --noEmit
+            - pnpm run build

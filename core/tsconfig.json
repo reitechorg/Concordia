@@ -4,9 +4,11 @@
 		"module": "NodeNext",
 		"moduleResolution": "NodeNext",
 		"strict": true,
+		"declaration": true,
 		"verbatimModuleSyntax": true,
 		"isolatedModules": true,
-		"skipLibCheck": true
+		"skipLibCheck": true,
+		"outDir": "./dist"
 	},
 	"include": ["schema", "types", "api", "generated"]
 }

@@ -17,12 +17,20 @@ includes:
 tasks:
     build:
         desc: Build entire application
+        deps: [core:build]
         cmds:
             - task: interface:build
             - task: client:build
 
+    build-server:
+        desc: Build the server
+        deps: [core:build]
+        cmds:
+            - task: server:build
+
     publish:
         desc: Publishes app in github actions
+        deps: [core:build]
         cmds:
             - task: interface:build
             - task: client:publish
@@ -45,6 +53,7 @@ tasks:
         cmds:
             - task: pnpm-install
             - task: server:generate
+            - task: core:build
 
     check:
         desc: Check the codebase for issues
