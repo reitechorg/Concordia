@@ -1,9 +1,9 @@
 <script lang="ts">
 	import EmojiList from './EmojiList.svelte';
 	import EmojiOrdering from './emojiOrdering.json';
-	import { autoFocus } from '$lib/use/autoFocus.svelte';
-	import type { EmojiMetadata } from '$lib/emoji';
-	import { clickOutside } from '$lib/use/clickOutside.svelte';
+	import { autoFocus } from '#lib/use/autoFocus.svelte.js';
+	import type { EmojiMetadata } from '#lib/emoji.js';
+	import { clickOutside } from '#lib/use/clickOutside.svelte.js';
 	import SearchIcon from '../icons/emoji/SearchIcon.svelte';
 	import SmileIcon from '../icons/emoji/SmileIcon.svelte';
 	import PeopleIcon from '../icons/emoji/PeopleIcon.svelte';
@@ -25,17 +25,7 @@
 	};
 	let { onselect, close }: Props = $props();
 
-	const groupIcons = [
-		SmileIcon,
-		PeopleIcon,
-		PawIcon,
-		FoodIcon,
-		TravelIcon,
-		ActivitiesIcon,
-		ObjectsIcon,
-		SymbolsIcon,
-		FlagIcon,
-	];
+	const groupIcons = [SmileIcon, PeopleIcon, PawIcon, FoodIcon, TravelIcon, ActivitiesIcon, ObjectsIcon, SymbolsIcon, FlagIcon];
 
 	const toggleGroupHandle = (index: number) => () => {
 		if (searchQuery.length > 0) searchQuery = '';
@@ -61,11 +51,7 @@
 		const normalized = query.toLowerCase().trim();
 		if (normalized.length === 0) return [];
 
-		return EmojiOrdering.flatMap(group =>
-			group.emoji.filter(emoji =>
-				emoji.shortcodes.some(keyword => keyword.includes(normalized)),
-			),
-		);
+		return EmojiOrdering.flatMap(group => group.emoji.filter(emoji => emoji.shortcodes.some(keyword => keyword.includes(normalized))));
 	}
 
 	const searchResults = $derived(runSearch(searchQuery));
@@ -80,11 +66,7 @@
 	}}>
 	<div class="bg-zinc-900 p-2">
 		<div class="flex items-center rounded-xl bg-zinc-950">
-			<input
-				bind:value={searchQuery}
-				placeholder="Search for emoji"
-				class="w-full px-2.5 py-2 outline-0"
-				use:autoFocus />
+			<input bind:value={searchQuery} placeholder="Search for emoji" class="w-full px-2.5 py-2 outline-0" use:autoFocus />
 			<button class="cursor-pointer pr-2.5">
 				<div class="h-5 w-5">
 					<SearchIcon />
@@ -93,12 +75,11 @@
 		</div>
 	</div>
 	<div class="flex bg-zinc-900">
-		{#each EmojiOrdering as _, i}
+		{#each EmojiOrdering as _, i (i)}
 			{@const GroupIcon = groupIcons[i]}
 			<button
 				onclick={toggleGroupHandle(i)}
-				class="flex w-full cursor-pointer justify-center border-b-2 py-2 text-lg {activeGroup ===
-					i && searchQuery.length === 0
+				class="flex w-full cursor-pointer justify-center border-b-2 py-2 text-lg {activeGroup === i && searchQuery.length === 0
 					? 'border-(--accent-color) bg-zinc-700'
 					: 'border-transparent text-neutral-400 hover:bg-zinc-800 hover:text-neutral-300'}">
 				<div class="h-6 w-6">
@@ -123,8 +104,7 @@
 				<EmojiList emojis={searchResults} {onselect} />
 			</div>
 		{:else}
-			<div
-				class="flex h-full w-full flex-col items-center justify-center text-center text-neutral-400">
+			<div class="flex h-full w-full flex-col items-center justify-center text-center text-neutral-400">
 				<div class="font-xl font-bold text-neutral-300">No emojis found!</div>
 				<div>Try searching for something else</div>
 			</div>

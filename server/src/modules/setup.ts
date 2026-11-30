@@ -8,8 +8,7 @@ import { logError, logInfo } from '../lib/logger.js';
 
 const validateServerName = (servername: string) => {
 	servername = servername.trim();
-	if (servername.length < 3 || servername.length > 20)
-		return 'Server name must be between 3 and 20 characters';
+	if (servername.length < 3 || servername.length > 20) return 'Server name must be between 3 and 20 characters';
 	return true;
 };
 
@@ -21,8 +20,7 @@ const validateDescription = (description: string) => {
 
 const validateUsername = (username: string) => {
 	username = username.trim();
-	if (username.length < 3 || username.length > 20)
-		return 'Username must be between 3 and 20 characters';
+	if (username.length < 3 || username.length > 20) return 'Username must be between 3 and 20 characters';
 	if (!/^[a-zA-Z0-9]+$/g.test(username)) return 'Username must be alphanumeric';
 	return true;
 };
@@ -50,17 +48,13 @@ const setupDatabase = async () => {
 
 	try {
 		const connection = await mysql.createConnection(dbUrl);
-		if (connection) connection.end();
+		if (connection) await connection.end();
 
 		logInfo('[SETUP] Database test connection successful!');
 		database.dbUrl = dbUrl;
-	} catch (error) {
+	} catch {
 		console.error(chalk.red.bold('[SETUP] Database connection failed!'));
-		logError(
-			`[SETUP] Please check your database credentials ${chalk.bold.underline(
-				'and that the database is running',
-			)}.`,
-		);
+		logError(`[SETUP] Please check your database credentials ${chalk.bold.underline('and that the database is running')}.`);
 		return null;
 	}
 
@@ -68,7 +62,7 @@ const setupDatabase = async () => {
 };
 type Database = Awaited<ReturnType<typeof setupDatabase>>;
 
-const setupPrisma = async (database: Database) => {
+const setupPrisma = (database: Database) => {
 	logInfo('[SETUP] Checking for existing database schema...');
 
 	logInfo('[SETUP] Creating database schema...');
@@ -90,13 +84,13 @@ const setupPrisma = async (database: Database) => {
 
 const validateServerURL = (serverURL: string) => {
 	serverURL = serverURL.trim();
-	if (!serverURL.startsWith('http://') && !serverURL.startsWith('https://'))
-		return 'Server URL must be either http or https!';
+	if (!serverURL.startsWith('http://') && !serverURL.startsWith('https://')) return 'Server URL must be either http or https!';
 	if (serverURL.endsWith('/')) return 'Server URL must not end with a slash!';
 	return true;
 };
 
 const setup = async () => {
+	// eslint-disable-next-line no-useless-assignment
 	let database: Database | null = null;
 
 	logInfo('[SETUP] Starting server setup...');
@@ -150,14 +144,14 @@ const setup = async () => {
 	logInfo('[SETUP] Saving server configuration...');
 	try {
 		if (!fs.existsSync(storagePath)) fs.mkdirSync(storagePath); // Create the storage directory if it doesn't exist
-	} catch (e) {
+	} catch {
 		logError('[SETUP] Error creating storage directory, please check the path and permissions');
 	}
 
 	fs.writeFileSync(
 		'./.env',
 		`DATABASE_URL=${
-			database!.dbUrl
+			database.dbUrl
 		}\nSERVER_NAME=${serverName}\nDESCRIPTION=${description}\nLOG_EVENTS=${logEvents}\nURL=${serverURL}\nFILE_PATH=${storagePath}\nOPEN=true`,
 	);
 
@@ -165,8 +159,7 @@ const setup = async () => {
 	fs.mkdirSync(path.join(storagePath, 'server'), { recursive: true });
 	fs.mkdirSync(path.join(storagePath, 'upload'), { recursive: true });
 
-	if (process.env.AUTO_UPDATE !== 'false')
-		fs.writeFileSync(path.join(storagePath, 'server', '.serverdata.json'), `{"lastUpdate":0}`);
+	if (process.env.AUTO_UPDATE !== 'false') fs.writeFileSync(path.join(storagePath, 'server', '.serverdata.json'), `{"lastUpdate":0}`);
 
 	// Admin setup
 	logInfo('[SETUP] Admin user:');
@@ -185,12 +178,7 @@ const setup = async () => {
 	logInfo('\n[SETUP] Creating admin user...');
 
 	// Create a temporary file to read data from
-	fs.writeFileSync(
-		'./.temp.env',
-		`DATABASE_URL=${
-			database!.dbUrl
-		}\nADMIN_USERNAME=${adminName}\nADMIN_PASSWORD=${adminPassword}`,
-	);
+	fs.writeFileSync('./.temp.env', `DATABASE_URL=${database.dbUrl}\nADMIN_USERNAME=${adminName}\nADMIN_PASSWORD=${adminPassword}`);
 
 	// Run the script to create the admin user
 	execSync(`npx tsx --env-file=.temp.env ./scripts/createAdmin.ts`);

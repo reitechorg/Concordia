@@ -2,12 +2,12 @@ import { FastifyReply } from 'fastify';
 import db from '../../modules/database.js';
 import hasPermission from '../../lib/hasPermission.js';
 import { RequestWithUser } from '../../types/RequestWithUser.js';
-import { Permissions } from '../../generated/client.js';
+import { Permissions } from '@concordia/core/generated/enums';
 import unauthorized from '../../lib/noPermission.js';
 import { logInfo } from '../../lib/logger.js';
 
 export default async function ApiAssignRole(req: RequestWithUser, res: FastifyReply) {
-	if (!hasPermission(req.user!, Permissions.ROLE_ASSIGN)) return unauthorized(res);
+	if (req.user === undefined || !hasPermission(req.user, Permissions.ROLE_ASSIGN)) return unauthorized(res);
 
 	const { roleId, userId } = req.params as { roleId: string; userId: string };
 
@@ -31,7 +31,7 @@ export default async function ApiAssignRole(req: RequestWithUser, res: FastifyRe
 		logInfo(`[AssignRole] Assigned role ${roleId}`);
 
 		res.status(200).send(role);
-	} catch (e) {
+	} catch {
 		return res.status(500).send({ error: `Error assigning role ${roleId}` });
 	}
 }

@@ -5,18 +5,18 @@ export function stringSimilarity(s1: string, s2: string) {
 		longer = s2;
 		shorter = s1;
 	}
-	let longerLength = longer.length;
+	const longerLength = longer.length;
 	if (longerLength == 0) {
 		return 1.0;
 	}
-	return (longerLength - editDistance(longer, shorter)) / parseFloat(longerLength);
+	return (longerLength - editDistance(longer, shorter)) / longerLength;
 }
 
 function editDistance(s1: string, s2: string) {
 	s1 = s1.toLowerCase();
 	s2 = s2.toLowerCase();
 
-	let costs = [];
+	const costs = [];
 	for (let i = 0; i <= s1.length; i++) {
 		let lastValue = i;
 		for (let j = 0; j <= s2.length; j++) {

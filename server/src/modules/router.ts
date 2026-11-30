@@ -39,6 +39,8 @@ import ApiPollVote from '../routes/polls/vote.js';
 import ApiConfigAccess from '../routes/config/access.js';
 import { logError, logInfo, logWarn } from '../lib/logger.js';
 import Authenticate from '../middlewares/authenticate.js';
+import { fileURLToPath } from 'node:url';
+import path from 'node:path';
 
 export default async function runHTTPServer() {
 	const fastify = Fastify({
@@ -49,6 +51,7 @@ export default async function runHTTPServer() {
 	// Register cors
 	await fastify.register(cors, {
 		origin: true,
+		methods: ['GET', 'POST', 'DELETE', 'PUT', 'PATCH'],
 		allowedHeaders: ['content-type', 'accept', 'authorization'],
 	});
 
@@ -61,15 +64,11 @@ export default async function runHTTPServer() {
 	fastify.register(websocket);
 
 	// Websocket handle
-	fastify.register(async function (fastify) {
+	fastify.register(function (fastify) {
 		fastify.get('/ws', { websocket: true, preValidation: Authenticate }, socket => {
-			socket.on('message', (msg: any) => {
-				incomingMessage(msg, socket);
-			});
+			socket.on('message', (msg: Buffer) => incomingMessage(msg, socket));
 
-			socket.on('error', (e: Error) => {
-				logError('Socket failed', e);
-			});
+			socket.on('error', (e: Error) => logError('Socket failed', e));
 
 			socket.on('close', code => {
 				if (code === 1001 || code === 1000) return;
@@ -85,13 +84,24 @@ export default async function runHTTPServer() {
 	fastify.addHook('onRequest', OpenCheck);
 
 	// Register view
-	await fastify.register(fastifyView, {
-		engine: {
-			handlebars: Handlebars,
-		},
-		root: './src/templates',
-		production: !process.env.DEV,
-	});
+	if (process.env.DEV)
+		await fastify.register(fastifyView, {
+			engine: {
+				handlebars: Handlebars,
+			},
+			root: './src/templates',
+			production: !process.env.DEV,
+		});
+	else {
+		const seaRoot = path.dirname(fileURLToPath(import.meta.url));
+		await fastify.register(fastifyView, {
+			engine: {
+				handlebars: Handlebars,
+			},
+			root: path.join(seaRoot, 'src/templates'),
+			production: !process.env.DEV,
+		});
+	}
 
 	// Register multipart
 	fastify.register(Multipart, {

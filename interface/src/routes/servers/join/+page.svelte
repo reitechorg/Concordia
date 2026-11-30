@@ -1,19 +1,20 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
-	import { getIdentity, listIdentities } from '$lib/identityManagement';
-	import loginRSA from '$lib/loginRSA';
-	import { createWebsocket } from '$lib/webSockets';
-	import { serverList } from '../../../components/servers/getServers.svelte';
+	import { getIdentity, listIdentities } from '#lib/identityManagement.js';
+	import loginRSA from '#lib/loginRSA.js';
+	import { createWebsocket } from '#lib/webSockets.js';
+	import { serverList } from '../../../components/servers-ui/getServers.svelte';
 	import { joinData } from './joinController.svelte';
+	import { pushErrorToast } from '../../../components/store.svelte';
 
 	const identities = listIdentities();
 
 	if (identities.length === 0) {
-		goto('/');
+		void goto('/');
 	}
 
 	if (!joinData.url) {
-		goto('/', {
+		void goto('/', {
 			replaceState: true,
 		});
 	}
@@ -24,9 +25,17 @@
 		const identity = getIdentity(selectedIdentity);
 		if (!identity) return;
 		const result = await loginRSA(identity, joinData.url!);
+		if (typeof result === 'boolean') {
+			pushErrorToast('Connection failed', 'Logging into server failed');
+			throw Error('Failed to login/register RSA');
+		}
 
-		const serverId =
-			serverList.servers.reduce((max, server) => (server.id > max ? server.id : max), 0) + 1;
+		if (typeof result === 'string' && result === 'password') {
+			pushErrorToast('Connection failed', 'Login using password is unsupported');
+			throw Error('Not implemented');
+		}
+
+		const serverId = serverList.servers.reduce((max, server) => (server.id > max ? server.id : max), 0) + 1;
 
 		const server = {
 			id: serverId,
@@ -35,20 +44,20 @@
 			description: joinData.serverStatus?.description ?? '',
 			iconUrl: joinData.serverStatus?.iconUrl ?? '',
 			serverUrl: joinData.url!,
-			username: result.user.username,
+			username: result.user.name,
 			identity: identity,
 			token: result.token,
-			channels: result.channels ?? [],
+			channels: [],
 		};
 
 		serverList.servers.push(server);
 
 		const clearUrl = server.serverUrl.replace('http://', 'ws://').replace('https://', 'wss://');
 
-		createWebsocket(clearUrl);
+		createWebsocket(clearUrl, server.token);
 
 		// Redirect to the server
-		goto(`/servers/${serverId}`, {
+		void goto(`/servers/${serverId}`, {
 			replaceState: true,
 		});
 	};
@@ -58,16 +67,11 @@
 	<main class="container">
 		<div class="server">
 			{#if joinData.serverStatus?.iconUrl}
-				<img
-					class="icon"
-					src={joinData.serverStatus?.iconUrl ?? ''}
-					alt={joinData.serverStatus?.name ?? ''} />
+				<img class="icon" src={joinData.serverStatus?.iconUrl ?? ''} alt={joinData.serverStatus?.name ?? ''} />
 			{:else}
-				<div
-					class="icon flex h-full w-full items-center justify-center rounded bg-teal-500 font-bold text-white">
+				<div class="icon flex h-full w-full items-center justify-center rounded bg-teal-500 font-bold text-white">
 					<p class="text-center text-4xl">
-						{joinData.serverStatus!
-							.name[0]}{joinData.serverStatus!.name[1].toLowerCase()}
+						{joinData.serverStatus!.name[0]}{joinData.serverStatus!.name[1].toLowerCase()}
 					</p>
 				</div>
 			{/if}
@@ -85,23 +89,19 @@
 		{/if}
 		{#if identities.length > 1}
 			<div class="flex gap-2">
-				{#each identities as identity}
+				{#each identities as identity (identity.id)}
 					<button
 						onclick={() => {
 							selectedIdentity = identity.id;
 						}}
 						class="flex w-35 cursor-pointer flex-col items-center rounded bg-zinc-800 p-2"
 						class:color={identity.id === selectedIdentity}>
-						<div class="mb-2">
+						<div class="mb-2 h-20 w-20">
 							{#if identity.user.profilePictureUrl}
-								<img
-									src={identity.user.profilePictureUrl}
-									alt={identity.user.username} />
+								<img src={identity.user.profilePictureUrl} alt={identity.user.username} />
 							{:else}
-								<div
-									class="flex h-20 w-20 items-center justify-center rounded bg-violet-400 text-2xl font-bold">
-									{identity.user.username[0] ??
-										''}{identity.user.username[1]?.toLowerCase() ?? ''}
+								<div class="flex h-full w-full items-center justify-center rounded bg-violet-400 text-2xl font-bold">
+									{identity.user.username[0] ?? ''}{identity.user.username[1]?.toLowerCase() ?? ''}
 								</div>
 							{/if}
 						</div>
@@ -114,9 +114,7 @@
 				Join
 				<b>{joinData.serverStatus?.name ?? ''}</b>
 				as
-				<b
-					>{identities.find(identity => identity.id === selectedIdentity)?.user
-						.username}</b>
+				<b>{identities.find(identity => identity.id === selectedIdentity)?.user.username}</b>
 			</button>
 		{/if}
 		<div class="download">

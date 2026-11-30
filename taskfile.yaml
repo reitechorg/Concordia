@@ -17,24 +17,68 @@ includes:
 tasks:
     build:
         desc: Build entire application
+        deps: [core:build]
         cmds:
             - task: interface:build
             - task: client:build
 
+    build-server:
+        desc: Build the server
+        deps: [core:build]
+        cmds:
+            - task: server:build
+
     publish:
         desc: Publishes app in github actions
+        deps: [core:build]
         cmds:
             - task: interface:build
             - task: client:publish
 
+    pnpm-install:
+        internal: true
+        sources:
+            - pnpm-lock.yaml
+            - pnpm-workspace.yaml
+            - package.json
+            - client/package.json
+            - core/package.json
+            - interface/package.json
+            - server/package.json
+        cmds:
+            - pnpm install
+
     install:
         desc: Install all dependencies
         cmds:
-            - pnpm install
-            - task: core:install
-            - task: client:install
-            - task: interface:install
-            - task: server:install
+            - task: pnpm-install
+            - task: server:generate
+            - task: core:build
+
+    check:
+        desc: Check the codebase for issues
+        cmds:
+            - task: format-check
+            - task: core:check
+            - task: client:check
+            - task: interface:check
+            - task: server:check
+            - task: lint
+
+    format-check:
+        cmds:
+            - pnpm prettier . --check
+    format:
+        cmds:
+            - pnpm prettier . --write
+
+    lint:
+        cmds:
+            - pnpm eslint --concurrency=auto .
+
+    outdated:
+        cmds:
+            - pnpm outdated -r
 
     dev:
         deps: [interface:dev, client:dev]

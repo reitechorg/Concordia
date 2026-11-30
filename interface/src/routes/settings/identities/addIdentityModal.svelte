@@ -1,13 +1,13 @@
 <script lang="ts">
-	import { createIdentity } from "$lib/identityManagement";
-	import Modal from "../../../components/core/modal.svelte";
-	import StyledButton from "../../../components/core/styledButton.svelte";
+	import { createIdentity } from '#lib/identityManagement.js';
+	import Modal from '../../../components/core/modal.svelte';
+	import StyledButton from '../../../components/core/styledButton.svelte';
 
 	let { open = $bindable(false) } = $props();
 	let loading = $state(false);
 
-	let username = $state("");
-	let description = $state("");
+	let username = $state('');
+	let description = $state('');
 
 	const createIdentityHandler = async (e: SubmitEvent) => {
 		e.preventDefault();
@@ -21,8 +21,8 @@
 		});
 
 		if (identity) {
-			username = "";
-			description = "";
+			username = '';
+			description = '';
 			open = false;
 			loading = false;
 			return;
@@ -33,7 +33,7 @@
 </script>
 
 <Modal bind:open>
-	<h1 class="font-bold text-xl mb-2">Add an identity</h1>
+	<h1 class="mb-2 text-xl font-bold">Add an identity</h1>
 	<form class="flex flex-col" onsubmit={createIdentityHandler}>
 		<label for="name">Username</label>
 		<input type="text" bind:value={username} class="rounded" placeholder="CookieLover723" id="name" />

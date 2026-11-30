@@ -1,4 +1,4 @@
-import { Permissions, PermissionState } from '../src/generated/client.js';
+import { Permissions, PermissionState } from '@concordia/core/generated/enums';
 import db from '../src/modules/database.js';
 import bcrypt from 'bcryptjs';
 import { logError, logInfo } from '../src/lib/logger.js';
@@ -52,4 +52,4 @@ const createAdmin = async () => {
 	process.exit();
 };
 
-createAdmin();
+void createAdmin();

@@ -10,7 +10,8 @@ datasource db {
 
 generator client {
   provider = "prisma-client"
-  output = "../src/generated"
+  output = "../../core/generated"
+  importFileExtension = "js"
 }
 
 model User {

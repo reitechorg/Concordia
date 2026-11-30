@@ -1,14 +1,24 @@
-export default async function apiRequest(
-	method: 'POST' | 'GET' | 'DELETE',
+import { HttpMethod } from '@concordia/core/schema/httpMethodSchema';
+import { logError } from './logger';
+
+export default async function apiRequest(method: HttpMethod.DELETE, url: string, body?: unknown, token?: string): Promise<boolean>;
+export default async function apiRequest<TResponse = unknown>(
+	method: HttpMethod,
 	url: string,
-	body?: any,
+	body?: unknown,
 	token?: string,
-) {
-	if (method === 'DELETE') return apiDelete(url, token);
+): Promise<TResponse | boolean>;
+export default async function apiRequest<TResponse = unknown>(
+	method: HttpMethod,
+	url: string,
+	body?: unknown,
+	token?: string,
+): Promise<TResponse | boolean> {
+	if (method === HttpMethod.DELETE) return apiDelete(url, token);
 
 	try {
 		const response = await fetch(url, {
-			method: method,
+			method,
 			headers: {
 				'Content-Type': 'application/json',
 				'authorization': token ?? '',
@@ -16,12 +26,16 @@ export default async function apiRequest(
 			body: body ? JSON.stringify(body) : undefined,
 		});
 
-		if (response.status !== 200) return false;
+		if (response.status !== 200) {
+			logError(`Failed api request to ${url}`, response);
 
-		const data = await response.json();
+			return false;
+		}
+		const data = (await response.json()) as TResponse;
 		return data;
 	} catch (e) {
 		console.error('Error in apiRequest', e);
+		return false;
 	}
 }
 
@@ -39,5 +53,6 @@ async function apiDelete(url: string, token?: string) {
 		return true;
 	} catch (e) {
 		console.error('Error in apiRequest', e);
+		return false;
 	}
 }

@@ -1,12 +1,12 @@
-import type { KeyObject } from 'crypto';
-import type { RsaIdentity } from './RsaIdentity';
+import type { RsaIdentity } from '@concordia/core/schema/rsaIdentitySchema';
+import type { WebsocketMessage } from '@concordia/core/types/WebsocketMessage';
 
 declare global {
 	interface Window {
 		rsa: {
-			create: (keyId: string) => string;
+			create: (keyId: string) => Promise<string>;
 			getPublic: (keyId: string) => string;
-			sign: (payload: string, keyId: string) => string;
+			sign: (payload: string, keyId: string) => Promise<string>;
 			delete: (keyId: string) => void;
 			export: (identities: RsaIdentity[], password: string) => string;
 			import: (content: string, password: string) => RsaIdentity[];
@@ -15,16 +15,21 @@ declare global {
 		ws: {
 			closeAll: () => void;
 			connect: (server: string, token: string) => WebSocket;
-			message: (msg: any) => void;
+			message: (callback: (msg: WebsocketMessage) => void) => void;
 		};
 
 		dl: {
-			open: (link: any) => void;
+			open: (callback: (link: string) => void) => void;
 		};
 
 		update: {
 			available: (callback: () => void) => void;
 			install: () => boolean;
+		};
+
+		notifications: {
+			notify: (title: string, body: string) => void;
+			forceNotify: (title: string, body: string) => void;
 		};
 	}
 }

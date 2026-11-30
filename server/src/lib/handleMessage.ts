@@ -1,15 +1,12 @@
 import { WebSocket } from '@fastify/websocket';
 
-export async function incomingMessage(msg: Buffer, socket: WebSocket) {
-	const text = await msg.toString();
+export function incomingMessage(msg: Buffer, socket: WebSocket) {
+	const text = msg.toString();
 
 	if (text === 'ping') return socket.send('pong');
 }
 
-export function UpdateConnections(
-	type: 'newMessage' | 'newAttachment' | 'newChannel' | 'deletedChannel',
-	data: any,
-) {
+export function UpdateConnections(type: 'newMessage' | 'newAttachment' | 'newChannel' | 'deletedChannel', data: unknown) {
 	connections.forEach(connection => {
 		connection.send(
 			JSON.stringify({
@@ -21,4 +18,4 @@ export function UpdateConnections(
 	});
 }
 
-export let connections: any[] = [];
+export const connections: WebSocket[] = [];

@@ -21,20 +21,14 @@ export const generateRandomUsername = createRandomizer([
 		'Sweet',
 		'Adorable',
 	],
-	[
-		'Fox',
-		'Foxie',
-		'Cat',
-		'Kitty',
-	],
+	['Fox', 'Foxie', 'Cat', 'Kitty'],
 	zeroToNine,
 	zeroToNine,
 	zeroToNine,
 	zeroToNine,
 ]);
 
-
-type RandomizerConfig = (string|string[])[];
+type RandomizerConfig = (string | string[])[];
 function createRandomizer(config: RandomizerConfig): () => string {
 	return () => {
 		let randomString = '';

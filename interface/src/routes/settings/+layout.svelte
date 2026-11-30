@@ -1,44 +1,50 @@
 <script lang="ts">
-	const { children } = $props();
 	import SideBar from '../../components/settings/sideBar.svelte';
 	import { goto } from '$app/navigation';
-	import { popHistory } from '$lib/history';
-	import { version } from '$app/environment';
-	import ChevronLeft from '../../components/icons/ChevronLeft.svelte';
+	import { popHistory } from '#lib/history.js';
+	import { setContext, type Snippet } from 'svelte';
+	const { children }: { children: Snippet } = $props();
 
-	const escKeyHandler = (e: KeyboardEvent) => {
+	const escKeyHandler = async (e: KeyboardEvent) => {
 		if (e.key === 'Escape') {
 			e.preventDefault();
-			exitSettings();
+			await exitSettings();
 		}
 	};
 
-	const exitSettings = () => {
-		goto(popHistory() ?? '/');
+	const exitSettings = async () => {
+		await goto(popHistory() ?? '/');
 	};
+
+	let title = $state('');
+	let description = $state('');
+
+	setContext('settings', {
+		set title(value: string) {
+			title = value;
+		},
+		set description(value: string) {
+			description = value;
+		},
+	});
 </script>
 
 <svelte:document onkeydown={escKeyHandler} />
 
-<main>
-	<div class="mb-1.5 flex w-full items-center justify-start gap-5 bg-zinc-800 px-4 pt-1 pb-0.5">
-		<button class="cursor-pointer" onclick={exitSettings}>
-			<div class="h-4 w-4">
-				<ChevronLeft />
-			</div>
-		</button>
-		<h1>Settings</h1>
-	</div>
-	<div class="flex">
-		<SideBar />
+<main class="h-screen">
+	<div class="flex h-full">
+		<SideBar {exitSettings} />
 
-		<div class="w-full px-4 py-2">
-			{@render children()}
+		<div class="w-full">
+			<div class="flex h-15 w-full flex-col justify-center border-l border-l-neutral-700 bg-zinc-900 px-4">
+				<h2 class="text-lg font-bold">{title}</h2>
+				<p class="text-neutral-300">
+					{description}
+				</p>
+			</div>
+			<div class="px-4 py-2">
+				{@render children()}
+			</div>
 		</div>
 	</div>
-
-	<div class="absolute bottom-2 w-full text-center text-sm text-zinc-600">v{version}</div>
 </main>
-
-<style>
-</style>

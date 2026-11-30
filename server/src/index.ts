@@ -13,7 +13,7 @@ logInfo(`[MAIN] .env existing ${process.env.DATABASE_URL ? '✅' : '❌'}`);
 
 // Setup the server if it's not already setup
 if (!process.env.DATABASE_URL) {
-	setup().then(() => process.exit(0));
+	void setup().then(() => process.exit(0));
 }
 
 // Start the server
@@ -25,7 +25,7 @@ else if (process.env.DEV)
 		env: process.env,
 	});
 else if (process.argv.includes('--start-child')) {
-	import('./start.js');
+	await import('./start.js');
 } else {
 	const child = spawn(process.execPath, ['--start-child'], {
 		stdio: 'inherit',
@@ -33,6 +33,6 @@ else if (process.argv.includes('--start-child')) {
 
 	child.on('error', console.error);
 	child.on('exit', code => {
-		console.log('Child exited:', code);
+		logInfo('Child exited:', code);
 	});
 }

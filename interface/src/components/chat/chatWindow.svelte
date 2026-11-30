@@ -1,9 +1,8 @@
 <script lang="ts">
-	import { onMount } from "svelte";
-	import MessageList from "./messageList.svelte";
-	import Message from "./message.svelte";
-
-	const { messages } = $props();
+	import { onMount } from 'svelte';
+	import MessageList from './messageList.svelte';
+	import type { Message } from '@concordia/core/schema/messageSchema';
+	const { messages }: { messages: Message[] } = $props();
 
 	let messageContainer: HTMLDivElement | null = null;
 
@@ -22,10 +21,10 @@
 	});
 </script>
 
-<div class="flex flex-col h-full w-full justify-end max-h-screen overflow-auto">
+<div class="flex h-full max-h-screen w-full flex-col justify-end overflow-auto">
 	{#if messages.length === 0}
-		<div class="flex flex-col w-full h-full justify-center items-center">
-			<p class="text-center text-white text-lg">Empty channel</p>
+		<div class="flex h-full w-full flex-col items-center justify-center">
+			<p class="text-center text-lg text-white">Empty channel</p>
 			<p class="text-neutral-400">Be the first one to send a message!</p>
 		</div>
 	{/if}

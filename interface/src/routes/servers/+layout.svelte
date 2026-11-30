@@ -1,5 +1,10 @@
 <script lang="ts">
-	const { children } = $props();
+	import type { Snippet } from 'svelte';
+	interface Props {
+		children: Snippet;
+	}
+
+	const { children }: Props = $props();
 	import Sidebar from '../../components/core/sidebar.svelte';
 </script>
 

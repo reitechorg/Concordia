@@ -1,4 +1,4 @@
-import { Prisma } from '../generated/client.js';
+import { Prisma } from '@concordia/core/generated/client';
 import { FastifyRequest } from 'fastify';
 
 type SafeUser = Prisma.UserGetPayload<{

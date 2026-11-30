@@ -1,5 +1,5 @@
 import z from 'zod';
-import { versionSchema } from './versionSchema';
+import { versionSchema } from './versionSchema.js';
 
 export const serverStatusSchema = z.object({
 	version: versionSchema,

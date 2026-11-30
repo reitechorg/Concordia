@@ -1,34 +1,42 @@
 <script lang="ts">
-	import { page } from "$app/state";
+	import { version } from '$app/env';
+	import { page } from '$app/state';
+	import ChevronLeft from '../icons/ChevronLeft.svelte';
+	import IdentityIcon from '../icons/IdentityIcon.svelte';
+	import ServerIcon from '../icons/ServerIcon.svelte';
+
+	const { exitSettings } = $props();
 
 	const settings = [
-		{ name: "Servers", path: "/settings/servers" },
-		{ name: "Identities", path: "/settings/identities" },
+		{ name: 'Servers', path: '/settings/servers', icon: ServerIcon },
+		{ name: 'Identities', path: '/settings/identities', icon: IdentityIcon },
 	];
 </script>
 
-<div class="mt-2">
-	<div class="flex flex-col gap-1.5">
-		{#each settings as setting}
-			<a class="bg-zinc-800" href={setting.path} class:active={page.url.pathname === setting.path}>
+<div class="relative w-50 bg-zinc-950">
+	<div class="flex flex-col gap-1">
+		<div class="flex h-15 w-full rounded bg-zinc-900 px-2">
+			<button class="flex w-full cursor-pointer items-center justify-start gap-2" onclick={exitSettings}>
+				<div class="h-5 w-5">
+					<ChevronLeft />
+				</div>
+				<h1 class="text-lg font-bold">Home</h1>
+			</button>
+		</div>
+
+		{#each settings as setting (setting.path)}
+			<a
+				class="mx-1 flex items-center gap-2 rounded px-2 {page.url.pathname === setting.path
+					? 'bg-[#FFFFFF33]'
+					: 'hover:bg-(--hover-color)'} transition-all duration-200"
+				href={setting.path}>
+				<div class="h-5 w-5">
+					<setting.icon />
+				</div>
 				{setting.name}
 			</a>
 		{/each}
 	</div>
+
+	<div class="absolute bottom-2 w-full text-center text-sm text-zinc-600">v{version}</div>
 </div>
-
-<style>
-	div {
-		margin-left: 0.5rem;
-	}
-
-	a {
-		padding: 0.5rem 1.5rem;
-		border-radius: 0.25rem;
-		cursor: pointer;
-	}
-
-	.active {
-		background-color: #3f3f3f;
-	}
-</style>

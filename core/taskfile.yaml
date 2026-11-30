@@ -1,6 +1,9 @@
 version: '3'
 
 tasks:
-    install:
+    build:
         cmds:
-            - pnpm install
+            - pnpm run build
+    check:
+        cmds:
+            - pnpm run build

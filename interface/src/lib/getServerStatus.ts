@@ -1,4 +1,4 @@
-import type { ServerStatus } from "../types/ServerStatus";
+import type { ServerStatus } from '../types/ServerStatus';
 
 export const getServerStatus = async (url: string) => {
 	const response = await fetch(`${url}/status`);
@@ -6,6 +6,6 @@ export const getServerStatus = async (url: string) => {
 		throw new Error(`Server responded with status ${response.status}`);
 	}
 
-	const data: ServerStatus = await response.json();
+	const data = (await response.json()) as ServerStatus;
 	return data;
 };

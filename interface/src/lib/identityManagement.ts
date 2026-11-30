@@ -1,26 +1,17 @@
 import { createId } from '@paralleldrive/cuid2';
-import type { RsaIdentity, UserDefaults } from '../types/RsaIdentity';
+import type { RsaIdentity, RsaIdentityUserDefaults } from '@concordia/core/schema/rsaIdentitySchema';
 
 // RSA key fuctions
 const generateRsaKeyPair = async (keyId: string) => {
-	return window.rsa.create(keyId);
+	return await window.rsa.create(keyId);
 };
 
 export const signWithRsaKey = async (payload: string, keyId: string) => {
-	return window.rsa.sign(payload, keyId);
+	return await window.rsa.sign(payload, keyId);
 };
 
-const getPublicRsaKey = async (keyId: string) => {
-	return window.rsa.getPublic(keyId);
-};
-
-const deleteRsaKeyPair = async (keyId: string) => {
+const deleteRsaKeyPair = (keyId: string) => {
 	return window.rsa.delete(keyId);
-};
-
-const listRsaKeyIds = async () => {
-	throw new Error('Not implemented'); // TODO: Replace with Electrons API
-	// const result = await invoke<string[]>('list_rsa_keys');
 };
 
 // Identity functions
@@ -31,7 +22,7 @@ export function saveIdentities(identities: RsaIdentity[]) {
 export function listIdentities() {
 	try {
 		const dataFromStorage = localStorage.getItem('identities') || '[]';
-		const identities: RsaIdentity[] = JSON.parse(dataFromStorage);
+		const identities = JSON.parse(dataFromStorage) as RsaIdentity[];
 		return identities;
 	} catch (e) {
 		console.error(e);
@@ -41,20 +32,18 @@ export function listIdentities() {
 
 export function getIdentity(identityId: string) {
 	const identities = listIdentities();
-	console.log(identities);
-
 	const identity = identities.find(identity => identity.id === identityId);
 	return identity;
 }
 
-export async function deleteIdentity(identityId: string) {
+export function deleteIdentity(identityId: string) {
 	const identities = listIdentities();
 	const newIdentities = identities.filter(identity => identity.id !== identityId);
 	saveIdentities(newIdentities);
-	await deleteRsaKeyPair(identityId);
+	deleteRsaKeyPair(identityId);
 }
 
-export async function createIdentity(defaultUserProperties: UserDefaults) {
+export async function createIdentity(defaultUserProperties: RsaIdentityUserDefaults) {
 	const identityId = createId();
 	const publicKey = await generateRsaKeyPair(identityId);
 	const identity = {
@@ -69,7 +58,7 @@ export async function createIdentity(defaultUserProperties: UserDefaults) {
 	return identity;
 }
 
-export async function setIdentityPicture(identityId: string, newPfp: string) {
+export function setIdentityPicture(identityId: string, newPfp: string) {
 	const identities = listIdentities();
 	const index = identities.findIndex(identity => identity.id == identityId);
 	if (index == -1) return;

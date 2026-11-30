@@ -1,32 +1,17 @@
 <script lang="ts">
-	import { initDeepLinks } from '$lib/deepLink';
-	import { registerUpdateCheckerEffect } from '$lib/updater.svelte';
-	import initWebSockets from '$lib/webSockets';
-	import { onMount } from 'svelte';
-	import { initServerListStorage } from '../components/servers/getServers.svelte';
-	import initTray from '$lib/tray';
+	import { initDeepLinks } from '#lib/deepLink.js';
+	import initWebSockets from '#lib/webSockets.js';
+	import type { Snippet } from 'svelte';
+	import { initServerListStorage } from '../components/servers-ui/getServers.svelte';
+	import Toast from '../components/toasts/toast.svelte';
 
-	// import { getCurrentWindow } from "@tauri-apps/api/window";
-
-	const unlisten = async () => {
-		window.ws.closeAll();
-		// TODO: Replace with Electrons API
-		// const window = await getCurrentWindow();
-		// window.onCloseRequested((event) => {
-		// 	console.log("CLOSE REQ");
-		// 	event.preventDefault();
-		// 	window.hide();
-		// });
-		// initTray(window);
-	};
-
-	unlisten();
+	window.ws.closeAll();
 	initServerListStorage();
 	initDeepLinks();
 	initWebSockets();
-	registerUpdateCheckerEffect();
 
-	const { children } = $props();
+	const { children }: { children: Snippet } = $props();
 </script>
 
+<Toast />
 {@render children()}

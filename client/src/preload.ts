@@ -1,3 +1,4 @@
+import type { RsaIdentity } from '@concordia/core/schema/rsaIdentitySchema';
 import { contextBridge, ipcRenderer } from 'electron';
 
 contextBridge.exposeInMainWorld('versions', {
@@ -11,33 +12,36 @@ contextBridge.exposeInMainWorld('rsa', {
 	getPublic: (keyId: string) => ipcRenderer.invoke('rsa:getPublic', keyId),
 	sign: (payload: string, keyId: string) => ipcRenderer.invoke('rsa:sign', payload, keyId),
 	delete: (keyId: string) => ipcRenderer.send('rsa:delete', keyId),
-	export: (identities: any[], password: string) =>
-		ipcRenderer.invoke('rsa:export', identities, password),
-	import: (content: string, password: string) =>
-		ipcRenderer.invoke('rsa:import', content, password),
+	export: (identities: RsaIdentity[], password: string) => ipcRenderer.invoke('rsa:export', identities, password),
+	import: (content: string, password: string) => ipcRenderer.invoke('rsa:import', content, password),
 });
 
 contextBridge.exposeInMainWorld('ws', {
 	connect: (server: string, token: string) => ipcRenderer.invoke('ws:connect', server, token),
 	closeAll: () => ipcRenderer.send('ws:closeAll'),
-	message: (callback: (value: any) => {}) =>
-		ipcRenderer.on('ws:message', (_event, value) => {
+	message: (callback: (value: string) => void) =>
+		ipcRenderer.on('ws:message', (_event, value: string) => {
 			callback(value);
 		}),
 });
 
 contextBridge.exposeInMainWorld('dl', {
-	open: (callback: (link: string) => {}) =>
-		ipcRenderer.on('dl:open', (_event, value) => {
+	open: (callback: (link: string) => void) =>
+		ipcRenderer.on('dl:open', (_event, value: string) => {
 			callback(value);
 		}),
 });
 
 contextBridge.exposeInMainWorld('update', {
-	available: (callback: () => {}) => {
+	available: (callback: () => void) => {
 		ipcRenderer.on('update:available', _event => {
 			callback();
 		});
 	},
 	install: () => ipcRenderer.invoke('update:install'),
+});
+
+contextBridge.exposeInMainWorld('notifications', {
+	notify: (title: string, body: string) => ipcRenderer.send('notifications:notify', title, body),
+	forceNotify: (title: string, body: string) => ipcRenderer.send('notifications:forceNotify', title, body),
 });

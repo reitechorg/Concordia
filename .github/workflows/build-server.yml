@@ -23,7 +23,7 @@ jobs:
             - name: Setup task
               uses: go-task/setup-task@v2
             - name: Build interface & app
-              run: task server:build
+              run: task install server:build
             - name: Upload to GitHub
               env:
                   GH_TOKEN: ${{ github.token }}

@@ -8,11 +8,7 @@ const fuckOff = (res: FastifyReply, reason: string) => {
 	res.code(401).send({ error: 'Unauthorized' });
 };
 
-export default async function Authenticate(
-	req: RequestWithUser,
-	res: FastifyReply,
-	next: Function,
-) {
+export default async function Authenticate(req: RequestWithUser, res: FastifyReply) {
 	const AccessToken = req.headers.authorization;
 
 	if (!AccessToken) return fuckOff(res, 'Missing access token');

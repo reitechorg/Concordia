@@ -8,8 +8,8 @@ export function debounce<T extends (...args: Parameters<T>) => VoidOrPromiseVoid
 		}
 
 		timer = setTimeout(() => {
-			fn(...args);
 			timer = undefined;
+			void fn(...args);
 		}, delay);
 	};
 }

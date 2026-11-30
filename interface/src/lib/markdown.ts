@@ -19,10 +19,7 @@ const parseMakrdown = (markdown: string) => {
 			.replaceAll(/(?:\r\n|\r|\n)/g, '<br />')
 
 			// [Link](https://www.example.com)
-			.replaceAll(
-				/\[(.*?)\]\((.*?)\)/g,
-				'<a href="$2" target="_blank" class="text-blue-400 underline" title="$2">$1</a>',
-			)
+			.replaceAll(/\[(.*?)\]\((.*?)\)/g, '<a href="$2" target="_blank" class="text-blue-400 underline" title="$2">$1</a>')
 
 			// http(s)://example.com
 			.replaceAll(
@@ -31,10 +28,7 @@ const parseMakrdown = (markdown: string) => {
 			)
 
 			// __***underline bold italics***__
-			.replaceAll(
-				/__\*\*\*(.*?)\*\*\*__/g,
-				'<span class="underline font-bold italic">$1</span>',
-			)
+			.replaceAll(/__\*\*\*(.*?)\*\*\*__/g, '<span class="underline font-bold italic">$1</span>')
 
 			// ***bold italics***
 			.replaceAll(/\*\*\*(.*?)\*\*\*/g, '<span class="italic font-bold">$1</span>')

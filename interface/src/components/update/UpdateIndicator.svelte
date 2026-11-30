@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { installUpdate, updateInfo } from '$lib/updater.svelte';
+	import { installUpdate, updateInfo } from '#lib/updater.svelte.js';
 	import DownloadIcon from '../icons/DownloadIcon.svelte';
 
 	function onclick() {
@@ -19,7 +19,8 @@
 			<DownloadIcon />
 		</div>
 
-		{#if updateInfo.isDownloading}
+		<!-- Probably gonna delete, no longer used, download is done on background, install doesn't have progress-->
+		<!-- {#if updateInfo.isDownloading}
 			<div class="h-0.5 w-8/12 overflow-hidden rounded-full bg-neutral-600">
 				<div
 					class="h-full bg-green-500 transition-all"
@@ -28,8 +29,7 @@
 			</div>
 		{/if}
 
-		<div
-			class="invisible absolute top-1/2 left-10 flex -translate-y-1/2 transform items-center group-hover:visible">
+		<div class="invisible absolute top-1/2 left-10 flex -translate-y-1/2 transform items-center group-hover:visible">
 			<div class="transfrom -mr-2 ml-1.5 h-3 w-3 rotate-45 bg-black"></div>
 			<div class="z-10 rounded-md bg-black px-2 py-1 text-left">
 				<div class="text-sm text-nowrap text-white">
@@ -41,6 +41,6 @@
 						: `Version ${updateInfo.newVersion}`}
 				</div>
 			</div>
-		</div>
+		</div> -->
 	</button>
 {/if}

@@ -1,14 +1,15 @@
 <script lang="ts">
-	import type { Server } from '../../types/LocalData';
+	import type { Server } from '@concordia/core/schema/serverSchema';
 	import EmojiKeyboard from '../emoji/EmojiKeyboard.svelte';
 	import Attachment from './attachment.svelte';
-	import { logInfo } from '$lib/logger';
 	import FileIcon from '../icons/FileIcon.svelte';
 	import ImageIcon from '../icons/ImageIcon.svelte';
 	import PollIcon from '../icons/PollIcon.svelte';
 	import GameIcon from '../icons/GameIcon.svelte';
 	import EmojiIcon from '../icons/EmojiIcon.svelte';
 	import SendIcon from '../icons/SendIcon.svelte';
+	import { pushErrorToast, pushInfoToast, pushWarningToast } from '../store.svelte';
+
 	type Props = {
 		server: Server;
 		channelId: string;
@@ -40,13 +41,15 @@
 
 		attachments = [];
 		message = '';
-		if (response.status != 200) console.error('Failed sending message');
+		if (response.status != 200) {
+			pushErrorToast('Failed to send message', "Server didn't respond with 200");
+		}
 	};
 
 	const enterCheck = (e: KeyboardEvent) => {
 		if (e.key === 'Enter') {
 			e.preventDefault();
-			sendMessage();
+			void sendMessage();
 		}
 	};
 
@@ -55,8 +58,10 @@
 		fileInput.click();
 	};
 
-	const handleAttachment = async (e: any) => {
-		const files: File[] = Array.from(e.target.files);
+	const handleAttachment = (e: Event) => {
+		const target = e.target as HTMLInputElement;
+		if (target.files === null) return;
+		const files: File[] = Array.from(target.files);
 		files.forEach(file => attachments.push(file));
 		attachments = attachments; // Trigger reactivity
 	};
@@ -80,8 +85,7 @@
 		if (isEmojiKeyboardVisible) toggleEmojiKeyboard();
 	};
 	const insertEmoji = (emoji: string, close: boolean) => {
-		const insertSpaceOnEnd =
-			lastCursorPos === lastCursorPosEnd && lastCursorPos === message.length;
+		const insertSpaceOnEnd = lastCursorPos === lastCursorPosEnd && lastCursorPos === message.length;
 		if (insertSpaceOnEnd) emoji += ' ';
 		message = message.slice(0, lastCursorPos) + emoji + message.slice(lastCursorPosEnd);
 		lastCursorPos += emoji.length;
@@ -93,19 +97,14 @@
 
 <div class="relative flex w-full px-1 pr-5">
 	<!-- Do not delete, used for getting Attachment -->
-	<input
-		type="file"
-		bind:this={fileInput}
-		style="display:none;"
-		onchange={handleAttachment}
-		multiple />
+	<input type="file" bind:this={fileInput} style="display:none;" onchange={handleAttachment} multiple />
 	<div class="flex w-full flex-col overflow-hidden">
 		<!-- Message Box -->
 		<div class="flex w-full flex-col rounded-lg bg-zinc-800">
 			<!-- Attachment list -->
 			{#if attachments.length > 0}
 				<div class="flex w-full gap-2 overflow-x-auto px-4 pt-2">
-					{#each attachments as attachment}
+					{#each attachments as attachment (attachment)}
 						<Attachment
 							{attachment}
 							remove={() => {
@@ -135,8 +134,7 @@
 					onclick={sendMessage}
 					class="m-1 flex h-10 w-10 flex-col items-center justify-center rounded bg-zinc-800"
 					class:color={message.length > 0 || attachments.length > 0}>
-					<div
-						class="h-5 w-5 cursor-pointer text-neutral-300 transition-all duration-200 hover:text-white">
+					<div class="h-5 w-5 cursor-pointer text-neutral-300 transition-all duration-200 hover:text-white">
 						<SendIcon />
 					</div>
 				</button>
@@ -146,31 +144,31 @@
 		<!-- Tools -->
 		<div class="flex gap-2 px-0 py-2">
 			<button
-				class="flex cursor-pointer items-center gap-2 rounded-full border-1 border-dashed px-3 py-1 text-xs text-neutral-300 transition-all duration-200 hover:bg-zinc-900 hover:text-white"
-				onclick={() => logInfo('TODO')}>
+				class="flex cursor-pointer items-center gap-2 rounded-full border border-dashed px-3 py-1 text-xs text-neutral-300 transition-all duration-200 hover:bg-zinc-900 hover:text-white"
+				onclick={() => pushInfoToast('TODO', 'This function is WIP')}>
 				<div class="h-4 w-4">
 					<ImageIcon />
 				</div>
 				GIF
 			</button>
 			<button
-				class="flex cursor-pointer items-center gap-2 rounded-full border-1 border-dashed px-3 py-1 text-xs text-neutral-300 transition-all duration-200 hover:bg-zinc-900 hover:text-white"
-				onclick={() => logInfo('TODO')}>
+				class="flex cursor-pointer items-center gap-2 rounded-full border border-dashed px-3 py-1 text-xs text-neutral-300 transition-all duration-200 hover:bg-zinc-900 hover:text-white"
+				onclick={() => pushWarningToast('TODO longer text', 'This function is WIP not wokring correctly')}>
 				<div class="h-4 w-4">
 					<PollIcon />
 				</div>
 				Poll
 			</button>
 			<button
-				class="flex cursor-pointer items-center gap-2 rounded-full border-1 border-dashed px-3 py-1 text-xs text-neutral-300 transition-all duration-200 hover:bg-zinc-900 hover:text-white"
-				onclick={() => logInfo('TODO')}>
+				class="flex cursor-pointer items-center gap-2 rounded-full border border-dashed px-3 py-1 text-xs text-neutral-300 transition-all duration-200 hover:bg-zinc-900 hover:text-white"
+				onclick={() => pushErrorToast('TODO', 'This function is WIP')}>
 				<div class="h-4 w-4">
 					<GameIcon />
 				</div>
 				Game
 			</button>
 			<button
-				class="flex cursor-pointer items-center gap-2 rounded-full border-1 border-dashed px-3 py-1 text-xs text-neutral-300 transition-all duration-200 hover:bg-zinc-900 hover:text-white"
+				class="flex cursor-pointer items-center gap-2 rounded-full border border-dashed px-3 py-1 text-xs text-neutral-300 transition-all duration-200 hover:bg-zinc-900 hover:text-white"
 				onclick={trrigetAttachment}>
 				<div class="h-4 w-4">
 					<FileIcon />

@@ -1,57 +1,50 @@
-import path from 'path';
 import fs from 'node:fs';
 import { logError, logInfo, logWarn } from '../lib/logger.js';
 import { Readable } from 'stream';
+import { GithubReleasesResponse } from '@concordia/core/schema/githubReleasesResponseSchema';
 
 declare const __APP_VERSION__: string | undefined;
 
 const VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : 'v0.0.0';
 
 const updateHandler = async () => {
+	if (process.env.DISABLE_AUTO_UPDATE) return;
+
 	logInfo(`[Updater] Detected server version ${VERSION}`);
 
 	if (VERSION === 'v0.0.0') return logWarn('[Updater] Dev mode, ignoring updates');
 
-	// const ServerData = JSON.parse(
-	// 	fs.readFileSync(path.join(process.env.FILE_PATH!, 'server', '.serverdata.json')).toString(),
-	// );
-	// const today = new Date();
-	// if (!(today.getTime() > Number.parseInt(ServerData.lastUpdate) + 86400000)) {
-	// 	return logInfo(`[Updater] Skipping check for update, last check less than 24 hours ago`);
-	// }
-	// Update last check date
-	// ServerData.lastUpdate = today.getTime().toString();
-
-	// fs.writeFileSync(
-	// 	path.join(process.env.FILE_PATH!, 'server', '.serverdata.json'),
-	// 	JSON.stringify(ServerData),
-	// );
-
 	// Get latest release version from GitHub
 	const data = await fetch('https://api.github.com/repos/reitechorg/Concordia/releases');
 
-	const json = await data.json();
-	const newestVersion = json
-		.filter((release: any) => release.tag_name.startsWith('server-'))
-		.toSorted((a: any, b: any) => a.tag_name.localeCompare(b.tag_name))
-		.reverse()[0];
+	const json = (await data.json()) as GithubReleasesResponse;
+	const [newestVersion] = json
+		.filter(release => release.tag_name.startsWith('server-'))
+		.toSorted((a, b) => a.tag_name.localeCompare(b.tag_name))
+		.reverse();
 
 	const version = newestVersion.tag_name.replace('server-v', '');
 
-	if (version === VERSION) return logInfo('[Updater] Server is up to date!');
+	if (compareVersions(version, VERSION.replace('v', '')) !== 1) return logInfo('[Updater] Server is up to date!');
 	logWarn(`[Updater] Server update found! New version: ${version}, Currently running ${VERSION}`);
 
 	// Update server
-	const asset = newestVersion.assets.find((a: any) => a.name === 'concordia-server');
+	const asset = newestVersion.assets.find(({ name }) => name === 'concordia-server');
+	if (!asset) {
+		logError('Failed to find server asset');
+		return;
+	}
 
 	const response = await fetch(asset.browser_download_url);
-	if (!response.ok) logError('Failed downloading update, response not ok');
+	if (!response.ok) return logError('Failed downloading update, response not ok');
 
 	const outputPath = process.execPath.replace('concordia-server', 'concordia-server-new');
 	const handle = await fs.promises.open(outputPath, 'w');
 
 	try {
-		for await (const chunk of Readable.fromWeb(response.body as any)) {
+		// eslint-disable-next-line @typescript-eslint/ban-ts-comment
+		//@ts-ignore
+		for await (const chunk of Readable.fromWeb(response.body)) {
 			await handle.write(chunk);
 		}
 	} catch {
@@ -68,3 +61,15 @@ const updateHandler = async () => {
 };
 
 export default updateHandler;
+
+function compareVersions(v1: string, v2: string) {
+	const a = v1.split('.').map(Number);
+	const b = v2.split('.').map(Number);
+
+	for (let i = 0; i < 3; i++) {
+		if (a[i] > b[i]) return 1;
+		if (a[i] < b[i]) return -1;
+	}
+
+	return 0;
+}

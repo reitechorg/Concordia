@@ -13,13 +13,13 @@ export function clickOutside<T extends HTMLElement = HTMLElement>(node: T, cb: C
 	$effect(() => {
 		setTimeout(() => {
 			if (node && !willBeDestroyed) {
-				window.addEventListener("click", clickHandler);
+				window.addEventListener('click', clickHandler);
 			}
 		}, debounceTime);
 
 		return () => {
 			willBeDestroyed = true;
-			window.removeEventListener("click", clickHandler);
+			window.removeEventListener('click', clickHandler);
 		};
 	});
 }

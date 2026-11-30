@@ -1,12 +1,9 @@
-import type { RsaIdentity } from '../types/RsaIdentity';
+import type { ApiLogin } from '@concordia/core/api/ApiLogin';
+import type { RsaIdentity } from '@concordia/core/schema/rsaIdentitySchema';
 import apiRequest from './apiRequest';
 import { signWithRsaKey } from './identityManagement';
-
-enum LoginState {
-	LOGIN = 'login',
-	REGISTER = 'register',
-	PASSWORD = 'password',
-}
+import { HttpMethod } from '@concordia/core/schema/httpMethodSchema';
+import { LoginState, type ApiInit } from '@concordia/core/api/ApiInit';
 
 type LoginData = {
 	challenge: string;
@@ -16,37 +13,38 @@ type LoginData = {
 export default async function loginRSA(identity: RsaIdentity, serverUrl: string) {
 	const data = await init(serverUrl, identity.id);
 
+	if (typeof data === 'boolean') return data;
+
 	switch (data.action) {
 		case LoginState.LOGIN:
-			return await login(serverUrl, identity, data as LoginData);
+			return await login(serverUrl, identity, data);
 		case LoginState.REGISTER:
 			return await register(serverUrl, identity);
 		case LoginState.PASSWORD:
 			return 'password';
 	}
-	return null;
 }
 
 async function register(serverUrl: string, identity: RsaIdentity) {
 	try {
-		const data = await apiRequest('POST', `${serverUrl}/auth/register`, {
+		const data = await apiRequest<ApiLogin>(HttpMethod.POST, `${serverUrl}/auth/register`, {
 			publicKey: identity.publicKey,
 			cuid: identity.id,
 			username: identity.user.username,
 			profileUrl: identity.user.profilePictureUrl,
 		});
-		console.log(data);
 
 		return data;
 	} catch (e) {
 		console.error(e);
+		return false;
 	}
 }
 
 async function login(serverUrl: string, identity: RsaIdentity, loginData: LoginData) {
 	try {
 		const signedChallenge = await signWithRsaKey(loginData.challenge, identity.id);
-		const data = await apiRequest('POST', `${serverUrl}/auth/login`, {
+		const data = await apiRequest<ApiLogin>(HttpMethod.POST, `${serverUrl}/auth/login`, {
 			cuid: identity.id,
 			challengeId: loginData.challengeId,
 			signedChallenge: signedChallenge,
@@ -54,14 +52,16 @@ async function login(serverUrl: string, identity: RsaIdentity, loginData: LoginD
 		return data;
 	} catch (e) {
 		console.error(e);
+		return false;
 	}
 }
 
 async function init(serverUrl: string, cuid: string) {
 	try {
-		const data = await apiRequest('POST', `${serverUrl}/auth/init`, { cuid: cuid });
+		const data = await apiRequest<ApiInit>(HttpMethod.POST, `${serverUrl}/auth/init`, { cuid: cuid });
 		return data;
 	} catch (e) {
 		console.error(e);
+		return false;
 	}
 }

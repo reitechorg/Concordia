@@ -12,10 +12,7 @@ type BodyType = {
 	profileUrl?: string;
 };
 
-export default async function ApiRegister(
-	req: FastifyRequest<{ Body: BodyType }>,
-	res: FastifyReply,
-) {
+export default async function ApiRegister(req: FastifyRequest<{ Body: BodyType }>, res: FastifyReply) {
 	const { username, cuid, publicKey, profileUrl } = req.body;
 
 	// Make sure cuid is a valid cuid

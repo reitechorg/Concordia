@@ -2,15 +2,37 @@
 	"name": "@concordia/core",
 	"version": "1.0.0",
 	"description": "",
-	"main": "index.js",
 	"scripts": {
-		"test": "echo \"Error: no test specified\" && exit 1"
+		"build": "rm -rf dist && tsc"
 	},
+	"type": "module",
 	"keywords": [],
 	"author": "",
 	"license": "ISC",
-	"packageManager": "pnpm@12.15.0",
 	"dependencies": {
+		"@prisma/client": "7.10.1",
 		"zod": "^4.3.6"
+	},
+	"devDependencies": {
+		"prisma": "^7.0.0",
+		"typescript": "^7.0.2"
+	},
+	"exports": {
+		"./schema/*": {
+			"types": "./dist/schema/*.d.ts",
+			"import": "./dist/schema/*.js"
+		},
+		"./types/*": {
+			"types": "./dist/types/*.d.ts",
+			"import": "./dist/types/*.js"
+		},
+		"./api/*": {
+			"types": "./dist/api/*.d.ts",
+			"import": "./dist/api/*.js"
+		},
+		"./generated/*": {
+			"types": "./dist/generated/*.d.ts",
+			"import": "./dist/generated/*.js"
+		}
 	}
 }

@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
-	import { generateRandomUsername } from '$lib/generators';
-	import { createIdentity } from '$lib/identityManagement';
-	import { autoFocus } from '$lib/use/autoFocus.svelte';
-	import { validateUsername } from '$lib/validators';
+	import { generateRandomUsername } from '#lib/generators.js';
+	import { createIdentity } from '#lib/identityManagement.js';
+	import { autoFocus } from '#lib/use/autoFocus.svelte.js';
+	import { validateUsername } from '#lib/validators.js';
 	import StyledButton from '../../components/core/styledButton.svelte';
 	import ChevronRight from '../../components/icons/ChevronRight.svelte';
 
@@ -21,12 +21,11 @@
 		loading = true;
 		await createIdentity({ username, description: 'Main identity' });
 		loading = false;
-		goto('/');
+		await goto('/');
 	};
 </script>
 
-<div
-	class="flex h-screen w-full items-center justify-center bg-gradient-to-tl from-[#654ea3] to-[#eaafc8]">
+<div class="flex h-screen w-full items-center justify-center bg-linear-to-tl from-[#654ea3] to-[#eaafc8]">
 	<div class="flex flex-col gap-7 rounded-xl bg-[#0f0f0f] p-6">
 		<div class="flex flex-row items-center justify-start gap-4">
 			<img src="/icon.png" alt="Concordia" class="h-25 w-25" />
@@ -49,7 +48,7 @@
 						type="text"
 						disabled={loading} />
 					<div class="py-2 pr-2">
-						<StyledButton type="submit" {loading} title="Create identity">
+						<StyledButton type="submit" {loading}>
 							<div class="h-4 w-4">
 								<ChevronRight />
 							</div>
@@ -62,9 +61,7 @@
 				<p class="text-sm text-red-500">{errorMessage}</p>
 			{/if}
 			{#if loading}
-				<p class="text-center text-neutral-400">
-					This can take a few seconds, please wait...
-				</p>
+				<p class="text-center text-neutral-400">This can take a few seconds, please wait...</p>
 			{/if}
 		</div>
 	</div>

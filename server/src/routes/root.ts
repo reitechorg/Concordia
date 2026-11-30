@@ -1,8 +1,8 @@
-import { FastifyReply, FastifyRequest } from "fastify";
-import { getServerIcon } from "../lib/serverIcon.js";
+import { FastifyReply, FastifyRequest } from 'fastify';
+import { getServerIcon } from '../lib/serverIcon.js';
 
 export default function ApiRoot(req: FastifyRequest, res: FastifyReply) {
-	return res.viewAsync("root.handlebars", {
+	return res.viewAsync('root.handlebars', {
 		server: {
 			name: process.env.SERVER_NAME,
 			iconUrl: getServerIcon(),

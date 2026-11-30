@@ -1,6 +1,6 @@
 {
 	"name": "concordia",
-	"version": "0.0.6",
+	"version": "0.0.7",
 	"description": "Client for Concordia-server instance(s)",
 	"type": "module",
 	"main": "dist/main.js",
@@ -20,12 +20,15 @@
 	},
 	"homepage": "https://reitech.org/creations/concordia",
 	"license": "ISC",
-	"packageManager": "pnpm@12.15.0",
 	"devDependencies": {
 		"@types/express": "^5.0.6",
-		"concurrently": "^9.2.5",
+		"@types/node": "^26.6.11",
+		"concurrently": "^10.0.7",
 		"electron": "^45.4.1",
-		"nodemon": "^3.1.14"
+		"electron-builder": "^26.18.0",
+		"nodemon": "^3.1.14",
+		"tsx": "^4.23.15",
+		"typescript": "^7.0.2"
 	},
 	"dependencies": {
 		"chalk": "^6.0.1",
@@ -33,7 +36,7 @@
 		"electron-store": "^12.0.0",
 		"electron-updater": "^6.8.11",
 		"express": "^5.3.0",
-		"typescript": "^7.0.2"
+		"@concordia/core": "workspace:*"
 	},
 	"desktopName": "concordia",
 	"build": {
@@ -42,15 +45,8 @@
 			"dist/main.js",
 			"dist/preload.js",
 			{
-				"from": "dist/ipc",
-				"to": "dist/ipc",
-				"filter": [
-					"**/*"
-				]
-			},
-			{
-				"from": "dist/updates",
-				"to": "dist/updates",
+				"from": "dist/modules",
+				"to": "dist/modules",
 				"filter": [
 					"**/*"
 				]
