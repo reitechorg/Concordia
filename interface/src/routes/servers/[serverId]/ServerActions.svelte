@@ -60,9 +60,11 @@
 	use:clickOutside={() => {
 		closeServerEdit();
 	}}>
-	{#each actions.filter(action => action.hasPermissions()) as action (action)}
-		<IconButton onclick={action.func} dangerous={action.danger ?? false} title={action.title}>
-			<action.icon />
-		</IconButton>
-	{/each}
+	<div class="flex h-full w-full flex-col gap-1 rounded border border-zinc-800 p-0.5 py-1 text-sm">
+		{#each actions.filter(action => action.hasPermissions()) as action (action)}
+			<IconButton onclick={action.func} dangerous={action.danger ?? false} title={action.title}>
+				<action.icon />
+			</IconButton>
+		{/each}
+	</div>
 </div>

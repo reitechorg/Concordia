@@ -3,6 +3,7 @@
 	import MessageList from './messageList.svelte';
 	import type { Message } from '@concordia/core/schema/messageSchema';
 	const { messages }: { messages: Message[] } = $props();
+	import ContextMenu from './chatContextMenu.svelte';
 
 	let messageContainer: HTMLDivElement | null = null;
 
@@ -19,9 +20,13 @@
 			messageContainer.scrollTo(0, messageContainer.scrollHeight);
 		}
 	});
+
+	// svelte-ignore non_reactive_update
+	let contextMenu: ContextMenu;
 </script>
 
-<div class="flex h-full max-h-screen w-full flex-col justify-end overflow-auto">
+<div class="flex h-full max-h-screen w-full flex-col justify-end overflow-auto" oncontextmenu={contextMenu.openContextMenu}>
+	<ContextMenu bind:this={contextMenu} />
 	{#if messages.length === 0}
 		<div class="flex h-full w-full flex-col items-center justify-center">
 			<p class="text-center text-lg text-white">Empty channel</p>

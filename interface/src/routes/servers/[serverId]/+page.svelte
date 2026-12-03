@@ -19,14 +19,6 @@
 	import ChevronUp from '../../../components/icons/ChevronUp.svelte';
 	import { HttpMethod } from '@concordia/core/schema/httpMethodSchema';
 	import type { ApiUser } from '@concordia/core/api/ApiUser';
-	// svelte-ignore non_reactive_update
-	let contextMenu: ContextMenu;
-
-	function openContextMenu(event: MouseEvent & { currentTarget: EventTarget & HTMLDivElement }) {
-		// it's not any,but it complains :(
-		// eslint-disable-next-line @typescript-eslint/no-unsafe-call
-		contextMenu.handleContextMenu(event);
-	}
 
 	let server: Server | undefined = $state(undefined);
 	let lastParam: number = -1;
@@ -135,6 +127,9 @@
 			}
 		}
 	}
+
+	// svelte-ignore non_reactive_update
+	let contextMenu: ContextMenu;
 </script>
 
 <svelte:window onkeydown={handleKeyboard} />
@@ -162,7 +157,7 @@
 					</div>
 				{/if}
 			</div>
-			<div class="mt-1 h-full w-full overflow-auto rounded" oncontextmenu={openContextMenu}>
+			<div class="mt-1 h-full w-full overflow-auto rounded" oncontextmenu={contextMenu.openContextMenu}>
 				<ContextMenu bind:this={contextMenu} {server} />
 				<ChannelList channels={server.channels} {selectChannel} selectedChannel={activeChannel.channelId} />
 			</div>

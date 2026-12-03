@@ -1,66 +1,58 @@
 <script lang="ts">
-	import StyledButton from '../core/styledButton.svelte';
 	import CreateChannelModal from './createChannelModal.svelte';
 	import { deleteChannel as DeleteChannel } from '#lib/channels/deleteChannel.js';
 	import { hasPermission } from '#lib/permissions/hasPermission.js';
 	import { Permissions } from '../../generated/enums';
+	import ContextMenu from '../core/ContextMenu.svelte';
 	import type { Server } from '@concordia/core/schema/serverSchema';
+	import type { Action } from '../../types/Action';
+	import DeleteIcon from '../icons/DeleteIcon.svelte';
+	import PlusIcon from '../icons/PlusIcon.svelte';
+	import { getDataFromParent } from '#lib/getDataFomParent.ts';
 
 	let { server }: { server: Server } = $props();
 
-	let visible = $state(false);
-	let x = $state(0);
-	let y = $state(0);
-
 	let open = $state(false);
 
-	let channelId = '';
+	let contextMenu: ContextMenu;
 
-	export function handleContextMenu(event: Pick<PointerEvent, 'clientX' | 'clientY' | 'target' | 'preventDefault'>) {
-		event.preventDefault();
-
-		let target = event.target as HTMLElement;
-		if (target.tagName.toLowerCase() == 'p') target = target.parentElement as HTMLElement;
-		if (target.tagName.toLowerCase() == 'svg') {
-			target = target.parentElement as HTMLElement;
-			target = target.parentElement as HTMLElement;
-		}
-
-		channelId = target.getAttribute('data-id')!;
-
-		x = event.clientX;
-		y = event.clientY;
-		visible = true;
+	export function openContextMenu(event: MouseEvent & { currentTarget: EventTarget & HTMLDivElement }) {
+		// it's not any,but it complains :(
+		// eslint-disable-next-line @typescript-eslint/no-unsafe-call
+		contextMenu.handleContextMenu(event);
 	}
 
-	function deleteChannel() {
-		void DeleteChannel(channelId, server);
+	function deleteChannel(_target?: HTMLElement) {
+		if (_target === undefined) return;
+		const id = getDataFromParent(_target, 'data-id');
+
+		if (id === null) return;
+
+		void DeleteChannel(id, server);
 	}
 
-	function createChannel() {
+	function createChannel(_target?: HTMLElement) {
 		open = true;
 	}
 
-	function closeMenu() {
-		visible = false;
-	}
+	const actions: Action[] = $derived([
+		{
+			title: 'Add channel',
+			dangerous: false,
+			guard: () => hasPermission(Permissions.CHANNEL_CREATE),
+			onclick: createChannel,
+			icon: PlusIcon,
+		},
+		{
+			title: 'Delete channel',
+			dangerous: true,
+			guard: () => hasPermission(Permissions.CHANNEL_DELETE),
+			onclick: deleteChannel,
+			icon: DeleteIcon,
+		},
+	]);
 </script>
 
-<svelte:window
-	onclick={closeMenu}
-	onkeydown={(e: KeyboardEvent) => {
-		if (e.key === 'Escape') closeMenu();
-	}} />
-
-{#if visible}
-	<div class="absolute z-10 flex w-40 flex-col items-center gap-1 rounded bg-zinc-950 p-1" style="top: {y}px; left: {x}px;">
-		{#if hasPermission(Permissions.CHANNEL_CREATE)}
-			<StyledButton onclick={createChannel}>Add channel</StyledButton>
-		{/if}
-		{#if hasPermission(Permissions.CHANNEL_DELETE)}
-			<StyledButton onclick={deleteChannel} dangerous={true}>Delete channel</StyledButton>
-		{/if}
-	</div>
-{/if}
+<ContextMenu {actions} bind:this={contextMenu} />
 
 <CreateChannelModal bind:open {server} />
