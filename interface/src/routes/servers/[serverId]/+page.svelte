@@ -8,7 +8,7 @@
 	import { serverList } from '../../../components/servers-ui/getServers.svelte';
 	import { page } from '$app/state';
 	import MessageBox from '../../../components/chat/messageBox.svelte';
-	import { activeChannel, channels, messages } from '../../../components/store.svelte';
+	import { activeChannel, cache, messages } from '../../../components/store.svelte';
 	import ServerActions from './ServerActions.svelte';
 	import ContextMenu from '../../../components/server-ui/channelContextMenu.svelte';
 	import { activeServer } from '../../../components/store.svelte';
@@ -35,6 +35,13 @@
 	$effect(() => {
 		const serverId = page.params.serverId;
 		if (serverId === undefined) return;
+
+		const cachedServer = cache.server.get(parseInt(serverId));
+
+		if (cachedServer) {
+			server = cachedServer;
+		}
+
 		void getData(parseInt(serverId));
 	});
 
@@ -55,11 +62,13 @@
 
 		// Get the channels
 		selectedServer.channels = (await getChannels(selectedServer)) ?? [];
-		channels.channels = selectedServer.channels;
 
 		// Update the state
 		server = selectedServer;
 		activeChannel.channelId = selectedServer?.channels[0]?.id;
+
+		// Update cache
+		cache.server.set(serverId, server);
 
 		await getUser(server);
 
@@ -95,9 +104,10 @@
 
 	async function selectChannel(channelId: string) {
 		if (activeChannel.channelId === channelId && channelId !== 'none') return;
-		if (channelId === 'none') channelId = channels.channels[0].id;
+		if (server === undefined) return;
+		if (channelId === 'none') channelId = server.channels[0].id;
 
-		messages.messages = await getMessages(server!, channelId);
+		messages.messages = await getMessages(server, channelId);
 		activeChannel.channelId = channelId;
 	}
 
@@ -154,7 +164,7 @@
 			</div>
 			<div class="mt-1 h-full w-full overflow-auto rounded" oncontextmenu={openContextMenu}>
 				<ContextMenu bind:this={contextMenu} {server} />
-				<ChannelList channels={channels.channels} {selectChannel} selectedChannel={activeChannel.channelId} />
+				<ChannelList channels={server.channels} {selectChannel} selectedChannel={activeChannel.channelId} />
 			</div>
 		</div>
 		{#if activeChannel.channelId}

@@ -8,7 +8,7 @@
 	import GameIcon from '../icons/GameIcon.svelte';
 	import EmojiIcon from '../icons/EmojiIcon.svelte';
 	import SendIcon from '../icons/SendIcon.svelte';
-	import { pushErrorToast, pushInfoToast, pushWarningToast } from '../store.svelte';
+	import { activeChannel, activeServer, cache, pushErrorToast, pushInfoToast, pushMessage, pushWarningToast } from '../store.svelte';
 
 	type Props = {
 		server: Server;
@@ -23,13 +23,41 @@
 	let attachments: File[] = $state([]);
 
 	const sendMessage = async () => {
-		message = message.trim();
-		if (message.length === 0 && attachments.length === 0) return;
-		if (isEmojiKeyboardVisible) isEmojiKeyboardVisible = false;
-		const formData = new FormData();
+		const messageToSend = message.trim();
 
-		formData.append('message', message);
+		const formData = new FormData();
+		formData.append('message', messageToSend);
 		attachments.forEach(file => formData.append('file', file));
+
+		attachments = [];
+		message = '';
+
+		if (messageToSend.length === 0 && attachments.length === 0) return;
+		if (isEmojiKeyboardVisible) isEmojiKeyboardVisible = false;
+
+		const currentServer = cache.server.get(activeServer.serverId);
+		const currentChannel = currentServer?.channels.find(c => c.id === activeChannel.channelId);
+
+		const hopeMessage = {
+			id: Date.now().toString(),
+			text: messageToSend,
+			files: [],
+			authorId: currentServer!.identity!.id,
+			channelId: currentChannel!.id,
+			createdAt: new Date(),
+			updatedAt: new Date(),
+			author: {
+				id: currentServer!.identity!.id,
+				name: currentServer!.identity!.user.username,
+				profileUrl: currentServer!.identity!.user.profilePictureUrl ?? null,
+				createdAt: new Date(),
+				updatedAt: new Date(),
+			},
+		};
+
+		pushMessage(hopeMessage);
+
+		console.log('Hope adding message:', hopeMessage);
 
 		const response = await fetch(`${server.serverUrl}/channels/${channelId}/messages`, {
 			method: 'POST',
@@ -39,8 +67,6 @@
 			body: formData,
 		});
 
-		attachments = [];
-		message = '';
 		if (response.status != 200) {
 			pushErrorToast('Failed to send message', "Server didn't respond with 200");
 		}

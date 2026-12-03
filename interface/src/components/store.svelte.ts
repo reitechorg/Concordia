@@ -3,11 +3,13 @@
 // import { LazyStore } from "@tauri-apps/plugin-store";
 import type { Message } from '@concordia/core/schema/messageSchema';
 import type { Channel } from '@concordia/core/schema/channelSchema';
+import type { Server } from '@concordia/core/schema/serverSchema';
 import type { Toast } from '../types/LocalData';
 import type { Component } from 'svelte';
 import ErrorIcon from './icons/ErrorIcon.svelte';
 import InfoIcon from './icons/InfoIcon.svelte';
 import WarnIcon from './icons/WarnIcon.svelte';
+import { SvelteMap } from 'svelte/reactivity';
 // import { LazyStore } from "@tauri-apps/plugin-store";
 // import type { Message } from "../types/Message";
 
@@ -39,10 +41,11 @@ import WarnIcon from './icons/WarnIcon.svelte';
 // 	store.set(channelId, messages);
 // };
 
+export const cache: { server: SvelteMap<number, Server> } = $state({ server: new SvelteMap<number, Server>() });
 export const activeServer = $state({ serverId: 0, serverURL: '' });
 export const activeChannel = $state({ channelId: '' });
 export const messages: { messages: Message[] } = $state({ messages: [] });
-export const channels: { channels: Channel[] } = $state({ channels: [] });
+// export const channels: { channels: Channel[] } = $state({ channels: [] });
 export const toasts: { toasts: Toast[] } = $state({ toasts: [] });
 
 export function pushMessage(message: Message) {
@@ -52,15 +55,20 @@ export function pushMessage(message: Message) {
 }
 
 export function pushChannel(channel: Channel) {
-	channels.channels.push(channel);
-	// eslint-disable-next-line no-self-assign
-	channels.channels = channels.channels; // force update
+	const server = cache.server.get(activeServer.serverId);
+	if (server === undefined) return;
+	server.channels.push(channel);
 }
 
 export function deleteChannel(channelId: string) {
-	channels.channels = channels.channels.filter(c => c.id !== channelId);
+	const server = cache.server.get(activeServer.serverId);
+	if (server === undefined) return;
 
-	if (activeChannel.channelId === channelId) activeChannel.channelId = 'none';
+	if (activeChannel.channelId === channelId) {
+		activeChannel.channelId = server.channels[0].id;
+	}
+
+	server.channels = server.channels.filter(c => c.id !== channelId);
 }
 
 export function pushToast(title: string, description: string, icon: Component, level: 'INFO' | 'WARN' | 'ERROR') {
