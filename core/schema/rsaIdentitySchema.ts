@@ -15,8 +15,11 @@ export const rsaIdentitySchema = z.object({
 export type RsaIdentity = z.infer<typeof rsaIdentitySchema>;
 
 export const storedIdentitySchema = z.object({
-	public: z.string(),
-	private: z.string(),
+	kem: z.object({
+		public: z.string(),
+		private: z.string(),
+	}),
+	dsa: z.object({ public: z.string(), private: z.string() }),
 });
 export type StoredIdentity = z.infer<typeof storedIdentitySchema>;
 

@@ -23,8 +23,14 @@ export function ImportRSA(content: string, password: string): RsaIdentity[] {
 
 	identities.forEach(identity => {
 		storage.set(`identity-${identity.id}`, {
-			public: identity.public,
-			private: identity.private,
+			dsa: {
+				public: identity.dsa.public,
+				private: identity.dsa.private,
+			},
+			kem: {
+				public: identity.kem.public,
+				private: identity.kem.private,
+			},
 		});
 	});
 

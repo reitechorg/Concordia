@@ -7,7 +7,7 @@ export default function SignWithRSA(payload: string, keyId: string) {
 	const data = storage.get(`identity-${keyId}`) as StoredIdentity;
 
 	// Sign payload
-	const result = Crypto.sign('sha256', payload, data.private);
+	const result = Crypto.sign(null, payload, data.dsa.private);
 
 	// Return base64 signed payload
 	return result.toBase64();
