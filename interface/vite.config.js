@@ -18,8 +18,8 @@ export default defineConfig({
 		sveltekit({
 			adapter: adapter({
 				fallback: 'index.html',
-				pages: '../client/dist/build',
-				assets: '../client/dist/build',
+				pages: '../desktop/dist/build',
+				assets: '../desktop/dist/build',
 			}),
 			version: {
 				name: pkg.version,

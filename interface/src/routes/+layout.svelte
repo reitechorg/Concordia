@@ -4,8 +4,9 @@
 	import type { Snippet } from 'svelte';
 	import { initServerListStorage } from '../components/servers-ui/getServers.svelte';
 	import Toast from '../components/toasts/toast.svelte';
+	import { ws } from '#lib/ipc.ts';
 
-	window.ws.closeAll();
+	ws.closeAll();
 	initServerListStorage();
 	initDeepLinks();
 	initWebSockets();

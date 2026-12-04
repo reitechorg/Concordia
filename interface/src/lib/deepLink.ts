@@ -1,8 +1,9 @@
 import { openJoinServerPage } from '../routes/servers/join/joinController.svelte';
 import { logInfo } from './logger';
+import { dl } from './ipc';
 
 export function initDeepLinks() {
-	window.dl.open(link => {
+	dl.open(link => {
 		handleUrl(link);
 	});
 }

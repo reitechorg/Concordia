@@ -3,6 +3,7 @@ import { activeChannel, activeServer, messages, deleteChannel, pushChannel, push
 import type { WebsocketMessage } from '../../../core/types/WebsocketMessage';
 import { logError, logInfo } from './logger';
 import type { Server } from '@concordia/core/schema/serverSchema';
+import { notifications, ws } from './ipc';
 
 export default function initWebSockets() {
 	const servers: Server[] = [];
@@ -18,7 +19,7 @@ export default function initWebSockets() {
 }
 
 export function createWebsocket(server: string, token: string) {
-	return window.ws.connect(server, token);
+	return ws.connect(server, token);
 }
 
 const handleWebsocketMessage = (data: WebsocketMessage) => {
@@ -41,20 +42,14 @@ const handleWebsocketMessage = (data: WebsocketMessage) => {
 					}
 
 					pushMessage(data.data.message);
-					window.notifications.notify(
-						`Message from ${data.data.message.author?.name ?? 'Unknown'}`,
-						data.data.message.text ?? '---',
-					);
+					notifications.notify(`Message from ${data.data.message.author?.name ?? 'Unknown'}`, data.data.message.text ?? '---');
 				}
 				break;
 			case 'newAttachment':
 				if (activeChannel.channelId === data.data.message.channelId) {
 					logInfo('[WS] Got new message');
 					pushMessage(data.data.message);
-					window.notifications.notify(
-						`Message from ${data.data.message.author?.name ?? 'Unknown'}`,
-						data.data.message.text ?? '---',
-					);
+					notifications.notify(`Message from ${data.data.message.author?.name ?? 'Unknown'}`, data.data.message.text ?? '---');
 				}
 				break;
 			case 'newChannel':
@@ -75,4 +70,4 @@ const handleWebsocketMessage = (data: WebsocketMessage) => {
 	}
 };
 
-window.ws.message(handleWebsocketMessage);
+ws.message(handleWebsocketMessage);

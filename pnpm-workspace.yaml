@@ -3,6 +3,7 @@ packages:
     - core
     - interface
     - server
+    - mobile
 allowBuilds:
   '@prisma/engines': true
   electron-winstaller: true
