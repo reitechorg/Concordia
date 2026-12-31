@@ -10,6 +10,8 @@
 	import apiRequest from '#lib/apiRequest.ts';
 	import { hasPermission } from '#lib/permissions/hasPermission.ts';
 	import { Permissions } from '../../generated/enums';
+	import { useModals } from '../../helpers/modal.svelte';
+	import DeleteModal from '../modals/DeleteModal.svelte';
 
 	type Props = {
 		message: MessageType;
@@ -17,10 +19,17 @@
 	};
 
 	const { message, hideAuthor = false }: Props = $props();
+	const modals = useModals();
 
 	const parsedMessage = $derived(parseMarkdownToHtml(message.text as string));
 
-	function deleteMessage() {
+	async function deleteMessage() {
+		const confirmDelete = await modals.open(DeleteModal, {
+			title: 'Delete message?',
+			message: 'We will throw this one into the black hole. Are you sure?',
+		});
+		if (!confirmDelete) return;
+
 		messages.messages = messages.messages.filter(({ id }) => id !== message.id);
 		void apiRequest(
 			HttpMethod.DELETE,

@@ -7,6 +7,8 @@
 	import { Permissions } from '../../generated/enums';
 	import { deleteChannel } from '#lib/channels/deleteChannel.ts';
 	import type { Server } from '@concordia/core/schema/serverSchema';
+	import { useModals } from '../../helpers/modal.svelte';
+	import DeleteModal from '../modals/DeleteModal.svelte';
 
 	let {
 		selectChannel,
@@ -19,6 +21,8 @@
 		openCreateChannelModal?: () => void;
 		server: Server;
 	} = $props();
+
+	const modals = useModals();
 </script>
 
 {#each server.channels as channel (channel.id)}
@@ -38,8 +42,13 @@
 				title: 'Delete channel',
 				dangerous: true,
 				guard: () => hasPermission(Permissions.CHANNEL_DELETE),
-				onclick: () => {
-					void deleteChannel(channel.id, server);
+				onclick: async () => {
+					const confirm = await modals.open(DeleteModal, {
+						title: `Delete ${channel.title}?`,
+						message: 'This action cannot be reverted!',
+					});
+					if (!confirm) return;
+					await deleteChannel(channel.id, server);
 				},
 				icon: DeleteIcon,
 			},

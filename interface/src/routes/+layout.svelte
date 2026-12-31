@@ -6,7 +6,7 @@
 	import { initServerListStorage } from '../components/servers-ui/getServers.svelte';
 	import Toast from '../components/toasts/toast.svelte';
 	import { ws } from '#lib/ipc.ts';
-	import ContextMenuProvider from '../components/core/ContextMenuProvider.svelte';
+	import GlobalContextProviders from '../components/GlobalContextProviders.svelte';
 	// import { drawer } from '../components/store.svelte';
 
 	void ws.closeAll();
@@ -18,7 +18,7 @@
 	const { children }: { children: Snippet } = $props();
 </script>
 
-<ContextMenuProvider>
+<GlobalContextProviders>
 	{#if appLock.started}
 		<!-- Stays mounted when locked again, so unsent messages aren't lost -->
 		<div class="contents" inert={appLock.locked}>
@@ -33,7 +33,7 @@
 			<button class="cursor-pointer rounded bg-(--accent-color) px-4 py-2" onclick={unlock}>Unlock</button>
 		</div>
 	{/if}
-</ContextMenuProvider>
+</GlobalContextProviders>
 <!-- <div class="absolute bottom-0 flex h-20 w-full bg-red-500 sm:hidden">
 	<button class="h-full w-full bg-orange-500" onclick={() => (drawer.open = !drawer.open)}>S/C</button>
 	<div class="h-full w-full bg-blue-500"></div>
