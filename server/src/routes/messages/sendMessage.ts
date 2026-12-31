@@ -3,15 +3,15 @@ import db from '../../modules/database.js';
 import { RequestWithUser } from '../../types/RequestWithUser.js';
 import { UpdateConnections } from '../../lib/handleMessage.js';
 import fileUpload from '../../lib/fileUpload.js';
-import { Message } from '@concordia/core/schema/messageSchema';
 
 interface Body {
-	message: Message;
+	message: { value: string };
+	nonce?: { value: string };
 }
 
 export default async function ApiSendMessage(req: RequestWithUser, res: FastifyReply) {
 	const { id } = req.params as { id: string };
-	const { message } = req.body as Body;
+	const { message, nonce } = req.body as Body;
 
 	const files = await fileUpload(req, res);
 
@@ -40,7 +40,7 @@ export default async function ApiSendMessage(req: RequestWithUser, res: FastifyR
 
 	const newMessage = await db.message.create({
 		data: {
-			text: message.text ?? '',
+			text: message.value ?? '',
 			channel: {
 				connect: {
 					id: id,
@@ -80,7 +80,7 @@ export default async function ApiSendMessage(req: RequestWithUser, res: FastifyR
 		},
 	});
 
-	UpdateConnections('newMessage', { channelId: id, message: newMessage });
+	UpdateConnections('newMessage', { channelId: id, message: newMessage, nonce: nonce?.value });
 
 	res.send(newMessage);
 }

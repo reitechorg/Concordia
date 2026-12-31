@@ -1,5 +1,6 @@
 <script lang="ts">
 	import type { Server } from '@concordia/core/schema/serverSchema';
+	import { createId } from '@paralleldrive/cuid2';
 	import EmojiKeyboard from '../emoji/EmojiKeyboard.svelte';
 	import Attachment from './attachment.svelte';
 	import FileIcon from '../icons/FileIcon.svelte';
@@ -8,7 +9,16 @@
 	import GameIcon from '../icons/GameIcon.svelte';
 	import EmojiIcon from '../icons/EmojiIcon.svelte';
 	import SendIcon from '../icons/SendIcon.svelte';
-	import { pushErrorToast, pushInfoToast, pushWarningToast } from '../store.svelte';
+	import {
+		activeChannel,
+		activeServer,
+		cache,
+		PENDING_PREFIX,
+		pushErrorToast,
+		pushInfoToast,
+		pushMessage,
+		pushWarningToast,
+	} from '../store.svelte';
 
 	type Props = {
 		server: Server;
@@ -23,13 +33,43 @@
 	let attachments: File[] = $state([]);
 
 	const sendMessage = async () => {
-		message = message.trim();
-		if (message.length === 0 && attachments.length === 0) return;
-		if (isEmojiKeyboardVisible) isEmojiKeyboardVisible = false;
-		const formData = new FormData();
+		const messageToSend = message.trim();
 
-		formData.append('message', message);
+		const nonce = `${PENDING_PREFIX}${createId()}`;
+
+		const formData = new FormData();
+		formData.append('message', messageToSend);
+		formData.append('nonce', nonce);
+		if (messageToSend.length === 0 && attachments.length === 0) return;
+
 		attachments.forEach(file => formData.append('file', file));
+
+		attachments = [];
+		message = '';
+
+		if (isEmojiKeyboardVisible) isEmojiKeyboardVisible = false;
+
+		const currentServer = cache.server.get(activeServer.serverId);
+		const currentChannel = currentServer?.channels.find(c => c.id === activeChannel.channelId);
+
+		const hopeMessage = {
+			id: nonce,
+			text: messageToSend,
+			files: [],
+			authorId: currentServer!.identity!.id,
+			channelId: currentChannel!.id,
+			createdAt: new Date(),
+			updatedAt: new Date(),
+			author: {
+				id: currentServer!.identity!.id,
+				name: currentServer!.identity!.user.username,
+				profileUrl: currentServer!.identity!.user.profilePictureUrl ?? null,
+				createdAt: new Date(),
+				updatedAt: new Date(),
+			},
+		};
+
+		pushMessage(hopeMessage);
 
 		const response = await fetch(`${server.serverUrl}/channels/${channelId}/messages`, {
 			method: 'POST',
@@ -39,8 +79,6 @@
 			body: formData,
 		});
 
-		attachments = [];
-		message = '';
 		if (response.status != 200) {
 			pushErrorToast('Failed to send message', "Server didn't respond with 200");
 		}
@@ -60,6 +98,7 @@
 
 	const handleAttachment = (e: Event) => {
 		const target = e.target as HTMLInputElement;
+
 		if (target.files === null) return;
 		const files: File[] = Array.from(target.files);
 		files.forEach(file => attachments.push(file));
@@ -100,10 +139,10 @@
 	<input type="file" bind:this={fileInput} style="display:none;" onchange={handleAttachment} multiple />
 	<div class="flex w-full flex-col overflow-hidden">
 		<!-- Message Box -->
-		<div class="flex w-full flex-col rounded-lg bg-zinc-800">
+		<div class="flex w-full flex-col items-center rounded-lg bg-zinc-800 sm:items-start">
 			<!-- Attachment list -->
 			{#if attachments.length > 0}
-				<div class="flex w-full gap-2 overflow-x-auto px-4 pt-2">
+				<div data-no-swipe class="flex w-full gap-2 overflow-x-auto px-4 pt-2">
 					{#each attachments as attachment (attachment)}
 						<Attachment
 							{attachment}

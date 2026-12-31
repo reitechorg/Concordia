@@ -28,7 +28,7 @@ export default async function loginRSA(identity: RsaIdentity, serverUrl: string)
 async function register(serverUrl: string, identity: RsaIdentity) {
 	try {
 		const data = await apiRequest<ApiLogin>(HttpMethod.POST, `${serverUrl}/auth/register`, {
-			publicKey: identity.publicKey,
+			publicKey: identity.publicKeys.dsaPublic,
 			cuid: identity.id,
 			username: identity.user.username,
 			profileUrl: identity.user.profilePictureUrl,

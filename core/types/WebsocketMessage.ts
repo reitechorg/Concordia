@@ -20,6 +20,7 @@ export type WebsocketMessage =
 
 export type newMessage = {
 	message: T_Message;
+	nonce?: string; // Set by the sender, used to replace its placeholder message
 };
 
 export type newChannel = {

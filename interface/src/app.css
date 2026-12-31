@@ -1,5 +1,12 @@
 @import 'tailwindcss';
 
+@theme {
+	--color-accent: #7348e7;
+	--color-hover: #7348e733;
+	--color-background: #0f0f0f;
+	--color-on-accent: #fff;
+}
+
 :root {
 	--background-color: #0f0f0f;
 	--accent-color: #7348e7;

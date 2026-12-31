@@ -1,9 +1,9 @@
 version: '3'
 
 includes:
-    client:
-        taskfile: ./client
-        dir: ./client
+    desktop:
+        taskfile: ./desktop
+        dir: ./desktop
     interface:
         taskfile: ./interface
         dir: ./interface
@@ -13,6 +13,9 @@ includes:
     core:
         taskfile: ./core
         dir: ./core
+    mobile:
+        taskfile: ./mobile
+        dir: ./mobile
 
 tasks:
     build:
@@ -20,7 +23,7 @@ tasks:
         deps: [core:build]
         cmds:
             - task: interface:build
-            - task: client:build
+            - task: desktop:build
 
     build-server:
         desc: Build the server
@@ -33,7 +36,7 @@ tasks:
         deps: [core:build]
         cmds:
             - task: interface:build
-            - task: client:publish
+            - task: desktop:publish
 
     pnpm-install:
         internal: true
@@ -41,7 +44,7 @@ tasks:
             - pnpm-lock.yaml
             - pnpm-workspace.yaml
             - package.json
-            - client/package.json
+            - desktop/package.json
             - core/package.json
             - interface/package.json
             - server/package.json
@@ -60,7 +63,7 @@ tasks:
         cmds:
             - task: format-check
             - task: core:check
-            - task: client:check
+            - task: desktop:check
             - task: interface:check
             - task: server:check
             - task: lint
@@ -74,11 +77,16 @@ tasks:
 
     lint:
         cmds:
-            - pnpm eslint --concurrency=auto .
+            - pnpm eslint --concurrency=4 .
 
     outdated:
         cmds:
             - pnpm outdated -r
 
     dev:
-        deps: [interface:dev, client:dev]
+        deps: [interface:dev, desktop:dev]
+
+    mobile-dev:
+        cmds:
+            - task: interface:build
+            - task: mobile:sync

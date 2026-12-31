@@ -1,10 +1,9 @@
 import type { RsaIdentity } from '@concordia/core/schema/rsaIdentitySchema';
 import type { WebsocketMessage } from '@concordia/core/types/WebsocketMessage';
-
 declare global {
 	interface Window {
 		rsa: {
-			create: (keyId: string) => Promise<string>;
+			create: (keyId: string) => Promise<{ dsaPublic: string; kemPublic: string }>;
 			getPublic: (keyId: string) => string;
 			sign: (payload: string, keyId: string) => Promise<string>;
 			delete: (keyId: string) => void;
@@ -31,5 +30,8 @@ declare global {
 			notify: (title: string, body: string) => void;
 			forceNotify: (title: string, body: string) => void;
 		};
+
+		// eslint-disable-next-line @typescript-eslint/no-explicit-any
+		Capacitor: any;
 	}
 }

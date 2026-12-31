@@ -15,7 +15,7 @@ export default function ApiStatus(req: FastifyRequest, res: FastifyReply) {
 		) as ServerDataJson;
 
 	res.send({
-		version: ServerData?.version ?? 'not_supported',
+		version: ServerData?.version ?? 'dev',
 		iconUrl: getServerIcon(),
 		name: process.env.SERVER_NAME,
 		description: process.env.DESCRIPTION,

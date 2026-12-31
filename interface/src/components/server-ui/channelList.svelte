@@ -1,20 +1,62 @@
 <script lang="ts">
-	import type { Channel } from '@concordia/core/schema/channelSchema';
 	import ChatIcon from '../icons/ChatIcon.svelte';
+	import { contextMenu } from '../../helpers/contextMenu.svelte';
+	import PlusIcon from '../icons/PlusIcon.svelte';
+	import DeleteIcon from '../icons/DeleteIcon.svelte';
+	import { hasPermission } from '#lib/permissions/hasPermission.ts';
+	import { Permissions } from '../../generated/enums';
+	import { deleteChannel } from '#lib/channels/deleteChannel.ts';
+	import type { Server } from '@concordia/core/schema/serverSchema';
+	import { useModals } from '../../helpers/modal.svelte';
+	import DeleteModal from '../modals/DeleteModal.svelte';
 
 	let {
-		channels,
 		selectChannel,
 		selectedChannel,
-	}: { channels: Channel[]; selectChannel: (id: string) => void; selectedChannel: string } = $props();
+		openCreateChannelModal,
+		server,
+	}: {
+		selectChannel: (id: string) => void;
+		selectedChannel: string;
+		openCreateChannelModal?: () => void;
+		server: Server;
+	} = $props();
+
+	const modals = useModals();
 </script>
 
-{#each channels as channel (channel.id)}
+{#each server.channels as channel (channel.id)}
 	<button
-		data-id={channel.id}
 		onclick={() => selectChannel(channel.id)}
-		style={channel.id === selectedChannel ? 'background-color: #FFFFFF33;' : ''}
-		class="my-0.5 flex w-full cursor-pointer gap-1 rounded bg-neutral-950 px-2 py-1 text-start text-sm font-light">
+		{@attach contextMenu([
+			{
+				title: 'Add channel',
+				dangerous: false,
+				guard: () => openCreateChannelModal !== undefined && hasPermission(Permissions.CHANNEL_CREATE),
+				onclick: () => {
+					openCreateChannelModal?.();
+				},
+				icon: PlusIcon,
+			},
+			{
+				title: 'Delete channel',
+				dangerous: true,
+				guard: () => hasPermission(Permissions.CHANNEL_DELETE),
+				onclick: async () => {
+					const confirm = await modals.open(DeleteModal, {
+						title: `Delete ${channel.title}?`,
+						message: 'This action cannot be reverted!',
+					});
+					if (!confirm) return;
+					await deleteChannel(channel.id, server);
+				},
+				icon: DeleteIcon,
+			},
+		])}
+		class={[
+			'my-0.5 flex w-full cursor-pointer gap-2 rounded px-2 py-1.5 text-start font-light',
+			channel.id === selectedChannel ? 'bg-accent/80' : 'hover:bg-hover bg-neutral-950',
+		]}>
 		<div class="h-5 w-5">
 			<ChatIcon />
 		</div>

@@ -1,11 +1,14 @@
 packages:
-    - client
+    - desktop
     - core
     - interface
     - server
+    - mobile
 allowBuilds:
   '@prisma/engines': true
   electron-winstaller: true
   electron: true
   esbuild: true
   prisma: true
+patchedDependencies:
+  '@capacitor-mlkit/barcode-scanning': patches/@capacitor-mlkit__barcode-scanning.patch

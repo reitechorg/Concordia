@@ -8,25 +8,20 @@
 	import { serverList } from '../../../components/servers-ui/getServers.svelte';
 	import { page } from '$app/state';
 	import MessageBox from '../../../components/chat/messageBox.svelte';
-	import { activeChannel, channels, messages } from '../../../components/store.svelte';
+	import { activeChannel, cache, drawer, messages } from '../../../components/store.svelte';
 	import ServerActions from './ServerActions.svelte';
-	import ContextMenu from '../../../components/server-ui/channelContextMenu.svelte';
 	import { activeServer } from '../../../components/store.svelte';
 	import UserCard from '../../../components/core/UserCard.svelte';
-	import { user as permUser } from '#lib/permissions/hasPermission.js';
+	import { hasPermission, user as permUser } from '#lib/permissions/hasPermission.js';
 	import apiRequest from '#lib/apiRequest.js';
 	import { fade } from 'svelte/transition';
 	import ChevronUp from '../../../components/icons/ChevronUp.svelte';
 	import { HttpMethod } from '@concordia/core/schema/httpMethodSchema';
 	import type { ApiUser } from '@concordia/core/api/ApiUser';
-	// svelte-ignore non_reactive_update
-	let contextMenu: ContextMenu;
-
-	function openContextMenu(event: MouseEvent & { currentTarget: EventTarget & HTMLDivElement }) {
-		// it's not any,but it complains :(
-		// eslint-disable-next-line @typescript-eslint/no-unsafe-call
-		contextMenu.handleContextMenu(event);
-	}
+	import CreateChannelModal from '../../../components/server-ui/createChannelModal.svelte';
+	import { contextMenu } from '../../../helpers/contextMenu.svelte';
+	import { Permissions } from '../../../generated/enums';
+	import PlusIcon from '../../../components/icons/PlusIcon.svelte';
 
 	let server: Server | undefined = $state(undefined);
 	let lastParam: number = -1;
@@ -35,6 +30,13 @@
 	$effect(() => {
 		const serverId = page.params.serverId;
 		if (serverId === undefined) return;
+
+		const cachedServer = cache.server.get(parseInt(serverId));
+
+		if (cachedServer) {
+			server = cachedServer;
+		}
+
 		void getData(parseInt(serverId));
 	});
 
@@ -55,11 +57,13 @@
 
 		// Get the channels
 		selectedServer.channels = (await getChannels(selectedServer)) ?? [];
-		channels.channels = selectedServer.channels;
 
 		// Update the state
 		server = selectedServer;
 		activeChannel.channelId = selectedServer?.channels[0]?.id;
+
+		// Update cache
+		cache.server.set(serverId, server);
 
 		await getUser(server);
 
@@ -95,9 +99,10 @@
 
 	async function selectChannel(channelId: string) {
 		if (activeChannel.channelId === channelId && channelId !== 'none') return;
-		if (channelId === 'none') channelId = channels.channels[0].id;
+		if (server === undefined) return;
+		if (channelId === 'none') channelId = server.channels[0].id;
 
-		messages.messages = await getMessages(server!, channelId);
+		messages.messages = await getMessages(server, channelId);
 		activeChannel.channelId = channelId;
 	}
 
@@ -125,12 +130,14 @@
 			}
 		}
 	}
+
+	let isCreateChannelModalOpen = $state(false);
 </script>
 
 <svelte:window onkeydown={handleKeyboard} />
 
 {#if server !== undefined}
-	<div class="flex h-full w-full max-w-full">
+	<div class="flex h-full w-full max-w-full min-w-0">
 		<div id="sidebar" class="flex w-50 min-w-50 flex-col bg-zinc-950 px-2">
 			<div class="relative w-full">
 				<button onclick={toggleServerEdit} class="w-full rounded rounded-tr-lg p-1 outline-0">
@@ -152,14 +159,36 @@
 					</div>
 				{/if}
 			</div>
-			<div class="mt-1 h-full w-full overflow-auto rounded" oncontextmenu={openContextMenu}>
-				<ContextMenu bind:this={contextMenu} {server} />
-				<ChannelList channels={channels.channels} {selectChannel} selectedChannel={activeChannel.channelId} />
+			<div
+				class="mt-1 h-full w-full overflow-auto rounded"
+				{@attach contextMenu([
+					{
+						title: 'Add channel',
+						dangerous: false,
+						guard: () => hasPermission(Permissions.CHANNEL_CREATE),
+						onclick: () => {
+							isCreateChannelModalOpen = true;
+						},
+						icon: PlusIcon,
+					},
+				])}>
+				<CreateChannelModal bind:open={isCreateChannelModalOpen} {server} />
+
+				<ChannelList
+					{server}
+					selectChannel={(id: string) => {
+						drawer.open = false;
+						void selectChannel(id);
+					}}
+					openCreateChannelModal={() => {
+						isCreateChannelModalOpen = true;
+					}}
+					selectedChannel={activeChannel.channelId} />
 			</div>
 		</div>
 		{#if activeChannel.channelId}
 			{#key activeChannel.channelId}
-				<div class="flex w-full flex-col pb-2">
+				<div class="flex w-full min-w-0 flex-col pb-2">
 					<ChatWindow messages={messages.messages} />
 					<MessageBox {server} channelId={activeChannel.channelId} />
 				</div>

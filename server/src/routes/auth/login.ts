@@ -36,9 +36,7 @@ export default async function ApiLogin(req: FastifyRequest<{ Body: BodyType }>, 
 	// Make sure user exists
 	if (!user) return res.status(400).send({ message: 'User not found' });
 
-	const verifier = crypto.createVerify('RSA-SHA256');
-	verifier.update(challenge.challenge);
-	const isValid = verifier.verify(user.publicKey!, signedChallenge, 'base64');
+	const isValid = crypto.verify(null, Buffer.from(challenge.challenge, 'utf-8'), user.publicKey!, Buffer.from(signedChallenge, 'base64'));
 
 	if (!isValid) return res.status(403).send({ message: 'Invalid signature' });
 

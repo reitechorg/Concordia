@@ -1,0 +1,17 @@
+version: '3'
+
+includes:
+    interface:
+        taskfile: ../interface
+        dir: ../interface
+        internal: true
+
+tasks:
+    sync:
+        cmds:
+            - pnpm cap sync
+    build:
+        cmds:
+            - task: interface:build
+            - pnpm cap sync
+            - pnpm cap build android

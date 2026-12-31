@@ -1,17 +1,18 @@
 import { createId } from '@paralleldrive/cuid2';
 import type { RsaIdentity, RsaIdentityUserDefaults } from '@concordia/core/schema/rsaIdentitySchema';
+import { rsa } from './ipc';
 
 // RSA key fuctions
 const generateRsaKeyPair = async (keyId: string) => {
-	return await window.rsa.create(keyId);
+	return await rsa.create(keyId);
 };
 
 export const signWithRsaKey = async (payload: string, keyId: string) => {
-	return await window.rsa.sign(payload, keyId);
+	return await rsa.sign(payload, keyId);
 };
 
 const deleteRsaKeyPair = (keyId: string) => {
-	return window.rsa.delete(keyId);
+	return rsa.delete(keyId);
 };
 
 // Identity functions
@@ -40,7 +41,7 @@ export function deleteIdentity(identityId: string) {
 	const identities = listIdentities();
 	const newIdentities = identities.filter(identity => identity.id !== identityId);
 	saveIdentities(newIdentities);
-	deleteRsaKeyPair(identityId);
+	void deleteRsaKeyPair(identityId);
 }
 
 export async function createIdentity(defaultUserProperties: RsaIdentityUserDefaults) {
@@ -49,7 +50,7 @@ export async function createIdentity(defaultUserProperties: RsaIdentityUserDefau
 	const identity = {
 		id: identityId,
 		user: defaultUserProperties,
-		publicKey,
+		publicKeys: publicKey,
 	};
 
 	const identities = listIdentities();

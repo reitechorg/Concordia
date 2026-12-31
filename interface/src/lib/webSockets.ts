@@ -1,8 +1,9 @@
 import { serverList } from '../components/servers-ui/getServers.svelte';
-import { activeChannel, activeServer, deleteChannel, pushChannel, pushMessage } from '../components/store.svelte';
+import { activeChannel, activeServer, messages, deleteChannel, PENDING_PREFIX, pushChannel, pushMessage } from '../components/store.svelte';
 import type { WebsocketMessage } from '../../../core/types/WebsocketMessage';
 import { logError, logInfo } from './logger';
 import type { Server } from '@concordia/core/schema/serverSchema';
+import { notifications, ws } from './ipc';
 
 export default function initWebSockets() {
 	const servers: Server[] = [];
@@ -13,12 +14,12 @@ export default function initWebSockets() {
 
 	servers.forEach(server => {
 		const clearUrl = server.serverUrl.replace('http://', 'ws://').replace('https://', 'wss://');
-		createWebsocket(clearUrl, server.token);
+		void createWebsocket(clearUrl, server.token);
 	});
 }
 
 export function createWebsocket(server: string, token: string) {
-	return window.ws.connect(server, token);
+	return ws.connect(server, token);
 }
 
 const handleWebsocketMessage = (data: WebsocketMessage) => {
@@ -27,21 +28,34 @@ const handleWebsocketMessage = (data: WebsocketMessage) => {
 			case 'newMessage':
 				if (activeChannel.channelId === data.data.message.channelId) {
 					logInfo('[WS] Got new message');
-					pushMessage(data.data.message);
-					window.notifications.notify(
-						`Message from ${data.data.message.author?.name ?? 'Unknown'}`,
-						data.data.message.text ?? '---',
+
+					const { message, nonce } = data.data;
+
+					// Already loaded over HTTP
+					if (messages.messages.some(m => m.id === message.id)) return;
+
+					// Check if message is ours, replace the placeholder if yes
+					const index = messages.messages.findIndex(m =>
+						nonce !== undefined
+							? m.id === nonce
+							: // Older servers and clients don't use the nonce
+								m.id.startsWith(PENDING_PREFIX) && m.authorId === message.authorId && m.text === message.text,
 					);
+
+					if (index !== -1) {
+						messages.messages[index] = message;
+						return;
+					}
+
+					pushMessage(message);
+					notifications.notify(`Message from ${message.author?.name ?? 'Unknown'}`, message.text ?? '---');
 				}
 				break;
 			case 'newAttachment':
 				if (activeChannel.channelId === data.data.message.channelId) {
 					logInfo('[WS] Got new message');
 					pushMessage(data.data.message);
-					window.notifications.notify(
-						`Message from ${data.data.message.author?.name ?? 'Unknown'}`,
-						data.data.message.text ?? '---',
-					);
+					notifications.notify(`Message from ${data.data.message.author?.name ?? 'Unknown'}`, data.data.message.text ?? '---');
 				}
 				break;
 			case 'newChannel':
@@ -62,4 +76,4 @@ const handleWebsocketMessage = (data: WebsocketMessage) => {
 	}
 };
 
-window.ws.message(handleWebsocketMessage);
+void ws.message(handleWebsocketMessage);
