@@ -30,7 +30,7 @@
 		const identities = listIdentities();
 
 		// Ignore the warning, it does have an effect, idk why, but it is important
-		const content = rsa.export(identities, '751842');
+		const content = await rsa.export(identities, '751842');
 
 		// Get file
 		const handle = await window.showSaveFilePicker({
@@ -51,7 +51,7 @@
 		const file = await handle.getFile();
 		const content = await file.text();
 
-		const result = rsa.import(content, '751842');
+		const result = await rsa.import(content, '751842');
 
 		saveIdentities(result);
 

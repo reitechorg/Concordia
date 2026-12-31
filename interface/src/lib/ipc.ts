@@ -10,10 +10,10 @@ export const ws = {
 		return OS === 'Electron' ? window.ws.closeAll() : wsCapacitor.closeAll();
 	},
 	connect: (server: string, token: string) => {
-		return OS === 'Electron' ? window.ws.connect(server, token) : wsCapacitor.connect(server, token);
+		return OS === 'Electron' ? window.ws.connect(server, token) : wsCapacitor.connect({ server, token });
 	},
 	message: (callback: (msg: WebsocketMessage) => void) => {
-		return OS === 'Electron' ? window.ws.message(callback) : wsCapacitor.addListener('message', callback);
+		return OS === 'Electron' ? window.ws.message(callback) : wsCapacitor.addListener({ event: 'message', callback });
 	},
 };
 
@@ -33,7 +33,7 @@ export const rsa = {
 		return OS === 'Electron' ? window.rsa.getPublic(keyId) : rsaCapacitor.getPublic({ keyId });
 	},
 	sign: (payload: string, keyId: string) => {
-		return OS === 'Electron' ? window.rsa.sign(payload, keyId) : rsaCapacitor.sign({ payload, keyId });
+		return OS === 'Electron' ? window.rsa.sign(payload, keyId) : rsaCapacitor.sign({ payload, keyId }).then(s => s.signature);
 	},
 	delete: (keyId: string) => {
 		return OS === 'Electron' ? window.rsa.delete(keyId) : rsaCapacitor.delete({ keyId });

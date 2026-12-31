@@ -8,6 +8,7 @@ class MainActivity : BridgeActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         registerPlugin(RSAPlugin::class.java)
         registerPlugin(WSPlugin::class.java)
+        registerPlugin(StorePlugin::class.java)
         super.onCreate(savedInstanceState)
         this.enableEdgeToEdge()
     }

@@ -6,6 +6,7 @@
 	import { validateUsername } from '#lib/validators.js';
 	import StyledButton from '../../components/core/styledButton.svelte';
 	import ChevronRight from '../../components/icons/ChevronRight.svelte';
+	import { UpdateExisting } from '#lib/capacitor/dataKeeper.ts';
 
 	let username = $state('');
 	let loading = $state(false);
@@ -20,6 +21,7 @@
 		if (loading) return;
 		loading = true;
 		await createIdentity({ username, description: 'Main identity' });
+		void UpdateExisting();
 		loading = false;
 		await goto('/');
 	};

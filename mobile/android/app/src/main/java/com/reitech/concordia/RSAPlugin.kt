@@ -35,34 +35,37 @@ class RSAPlugin: Plugin() {
             return
         }
 
-        try {
-            val keys = IdentityKeyGen.createKeys()
+        scope.launch {
+            try {
+                val keys = IdentityKeyGen.createKeys()
 
-            val result = JSObject()
-            result.put(
-                "dsaPublic",
-                keys.dsa.public
-            );
-            result.put(
-                "kemPublic",
-                keys.kem.public
-            )
+                // Same structure as desktop: { kem: { public, private }, dsa: { public, private } }
+                val identity = JSObject()
+                identity.put("kem", keyPairToJson(keys.kem))
+                identity.put("dsa", keyPairToJson(keys.dsa))
 
-            scope.launch {
-                context.dataStore.edit {
-                        preferences -> preferences[stringPreferencesKey("identity-${keyId}-kem")] = keys.kem.private
+                val name = "identity-${keyId}"
+                val encrypted = KeyStore.encrypt(name, identity.toString())
+
+                context.dataStore.edit { preferences ->
+                    preferences[stringPreferencesKey(name)] = encrypted
                 }
 
-                context.dataStore.edit {
-                        preferences -> preferences[stringPreferencesKey("identity-${keyId}-dsa")] = keys.dsa.private
-                }
+                val result = JSObject()
+                result.put("dsaPublic", keys.dsa.public)
+                result.put("kemPublic", keys.kem.public)
+                call.resolve(result)
+            } catch (e: Exception) {
+                call.reject("Key generation failed", e)
             }
-
-            call.resolve(result)
-
-        } catch (e: Exception) {
-            call.reject("Key generation failed", e)
         }
+    }
+
+    private fun keyPairToJson(pair: KeyPairPem): JSObject {
+        val json = JSObject()
+        json.put("public", pair.public)
+        json.put("private", pair.private)
+        return json
     }
 
     @PluginMethod
@@ -87,12 +90,16 @@ class RSAPlugin: Plugin() {
 
         scope.launch {
             try {
-                val privateKey = context.dataStore.data.first()[stringPreferencesKey("identity-${keyId}-dsa")];
+                val name = "identity-${keyId}"
+                val encrypted = context.dataStore.data.first()[stringPreferencesKey(name)]
 
-                if(privateKey == null){
+                if(encrypted == null){
                     call.reject("Invalid keyId, key not found")
                     return@launch
                 }
+
+                val identity = JSObject(KeyStore.decrypt(name, encrypted))
+                val privateKey = identity.getJSONObject("dsa").getString("private")
 
                 val result = JSObject();
                 result.put("signature", IdentityKeyGen.sign(payload, privateKey))

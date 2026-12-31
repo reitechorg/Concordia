@@ -32,7 +32,7 @@ object IdentityKeyGen {
     private fun fromPem(
         pem: String
     ): ByteArray {
-        val base64 = pem.lineSequence().filterNot { it.startsWith("-----") }.joinToString { "" }
+        val base64 = pem.lineSequence().filterNot { it.startsWith("-----") }.joinToString("")
 
         return Base64.decode(base64, Base64.DEFAULT)
     }
