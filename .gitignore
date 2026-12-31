@@ -2,3 +2,5 @@ node_modules
 .task
 generated
 dist
+*.jks
+*.keystore
