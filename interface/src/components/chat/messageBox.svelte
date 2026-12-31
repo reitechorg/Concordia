@@ -27,12 +27,13 @@
 
 		const formData = new FormData();
 		formData.append('message', messageToSend);
+		if (messageToSend.length === 0 && attachments.length === 0) return;
+
 		attachments.forEach(file => formData.append('file', file));
 
 		attachments = [];
 		message = '';
 
-		if (messageToSend.length === 0 && attachments.length === 0) return;
 		if (isEmojiKeyboardVisible) isEmojiKeyboardVisible = false;
 
 		const currentServer = cache.server.get(activeServer.serverId);
@@ -56,8 +57,6 @@
 		};
 
 		pushMessage(hopeMessage);
-
-		console.log('Hope adding message:', hopeMessage);
 
 		const response = await fetch(`${server.serverUrl}/channels/${channelId}/messages`, {
 			method: 'POST',
@@ -86,6 +85,7 @@
 
 	const handleAttachment = (e: Event) => {
 		const target = e.target as HTMLInputElement;
+
 		if (target.files === null) return;
 		const files: File[] = Array.from(target.files);
 		files.forEach(file => attachments.push(file));
@@ -126,10 +126,10 @@
 	<input type="file" bind:this={fileInput} style="display:none;" onchange={handleAttachment} multiple />
 	<div class="flex w-full flex-col overflow-hidden">
 		<!-- Message Box -->
-		<div class="flex w-full flex-col rounded-lg bg-zinc-800">
+		<div class="flex w-full flex-col items-center rounded-lg bg-zinc-800 sm:items-start">
 			<!-- Attachment list -->
 			{#if attachments.length > 0}
-				<div class="flex w-full gap-2 overflow-x-auto px-4 pt-2">
+				<div data-no-swipe class="flex w-full gap-2 overflow-x-auto px-4 pt-2">
 					{#each attachments as attachment (attachment)}
 						<Attachment
 							{attachment}

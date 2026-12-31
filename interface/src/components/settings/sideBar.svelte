@@ -10,6 +10,7 @@
 	const settings = [
 		{ name: 'Servers', path: '/settings/servers', icon: ServerIcon },
 		{ name: 'Identities', path: '/settings/identities', icon: IdentityIcon },
+		{ name: 'Security', path: '/settings/security', icon: IdentityIcon },
 	];
 </script>
 

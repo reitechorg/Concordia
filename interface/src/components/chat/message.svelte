@@ -14,7 +14,10 @@
 	const parsedMessage = $derived(parseMarkdownToHtml(message.text as string));
 </script>
 
-<div data-authorId={message.authorId} data-messageId={message.id} class="group relative mx-2 rounded pl-2.5 hover:bg-neutral-900">
+<div
+	data-authorId={message.authorId}
+	data-messageId={message.id}
+	class="group relative mx-2 rounded pl-2.5 wrap-anywhere hover:bg-neutral-900">
 	{#if !hideAuthor}
 		<div class="mt-3 mb-1 flex items-center">
 			{#if message.author === null}

@@ -8,7 +8,7 @@
 	import { serverList } from '../../../components/servers-ui/getServers.svelte';
 	import { page } from '$app/state';
 	import MessageBox from '../../../components/chat/messageBox.svelte';
-	import { activeChannel, cache, messages } from '../../../components/store.svelte';
+	import { activeChannel, cache, drawer, messages } from '../../../components/store.svelte';
 	import ServerActions from './ServerActions.svelte';
 	import ContextMenu from '../../../components/server-ui/channelContextMenu.svelte';
 	import { activeServer } from '../../../components/store.svelte';
@@ -135,7 +135,7 @@
 <svelte:window onkeydown={handleKeyboard} />
 
 {#if server !== undefined}
-	<div class="flex h-full w-full max-w-full">
+	<div class="flex h-full w-full max-w-full min-w-0">
 		<div id="sidebar" class="flex w-50 min-w-50 flex-col bg-zinc-950 px-2">
 			<div class="relative w-full">
 				<button onclick={toggleServerEdit} class="w-full rounded rounded-tr-lg p-1 outline-0">
@@ -159,12 +159,18 @@
 			</div>
 			<div class="mt-1 h-full w-full overflow-auto rounded" oncontextmenu={contextMenu.openContextMenu}>
 				<ContextMenu bind:this={contextMenu} {server} />
-				<ChannelList channels={server.channels} {selectChannel} selectedChannel={activeChannel.channelId} />
+				<ChannelList
+					channels={server.channels}
+					selectChannel={(id: string) => {
+						drawer.open = false;
+						void selectChannel(id);
+					}}
+					selectedChannel={activeChannel.channelId} />
 			</div>
 		</div>
 		{#if activeChannel.channelId}
 			{#key activeChannel.channelId}
-				<div class="flex w-full flex-col pb-2">
+				<div class="flex w-full min-w-0 flex-col pb-2">
 					<ChatWindow messages={messages.messages} />
 					<MessageBox {server} channelId={activeChannel.channelId} />
 				</div>

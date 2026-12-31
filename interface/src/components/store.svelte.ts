@@ -41,6 +41,7 @@ import { SvelteMap } from 'svelte/reactivity';
 // 	store.set(channelId, messages);
 // };
 
+export const drawer = $state({ open: false });
 export const cache: { server: SvelteMap<number, Server> } = $state({ server: new SvelteMap<number, Server>() });
 export const activeServer = $state({ serverId: 0, serverURL: '' });
 export const activeChannel = $state({ channelId: '' });

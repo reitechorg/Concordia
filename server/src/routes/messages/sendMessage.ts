@@ -11,7 +11,6 @@ interface Body {
 export default async function ApiSendMessage(req: RequestWithUser, res: FastifyReply) {
 	const { id } = req.params as { id: string };
 	const { message } = req.body as Body;
-	console.log(message);
 
 	const files = await fileUpload(req, res);
 

@@ -29,7 +29,6 @@
 		// Get all identities
 		const identities = listIdentities();
 
-		// Ignore the warning, it does have an effect, idk why, but it is important
 		const content = await rsa.export(identities, '751842');
 
 		// Get file

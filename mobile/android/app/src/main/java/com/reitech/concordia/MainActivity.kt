@@ -9,6 +9,7 @@ class MainActivity : BridgeActivity() {
         registerPlugin(RSAPlugin::class.java)
         registerPlugin(WSPlugin::class.java)
         registerPlugin(StorePlugin::class.java)
+        registerPlugin(BiometricPlugin::class.java)
         super.onCreate(savedInstanceState)
         this.enableEdgeToEdge()
     }

@@ -18,7 +18,10 @@
 				.finally(() => {
 					return loadFinished();
 				});
-		} else void UpdateExisting();
+		} else {
+			void UpdateExisting();
+			void loadFinished();
+		}
 	});
 
 	function loadFinished() {
