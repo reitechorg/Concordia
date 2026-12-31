@@ -3,6 +3,11 @@
 	import type { Message as MessageType } from '@concordia/core/schema/messageSchema';
 	import FileDangerIcon from '../icons/FileDangerIcon.svelte';
 	import LinkIcon from '../icons/LinkIcon.svelte';
+	import { contextMenu } from '../../helpers/contextMenu.svelte';
+	import DeleteIcon from '../icons/DeleteIcon.svelte';
+	import { activeServer, cache, messages } from '../store.svelte';
+	import { HttpMethod } from '@concordia/core/schema/httpMethodSchema';
+	import apiRequest from '#lib/apiRequest.ts';
 
 	type Props = {
 		message: MessageType;
@@ -12,12 +17,29 @@
 	const { message, hideAuthor = false }: Props = $props();
 
 	const parsedMessage = $derived(parseMarkdownToHtml(message.text as string));
+
+	function deleteMessage() {
+		messages.messages = messages.messages.filter(({ id }) => id !== message.id);
+		void apiRequest(
+			HttpMethod.DELETE,
+			`${activeServer.serverURL}/channels/${message.channelId}/messages/${message.id}`,
+			null,
+			cache.server.get(activeServer.serverId)?.token,
+		);
+	}
 </script>
 
 <div
-	data-authorId={message.authorId}
-	data-messageId={message.id}
-	class="group relative mx-2 rounded pl-2.5 wrap-anywhere hover:bg-neutral-900">
+	class="group relative mx-2 rounded pl-2.5 wrap-anywhere hover:bg-neutral-900"
+	{@attach contextMenu([
+		{
+			title: 'Delete message',
+			onclick: deleteMessage,
+			dangerous: true,
+			icon: DeleteIcon,
+			guard: () => message.author === cache.server.get(activeServer.serverId)?.identityId,
+		},
+	])}>
 	{#if !hideAuthor}
 		<div class="mt-3 mb-1 flex items-center">
 			{#if message.author === null}

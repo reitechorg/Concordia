@@ -77,7 +77,7 @@ tasks:
 
     lint:
         cmds:
-            - pnpm eslint --concurrency=auto .
+            - pnpm eslint --concurrency=4 .
 
     outdated:
         cmds:
