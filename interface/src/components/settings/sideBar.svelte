@@ -3,6 +3,7 @@
 	import { page } from '$app/state';
 	import ChevronLeft from '../icons/ChevronLeft.svelte';
 	import IdentityIcon from '../icons/IdentityIcon.svelte';
+	import SecurityIcon from '../icons/SecurityIcon.svelte';
 	import ServerIcon from '../icons/ServerIcon.svelte';
 
 	const { exitSettings } = $props();
@@ -10,7 +11,7 @@
 	const settings = [
 		{ name: 'Servers', path: '/settings/servers', icon: ServerIcon },
 		{ name: 'Identities', path: '/settings/identities', icon: IdentityIcon },
-		{ name: 'Security', path: '/settings/security', icon: IdentityIcon },
+		{ name: 'Security', path: '/settings/security', icon: SecurityIcon },
 	];
 </script>
 

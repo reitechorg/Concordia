@@ -13,6 +13,7 @@
 	import { Capacitor } from '@capacitor/core';
 	import ScanIdentities from './scanIdentities.svelte';
 	import { pushErrorToast } from '../../../components/store.svelte';
+	import QRReadIcon from '../../../components/icons/QRReadIcon.svelte';
 
 	settings.title = 'Manage identities';
 	settings.description = 'Never share your identities with anyone.';
@@ -146,7 +147,7 @@
 				<div class="max-w-42">
 					<StyledButton onclick={importIdentitiesQR}>
 						<div class="mr-2 h-6 w-6">
-							<ImportIcon />
+							<QRReadIcon />
 						</div>
 						Import from QR
 					</StyledButton>
