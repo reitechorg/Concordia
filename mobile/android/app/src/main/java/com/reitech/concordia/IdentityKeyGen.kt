@@ -4,7 +4,10 @@ import java.security.KeyPairGenerator
 import java.security.KeyPair
 import org.bouncycastle.jce.provider.BouncyCastleProvider
 import android.util.Base64
-import java.security.KeyStore
+import java.nio.charset.Charset
+import java.security.KeyFactory
+import java.security.spec.PKCS8EncodedKeySpec
+import java.security.Signature
 
 object IdentityKeyGen {
 
@@ -24,6 +27,14 @@ object IdentityKeyGen {
         return "-----BEGIN $type-----\n" +
                 "$lines\n" +
                 "-----END $type-----\n"
+    }
+
+    private fun fromPem(
+        pem: String
+    ): ByteArray {
+        val base64 = pem.lineSequence().filterNot { it.startsWith("-----") }.joinToString { "" }
+
+        return Base64.decode(base64, Base64.DEFAULT)
     }
 
     private fun exportKeys(pair: KeyPair): KeyPairPem {
@@ -51,13 +62,16 @@ object IdentityKeyGen {
         )
     }
 
-    fun saveToStore(keyId: String, keys: IdentityKeys){
-        val store = KeyStore.getInstance("BCFKS", "BC");
-        store.load(null, null)
+    fun sign(payload: String, privateKeyPem: String):String{
+        val privateKey = KeyFactory.getInstance("ML-DSA-87", provider).generatePrivate(
+            PKCS8EncodedKeySpec(fromPem(privateKeyPem)))
 
-        store.setKeyEntry("identity-${keyId}-kem", keys.kem.private.toByteArray(), null)
-        store.setKeyEntry("identity-${keyId}-dsa", keys.dsa.private.toByteArray(), null)
+        val signature = Signature.getInstance("ML-DSA-87", provider).run {
+            initSign(privateKey)
+            update(payload.toByteArray(Charsets.UTF_8))
+            sign()
+        }
 
-        store.store(null)
+        return Base64.encodeToString(signature, Base64.NO_WRAP)
     }
 }

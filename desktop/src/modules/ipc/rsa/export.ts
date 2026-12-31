@@ -5,7 +5,7 @@ import type { RsaIdentity, StoredIdentity } from '@concordia/core/schema/rsaIden
 export function ExportRSA(identities: RsaIdentity[], password: string) {
 	const algorithm = 'aes-256-gcm';
 
-	const exportIdentities = identities.map(({ publicKey: _publicKey, ...identity }) => ({
+	const exportIdentities = identities.map(({ publicKeys: _publicKey, ...identity }) => ({
 		...identity,
 		...(storage.get(`identity-${identity.id}`) as StoredIdentity),
 	}));

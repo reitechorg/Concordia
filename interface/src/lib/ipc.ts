@@ -30,19 +30,19 @@ export const rsa = {
 		return OS === 'Electron' ? window.rsa.create(keyId) : rsaCapacitor.create({ keyId });
 	},
 	getPublic: (keyId: string) => {
-		return OS === 'Electron' ? window.rsa.getPublic(keyId) : rsaCapacitor.getPublic(keyId);
+		return OS === 'Electron' ? window.rsa.getPublic(keyId) : rsaCapacitor.getPublic({ keyId });
 	},
 	sign: (payload: string, keyId: string) => {
-		return OS === 'Electron' ? window.rsa.sign(payload, keyId) : rsaCapacitor.sign(payload, keyId);
+		return OS === 'Electron' ? window.rsa.sign(payload, keyId) : rsaCapacitor.sign({ payload, keyId });
 	},
 	delete: (keyId: string) => {
-		return OS === 'Electron' ? window.rsa.delete(keyId) : rsaCapacitor.delete(keyId);
+		return OS === 'Electron' ? window.rsa.delete(keyId) : rsaCapacitor.delete({ keyId });
 	},
 	export: (identities: RsaIdentity[], password: string) => {
-		return OS === 'Electron' ? window.rsa.export(identities, password) : rsaCapacitor.export(identities, password);
+		return OS === 'Electron' ? window.rsa.export(identities, password) : rsaCapacitor.export({ identities, password });
 	},
 	import: (content: string, password: string) => {
-		return OS === 'Electron' ? window.rsa.import(content, password) : rsaCapacitor.import(content, password);
+		return OS === 'Electron' ? window.rsa.import(content, password) : rsaCapacitor.import({ content, password });
 	},
 };
 

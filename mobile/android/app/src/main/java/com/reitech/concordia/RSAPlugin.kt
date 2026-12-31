@@ -1,10 +1,17 @@
 package com.reitech.concordia
 
+import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.stringPreferencesKey
 import com.getcapacitor.JSObject
 import com.getcapacitor.Plugin
 import com.getcapacitor.PluginCall
 import com.getcapacitor.PluginMethod
 import com.getcapacitor.annotation.CapacitorPlugin
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.flow.first
 
 data class KeyPairPem(
     val public: String,
@@ -18,6 +25,8 @@ data class IdentityKeys(
 
 @CapacitorPlugin(name = "rsa")
 class RSAPlugin: Plugin() {
+
+    private val scope = CoroutineScope(Dispatchers.IO + SupervisorJob())
 
     @PluginMethod
     fun create(call: PluginCall){
@@ -39,7 +48,15 @@ class RSAPlugin: Plugin() {
                 keys.kem.public
             )
 
-            IdentityKeyGen.saveToStore(keyId, keys)
+            scope.launch {
+                context.dataStore.edit {
+                        preferences -> preferences[stringPreferencesKey("identity-${keyId}-kem")] = keys.kem.private
+                }
+
+                context.dataStore.edit {
+                        preferences -> preferences[stringPreferencesKey("identity-${keyId}-dsa")] = keys.dsa.private
+                }
+            }
 
             call.resolve(result)
 
@@ -66,6 +83,23 @@ class RSAPlugin: Plugin() {
         val keyId = call.getString("keyId") ?: run {
             call.reject("KeyID is required");
             return
+        }
+
+        scope.launch {
+            try {
+                val privateKey = context.dataStore.data.first()[stringPreferencesKey("identity-${keyId}-dsa")];
+
+                if(privateKey == null){
+                    call.reject("Invalid keyId, key not found")
+                    return@launch
+                }
+
+                val result = JSObject();
+                result.put("signature", IdentityKeyGen.sign(payload, privateKey))
+                call.resolve(result);
+            }catch(e: Exception){
+                call.reject("Signing failed", e)
+            }
         }
     }
 
