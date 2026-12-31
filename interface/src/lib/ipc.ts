@@ -45,7 +45,9 @@ export const rsa = {
 		return OS === 'Electron' ? window.rsa.export(identities, password) : rsaCapacitor.export({ identities, password });
 	},
 	import: (content: string, password: string) => {
-		return OS === 'Electron' ? window.rsa.import(content, password) : rsaCapacitor.import({ content, password });
+		return OS === 'Electron'
+			? window.rsa.import(content, password)
+			: rsaCapacitor.import({ content, password }).then(r => r.identities);
 	},
 };
 

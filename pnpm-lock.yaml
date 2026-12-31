@@ -162,6 +162,9 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+patchedDependencies:
+  '@capacitor-mlkit/barcode-scanning': 47a6589457a3919db0c78bc68954f4d57acc9f6bc831fd508d2eb8bb576d1197
+
 importers:
 
   .:
@@ -267,6 +270,9 @@ importers:
 
   interface:
     dependencies:
+      '@capacitor-mlkit/barcode-scanning':
+        specifier: ^9.0.0
+        version: 9.0.0(patch_hash=47a6589457a3919db0c78bc68954f4d57acc9f6bc831fd508d2eb8bb576d1197)(@capacitor/core@9.0.0)
       '@concordia/core':
         specifier: workspace:*
         version: link:../core
@@ -291,6 +297,9 @@ importers:
       tailwindcss:
         specifier: ^4.0.15
         version: 4.3.5
+      uqr:
+        specifier: ^0.1.3
+        version: 0.1.3
       zod:
         specifier: ^4.3.6
         version: 4.6.7
@@ -343,6 +352,9 @@ importers:
 
   mobile:
     dependencies:
+      '@capacitor-mlkit/barcode-scanning':
+        specifier: ^9.0.0
+        version: 9.0.0(patch_hash=47a6589457a3919db0c78bc68954f4d57acc9f6bc831fd508d2eb8bb576d1197)(@capacitor/core@9.0.0)
       '@capacitor/android':
         specifier: ^9.0.0
         version: 9.0.0(@capacitor/core@9.0.0)
@@ -446,6 +458,11 @@ packages:
 
   '@cacheable/utils@2.5.0':
     resolution: {integrity: sha512-buipgOVDkkPXNR5+xBpDw7Zk2n1EvU7qBJCNUcL7rhQ//kfpOXPAvQ511Os0vpLYJ1pZnvudNytkQt2hst3wqA==}
+
+  '@capacitor-mlkit/barcode-scanning@9.0.0':
+    resolution: {integrity: sha512-IlY3VIaPUMqUMtBJINbHMrhnyn2k2SOgHFwhikJ72k1cbPqvVhZlr7rnUabSf25SZHCYz31rOI5VNowdeOTEZw==}
+    peerDependencies:
+      '@capacitor/core': '>=9.0.0'
 
   '@capacitor/android@9.0.0':
     resolution: {integrity: sha512-Utw6UPfVUytTRgcaN7ijBci8YJGLqQnzpvfYIvmSwjm/3h4i9AHoUNlae+rlCoDbgXfVTYpoCkH9Z+hthLZDmQ==}
@@ -4241,6 +4258,9 @@ packages:
   unzipper@0.12.5:
     resolution: {integrity: sha512-tXYOi9R57Uj/2Z25SOs5RRSzq886MBQj2gY8dPL+xl/kv6s6SvByoKfAtvfVeEuhntWDgjd2o9p2lb4TVPAz0A==}
 
+  uqr@0.1.3:
+    resolution: {integrity: sha512-0rjE8iEJe4YmT9TOhwsZtqCMRLc5DXZUI2UEYUUg63ikBkqqE5EYWaI0etFe/5KUcmcYwLih2RND1kq+hrUJXA==}
+
   uri-js@4.4.1:
     resolution: {integrity: sha512-7rKUyy33Q1yc98pQ1DAmLtwX109F7TIfWlW1Ydo8Wl1ii1SeHieeh0HHfPeL2fMXK6z0s8ecKs9frCuLJvndBg==}
 
@@ -4459,6 +4479,10 @@ snapshots:
     dependencies:
       hashery: 1.5.1
       keyv: 5.6.0
+
+  '@capacitor-mlkit/barcode-scanning@9.0.0(patch_hash=47a6589457a3919db0c78bc68954f4d57acc9f6bc831fd508d2eb8bb576d1197)(@capacitor/core@9.0.0)':
+    dependencies:
+      '@capacitor/core': 9.0.0
 
   '@capacitor/android@9.0.0(@capacitor/core@9.0.0)':
     dependencies:
@@ -8333,6 +8357,8 @@ snapshots:
       fs-extra: 11.3.1
       graceful-fs: 4.2.12
       node-int64: 0.4.0
+
+  uqr@0.1.3: {}
 
   uri-js@4.4.1:
     dependencies:

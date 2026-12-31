@@ -7,7 +7,7 @@ export interface rsaCapacitor {
 	sign: (options: { payload: string; keyId: string }) => Promise<{ signature: string }>;
 	delete: (options: { keyId: string }) => Promise<void>;
 	export: (options: { identities: RsaIdentity[]; password: string }) => Promise<string>;
-	import: (options: { content: string; password: string }) => Promise<RsaIdentity[]>;
+	import: (options: { content: string; password: string }) => Promise<{ identities: RsaIdentity[] }>;
 }
 
 const rsaCapacitor = registerPlugin<rsaCapacitor>('rsa');
