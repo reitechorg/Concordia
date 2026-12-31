@@ -18,6 +18,7 @@ function spaPathToFilePath(path: string): string {
 	return join(dirname(fileURLToPath(import.meta.url)), '..', 'dist', 'build', path);
 }
 let win: BrowserWindow | null;
+let isQuitting = false;
 const appLock = app.requestSingleInstanceLock();
 
 if (!appLock) {
@@ -77,6 +78,11 @@ if (!appLock) {
 		}
 	});
 
+	// Fires before windows are closed, lets the close handler tell a real quit from a window close
+	app.on('before-quit', () => {
+		isQuitting = true;
+	});
+
 	app.on('window-all-closed', () => {
 		if (process.platform !== 'darwin') {
 			app.quit();
@@ -109,6 +115,8 @@ const createWindow = () => {
 	RegisterIPC(win);
 
 	win.on('close', event => {
+		if (isQuitting) return;
+
 		event.preventDefault(); // prevent from closing the window
 
 		win.hide();
