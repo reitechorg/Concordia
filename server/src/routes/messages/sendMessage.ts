@@ -6,11 +6,12 @@ import fileUpload from '../../lib/fileUpload.js';
 
 interface Body {
 	message: { value: string };
+	nonce?: { value: string };
 }
 
 export default async function ApiSendMessage(req: RequestWithUser, res: FastifyReply) {
 	const { id } = req.params as { id: string };
-	const { message } = req.body as Body;
+	const { message, nonce } = req.body as Body;
 
 	const files = await fileUpload(req, res);
 
@@ -79,7 +80,7 @@ export default async function ApiSendMessage(req: RequestWithUser, res: FastifyR
 		},
 	});
 
-	UpdateConnections('newMessage', { channelId: id, message: newMessage });
+	UpdateConnections('newMessage', { channelId: id, message: newMessage, nonce: nonce?.value });
 
 	res.send(newMessage);
 }

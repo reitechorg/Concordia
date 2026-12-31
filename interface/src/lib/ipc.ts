@@ -10,10 +10,15 @@ export const ws = {
 		return OS === 'Electron' ? window.ws.closeAll() : wsCapacitor.closeAll();
 	},
 	connect: (server: string, token: string) => {
-		return OS === 'Electron' ? window.ws.connect(server, token) : wsCapacitor.connect({ server, token });
+		return OS === 'Electron' ? window.ws.connect(server, token) : wsCapacitor.connect({ url: `${server}/ws`, token });
 	},
 	message: (callback: (msg: WebsocketMessage) => void) => {
-		return OS === 'Electron' ? window.ws.message(callback) : wsCapacitor.addListener({ event: 'message', callback });
+		if (OS === 'Electron') return window.ws.message(callback);
+
+		return wsCapacitor.addListener('message', ({ message }) => {
+			// Server also sends plain text, like "Hello, world!"
+			if (message.startsWith('{')) callback(JSON.parse(message) as WebsocketMessage);
+		});
 	},
 };
 
@@ -25,8 +30,6 @@ export const dl = {
 
 export const rsa = {
 	create: (keyId: string) => {
-		console.log(OS);
-
 		return OS === 'Electron' ? window.rsa.create(keyId) : rsaCapacitor.create({ keyId });
 	},
 	getPublic: (keyId: string) => {

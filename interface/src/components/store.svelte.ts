@@ -49,6 +49,9 @@ export const messages: { messages: Message[] } = $state({ messages: [] });
 // export const channels: { channels: Channel[] } = $state({ channels: [] });
 export const toasts: { toasts: Toast[] } = $state({ toasts: [] });
 
+// Marks ids of messages that the server hasn't confirmed yet
+export const PENDING_PREFIX = 'pending-';
+
 export function pushMessage(message: Message) {
 	messages.messages.push(message);
 	// eslint-disable-next-line no-self-assign

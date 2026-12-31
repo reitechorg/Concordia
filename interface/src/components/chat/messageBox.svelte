@@ -1,5 +1,6 @@
 <script lang="ts">
 	import type { Server } from '@concordia/core/schema/serverSchema';
+	import { createId } from '@paralleldrive/cuid2';
 	import EmojiKeyboard from '../emoji/EmojiKeyboard.svelte';
 	import Attachment from './attachment.svelte';
 	import FileIcon from '../icons/FileIcon.svelte';
@@ -8,7 +9,16 @@
 	import GameIcon from '../icons/GameIcon.svelte';
 	import EmojiIcon from '../icons/EmojiIcon.svelte';
 	import SendIcon from '../icons/SendIcon.svelte';
-	import { activeChannel, activeServer, cache, pushErrorToast, pushInfoToast, pushMessage, pushWarningToast } from '../store.svelte';
+	import {
+		activeChannel,
+		activeServer,
+		cache,
+		PENDING_PREFIX,
+		pushErrorToast,
+		pushInfoToast,
+		pushMessage,
+		pushWarningToast,
+	} from '../store.svelte';
 
 	type Props = {
 		server: Server;
@@ -25,8 +35,11 @@
 	const sendMessage = async () => {
 		const messageToSend = message.trim();
 
+		const nonce = `${PENDING_PREFIX}${createId()}`;
+
 		const formData = new FormData();
 		formData.append('message', messageToSend);
+		formData.append('nonce', nonce);
 		if (messageToSend.length === 0 && attachments.length === 0) return;
 
 		attachments.forEach(file => formData.append('file', file));
@@ -40,7 +53,7 @@
 		const currentChannel = currentServer?.channels.find(c => c.id === activeChannel.channelId);
 
 		const hopeMessage = {
-			id: Date.now().toString(),
+			id: nonce,
 			text: messageToSend,
 			files: [],
 			authorId: currentServer!.identity!.id,

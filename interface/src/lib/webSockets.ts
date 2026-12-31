@@ -1,5 +1,5 @@
 import { serverList } from '../components/servers-ui/getServers.svelte';
-import { activeChannel, activeServer, messages, deleteChannel, pushChannel, pushMessage } from '../components/store.svelte';
+import { activeChannel, activeServer, messages, deleteChannel, PENDING_PREFIX, pushChannel, pushMessage } from '../components/store.svelte';
 import type { WebsocketMessage } from '../../../core/types/WebsocketMessage';
 import { logError, logInfo } from './logger';
 import type { Server } from '@concordia/core/schema/serverSchema';
@@ -29,20 +29,26 @@ const handleWebsocketMessage = (data: WebsocketMessage) => {
 				if (activeChannel.channelId === data.data.message.channelId) {
 					logInfo('[WS] Got new message');
 
-					// Check if message is ours, replace if yes
-					if (data.serverURL === activeServer.serverURL) {
-						const index = messages.messages.findIndex(
-							m => m.authorId === data.data.message.authorId && m.text === data.data.message.text,
-						);
+					const { message, nonce } = data.data;
 
-						if (index === -1) return;
+					// Already loaded over HTTP
+					if (messages.messages.some(m => m.id === message.id)) return;
 
-						messages.messages[index] = data.data.message;
+					// Check if message is ours, replace the placeholder if yes
+					const index = messages.messages.findIndex(m =>
+						nonce !== undefined
+							? m.id === nonce
+							: // Older servers and clients don't use the nonce
+								m.id.startsWith(PENDING_PREFIX) && m.authorId === message.authorId && m.text === message.text,
+					);
+
+					if (index !== -1) {
+						messages.messages[index] = message;
 						return;
 					}
 
-					pushMessage(data.data.message);
-					notifications.notify(`Message from ${data.data.message.author?.name ?? 'Unknown'}`, data.data.message.text ?? '---');
+					pushMessage(message);
+					notifications.notify(`Message from ${message.author?.name ?? 'Unknown'}`, message.text ?? '---');
 				}
 				break;
 			case 'newAttachment':

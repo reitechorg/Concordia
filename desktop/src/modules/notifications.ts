@@ -17,7 +17,7 @@ export function ShowNotification(title: string, body: string) {
 }
 
 export function ShowNotificationIfNotFocused(title: string, body: string) {
-	if (_win?.isFocused()) {
+	if (!_win?.isFocused()) {
 		ShowNotification(title, body);
 	}
 }
