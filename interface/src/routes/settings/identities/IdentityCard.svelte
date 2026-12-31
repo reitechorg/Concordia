@@ -106,9 +106,11 @@
 							{serverCount} servers on this device
 						{/if}
 					</p>
-					<div class="max-w-32 self-end">
+					<div class="self-end">
 						{#if serverCount === 0}
-							<StyledButton {loading} dangerous onclick={deleteIdentityHandler}>Delete identity</StyledButton>
+							<div class="max-w-32">
+								<StyledButton {loading} dangerous onclick={deleteIdentityHandler}>Delete identity</StyledButton>
+							</div>
 						{:else}
 							<p class="text-neutral-400">Can't delete identity with servers</p>
 						{/if}
