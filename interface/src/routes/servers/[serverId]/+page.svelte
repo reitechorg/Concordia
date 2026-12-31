@@ -10,15 +10,18 @@
 	import MessageBox from '../../../components/chat/messageBox.svelte';
 	import { activeChannel, cache, drawer, messages } from '../../../components/store.svelte';
 	import ServerActions from './ServerActions.svelte';
-	import ContextMenu from '../../../components/server-ui/channelContextMenu.svelte';
 	import { activeServer } from '../../../components/store.svelte';
 	import UserCard from '../../../components/core/UserCard.svelte';
-	import { user as permUser } from '#lib/permissions/hasPermission.js';
+	import { hasPermission, user as permUser } from '#lib/permissions/hasPermission.js';
 	import apiRequest from '#lib/apiRequest.js';
 	import { fade } from 'svelte/transition';
 	import ChevronUp from '../../../components/icons/ChevronUp.svelte';
 	import { HttpMethod } from '@concordia/core/schema/httpMethodSchema';
 	import type { ApiUser } from '@concordia/core/api/ApiUser';
+	import CreateChannelModal from '../../../components/server-ui/createChannelModal.svelte';
+	import { contextMenu } from '../../../helpers/contextMenu.svelte';
+	import { Permissions } from '../../../generated/enums';
+	import PlusIcon from '../../../components/icons/PlusIcon.svelte';
 
 	let server: Server | undefined = $state(undefined);
 	let lastParam: number = -1;
@@ -128,8 +131,7 @@
 		}
 	}
 
-	// svelte-ignore non_reactive_update
-	let contextMenu: ContextMenu;
+	let isCreateChannelModalOpen = $state(false);
 </script>
 
 <svelte:window onkeydown={handleKeyboard} />
@@ -157,13 +159,29 @@
 					</div>
 				{/if}
 			</div>
-			<div class="mt-1 h-full w-full overflow-auto rounded" oncontextmenu={contextMenu.openContextMenu}>
-				<ContextMenu bind:this={contextMenu} {server} />
+			<div
+				class="mt-1 h-full w-full overflow-auto rounded"
+				{@attach contextMenu([
+					{
+						title: 'Add channel',
+						dangerous: false,
+						guard: () => hasPermission(Permissions.CHANNEL_CREATE),
+						onclick: () => {
+							isCreateChannelModalOpen = true;
+						},
+						icon: PlusIcon,
+					},
+				])}>
+				<CreateChannelModal bind:open={isCreateChannelModalOpen} {server} />
+
 				<ChannelList
-					channels={server.channels}
+					{server}
 					selectChannel={(id: string) => {
 						drawer.open = false;
 						void selectChannel(id);
+					}}
+					openCreateChannelModal={() => {
+						isCreateChannelModalOpen = true;
 					}}
 					selectedChannel={activeChannel.channelId} />
 			</div>
