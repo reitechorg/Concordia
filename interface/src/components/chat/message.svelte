@@ -97,38 +97,52 @@
 		<div class="flex flex-col gap-2 text-zinc-200">
 			<!-- eslint-disable-next-line svelte/no-at-html-tags -->
 			{@html parsedMessage}
-			{#each message.files as file (file)}
-				<div class="py-2">
-					{#if imageTypes.includes(file.mimetype)}
+			{#if message.files.length > 1 && message.files.length === imageAttachements.length}
+				<div class="my-2 grid max-w-150 grid-cols-3 gap-2">
+					{#each imageAttachements as image (image.id)}
 						<button
-							class="cursor-pointer"
+							class="cursor-pointer rounded-xl bg-black/25 hover:bg-black/50"
 							onclick={() => {
-								lightboxActiveIndex = imageAttachements.findIndex(({ url }) => url === file.url);
+								lightboxActiveIndex = imageAttachements.findIndex(({ url }) => url === image.url);
 							}}>
-							<img src={`${file.url}`} class="max-h-80 max-w-80 rounded object-cover" alt={file.filename} />
+							<img src={image.url} alt="" class="aspect-video w-full rounded-md object-contain py-2" />
 						</button>
-					{:else}
-						<div class="flex w-max items-center gap-3 rounded bg-zinc-800 p-1 px-2">
-							<div class="h-6 w-6">
-								<FileDangerIcon />
-							</div>
-							<div>
-								{file.filename}
-							</div>
-							<button
-								class="flex cursor-pointer items-center gap-2 rounded bg-zinc-900 p-2 px-3 transition-all duration-200 hover:bg-(--accent-color)"
-								onclick={() => {
-									open(file.url);
-								}}>
-								Open
-								<div class="h-4 w-4">
-									<LinkIcon />
-								</div>
-							</button>
-						</div>
-					{/if}
+					{/each}
 				</div>
-			{/each}
+			{:else}
+				{#each message.files as file (file)}
+					<div class="py-2">
+						{#if imageTypes.includes(file.mimetype)}
+							<button
+								class="cursor-pointer"
+								onclick={() => {
+									lightboxActiveIndex = imageAttachements.findIndex(({ url }) => url === file.url);
+								}}>
+								<img src={`${file.url}`} class="max-h-80 max-w-80 rounded object-cover" alt={file.filename} />
+							</button>
+						{:else}
+							<div class="flex w-max items-center gap-3 rounded bg-zinc-800 p-1 px-2">
+								<div class="h-6 w-6">
+									<FileDangerIcon />
+								</div>
+								<div>
+									{file.filename}
+								</div>
+								<button
+									class="flex cursor-pointer items-center gap-2 rounded bg-zinc-900 p-2 px-3 transition-all duration-200 hover:bg-(--accent-color)"
+									onclick={() => {
+										open(file.url);
+									}}>
+									Open
+									<div class="h-4 w-4">
+										<LinkIcon />
+									</div>
+								</button>
+							</div>
+						{/if}
+					</div>
+				{/each}
+			{/if}
 		</div>
 	</div>
 </div>
