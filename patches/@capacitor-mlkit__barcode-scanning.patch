@@ -1,0 +1,13 @@
+diff --git a/android/src/main/java/io/capawesome/capacitorjs/plugins/mlkit/barcodescanning/BarcodeScanner.java b/android/src/main/java/io/capawesome/capacitorjs/plugins/mlkit/barcodescanning/BarcodeScanner.java
+index 18e23ba02ff2059a37a72e69f09374c48f3a8629..bfe5af569b45d9675d5d8189bbe5023c53cc0d88 100644
+--- a/android/src/main/java/io/capawesome/capacitorjs/plugins/mlkit/barcodescanning/BarcodeScanner.java
++++ b/android/src/main/java/io/capawesome/capacitorjs/plugins/mlkit/barcodescanning/BarcodeScanner.java
+@@ -465,7 +465,7 @@ public class BarcodeScanner implements ImageAnalysis.Analyzer {
+         List<Barcode> barcodesWithEnoughVotes = new ArrayList<>();
+         for (Barcode barcode : barcodes) {
+             Integer votes = voteForBarcode(barcode);
+-            if (votes == null || votes >= 10) {
++            if (votes == null || votes >= 1) {
+                 // Do not filter out barcodes without raw value.
+                 barcodesWithEnoughVotes.add(barcode);
+             }

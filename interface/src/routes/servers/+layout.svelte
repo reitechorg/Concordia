@@ -72,7 +72,7 @@
 
 <style>
 	/* Set on every descendant, as nested scroll containers don't inherit the restriction and the browser would cancel the swipe */
-	@media (width < 40rem) {
+	@media (width < 36rem) {
 		.swipe-row,
 		.swipe-row :global(*:not([data-no-swipe], [data-no-swipe] *)) {
 			touch-action: pan-y;

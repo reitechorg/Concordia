@@ -8,6 +8,8 @@
 	import { activeServer, cache, messages } from '../store.svelte';
 	import { HttpMethod } from '@concordia/core/schema/httpMethodSchema';
 	import apiRequest from '#lib/apiRequest.ts';
+	import { hasPermission } from '#lib/permissions/hasPermission.ts';
+	import { Permissions } from '../../generated/enums';
 	import { useModals } from '../../helpers/modal.svelte';
 	import DeleteModal from '../modals/DeleteModal.svelte';
 
@@ -46,7 +48,8 @@
 			onclick: deleteMessage,
 			dangerous: true,
 			icon: DeleteIcon,
-			guard: () => message.authorId === cache.server.get(activeServer.serverId)?.identityId,
+			guard: () =>
+				hasPermission(Permissions.MESSAGE_DELETE) || message.authorId === cache.server.get(activeServer.serverId)?.identityId,
 		},
 	])}>
 	{#if !hideAuthor}
