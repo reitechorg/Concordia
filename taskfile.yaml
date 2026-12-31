@@ -13,6 +13,9 @@ includes:
     core:
         taskfile: ./core
         dir: ./core
+    mobile:
+        taskfile: ./mobile
+        dir: ./mobile
 
 tasks:
     build:
@@ -82,3 +85,8 @@ tasks:
 
     dev:
         deps: [interface:dev, desktop:dev]
+
+    mobile-dev:
+        cmds:
+            - task: interface:build
+            - task: mobile:sync
