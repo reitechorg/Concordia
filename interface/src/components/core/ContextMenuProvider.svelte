@@ -38,7 +38,7 @@
 					title={action.title}
 					dangerous={action.dangerous}
 					onclick={() => {
-						action.onclick();
+						void action.onclick();
 					}}>
 					<div>
 						<action.icon />

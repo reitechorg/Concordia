@@ -117,6 +117,7 @@
 		<h1 class="text-lg font-bold">Identity export</h1>
 		<p class="text-center text-sm font-semibold text-red-500">Do not share QR code or file with anyone, contains sensitive data</p>
 		<div class="group relative flex h-50 w-50 flex-col items-center justify-center overflow-hidden rounded bg-white p-2">
+			<!-- eslint-disable-next-line svelte/no-at-html-tags -->
 			{@html svg}
 			<div
 				class="absolute top-0 left-0 z-10 flex h-full w-full flex-col items-center justify-center backdrop-blur-xs transition-all duration-200 group-hover:opacity-0">

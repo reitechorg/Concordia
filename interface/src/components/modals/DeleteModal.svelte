@@ -18,12 +18,12 @@
 
 		<div class="mt-4 grid grid-cols-2 border-t border-white/10">
 			<button
-				class="cursor-pointer border-r border-white/10 py-2 text-neutral-300 not-motion-reduce:transition-colors not-motion-reduce:duration-100 hover:bg-white/10"
+				class="hover:bg-hover hover:text-on-accent cursor-pointer rounded-bl-lg border-r border-white/10 py-2 text-neutral-300 not-motion-reduce:transition-colors not-motion-reduce:duration-100"
 				onclick={() => close(false)}>
 				Cancel
 			</button>
 			<button
-				class="cursor-pointer py-2 font-bold text-red-500 not-motion-reduce:transition-colors not-motion-reduce:duration-100 hover:bg-red-500/10"
+				class="cursor-pointer rounded-br-lg py-2 font-bold text-red-500 not-motion-reduce:transition-colors not-motion-reduce:duration-100 hover:bg-red-500 hover:text-white"
 				onclick={() => close(true)}>
 				Delete
 			</button>

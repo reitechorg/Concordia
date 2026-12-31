@@ -26,18 +26,21 @@
 			</button>
 		</div>
 
-		{#each settings as setting (setting.path)}
-			<a
-				class="mx-1 flex items-center gap-2 rounded px-2 {page.url.pathname === setting.path
-					? 'bg-[#FFFFFF33]'
-					: 'hover:bg-(--hover-color)'} transition-all duration-200"
-				href={setting.path}>
-				<div class="h-5 w-5">
-					<setting.icon />
-				</div>
-				{setting.name}
-			</a>
-		{/each}
+		<div class="flex flex-col p-2">
+			{#each settings as setting (setting.path)}
+				<a
+					class={[
+						'my-0.5 flex w-full cursor-pointer gap-2 rounded px-2 py-1.5 text-start font-light',
+						page.url.pathname === setting.path ? 'bg-accent/80' : 'hover:bg-hover bg-neutral-950',
+					]}
+					href={setting.path}>
+					<div class="h-5 w-5">
+						<setting.icon />
+					</div>
+					{setting.name}
+				</a>
+			{/each}
+		</div>
 	</div>
 
 	<div class="absolute bottom-2 w-full text-center text-sm text-zinc-600">v{version}</div>

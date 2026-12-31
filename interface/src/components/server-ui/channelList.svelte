@@ -53,8 +53,10 @@
 				icon: DeleteIcon,
 			},
 		])}
-		style={channel.id === selectedChannel ? 'background-color: #FFFFFF33;' : ''}
-		class="my-0.5 flex w-full cursor-pointer gap-1 rounded bg-neutral-950 px-2 py-1 text-start text-sm font-light">
+		class={[
+			'my-0.5 flex w-full cursor-pointer gap-2 rounded px-2 py-1.5 text-start font-light',
+			channel.id === selectedChannel ? 'bg-accent/80' : 'hover:bg-hover bg-neutral-950',
+		]}>
 		<div class="h-5 w-5">
 			<ChatIcon />
 		</div>
