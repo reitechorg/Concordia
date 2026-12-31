@@ -1,18 +1,49 @@
 <script lang="ts">
-	import type { Channel } from '@concordia/core/schema/channelSchema';
 	import ChatIcon from '../icons/ChatIcon.svelte';
+	import { contextMenu } from '../../helpers/contextMenu.svelte';
+	import PlusIcon from '../icons/PlusIcon.svelte';
+	import DeleteIcon from '../icons/DeleteIcon.svelte';
+	import { hasPermission } from '#lib/permissions/hasPermission.ts';
+	import { Permissions } from '../../generated/enums';
+	import { deleteChannel } from '#lib/channels/deleteChannel.ts';
+	import type { Server } from '@concordia/core/schema/serverSchema';
 
 	let {
-		channels,
 		selectChannel,
 		selectedChannel,
-	}: { channels: Channel[]; selectChannel: (id: string) => void; selectedChannel: string } = $props();
+		openCreateChannelModal,
+		server,
+	}: {
+		selectChannel: (id: string) => void;
+		selectedChannel: string;
+		openCreateChannelModal?: () => void;
+		server: Server;
+	} = $props();
 </script>
 
-{#each channels as channel (channel.id)}
+{#each server.channels as channel (channel.id)}
 	<button
-		data-id={channel.id}
 		onclick={() => selectChannel(channel.id)}
+		{@attach contextMenu([
+			{
+				title: 'Add channel',
+				dangerous: false,
+				guard: () => openCreateChannelModal !== undefined && hasPermission(Permissions.CHANNEL_CREATE),
+				onclick: () => {
+					openCreateChannelModal?.();
+				},
+				icon: PlusIcon,
+			},
+			{
+				title: 'Delete channel',
+				dangerous: true,
+				guard: () => hasPermission(Permissions.CHANNEL_DELETE),
+				onclick: () => {
+					void deleteChannel(channel.id, server);
+				},
+				icon: DeleteIcon,
+			},
+		])}
 		style={channel.id === selectedChannel ? 'background-color: #FFFFFF33;' : ''}
 		class="my-0.5 flex w-full cursor-pointer gap-1 rounded bg-neutral-950 px-2 py-1 text-start text-sm font-light">
 		<div class="h-5 w-5">
