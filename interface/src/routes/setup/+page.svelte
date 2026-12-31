@@ -6,7 +6,6 @@
 	import { validateUsername } from '#lib/validators.js';
 	import StyledButton from '../../components/core/styledButton.svelte';
 	import ChevronRight from '../../components/icons/ChevronRight.svelte';
-	import { ws } from '#lib/ipc.ts';
 
 	let username = $state('');
 	let loading = $state(false);
@@ -14,8 +13,6 @@
 
 	const handleSubmit = async (e: SubmitEvent) => {
 		e.preventDefault();
-
-		ws.connect('Test', 'test');
 
 		errorMessage = validateUsername(username);
 		if (errorMessage !== true) return;

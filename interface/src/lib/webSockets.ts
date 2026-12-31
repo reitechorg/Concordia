@@ -14,7 +14,7 @@ export default function initWebSockets() {
 
 	servers.forEach(server => {
 		const clearUrl = server.serverUrl.replace('http://', 'ws://').replace('https://', 'wss://');
-		createWebsocket(clearUrl, server.token);
+		void createWebsocket(clearUrl, server.token);
 	});
 }
 
@@ -70,4 +70,4 @@ const handleWebsocketMessage = (data: WebsocketMessage) => {
 	}
 };
 
-ws.message(handleWebsocketMessage);
+void ws.message(handleWebsocketMessage);

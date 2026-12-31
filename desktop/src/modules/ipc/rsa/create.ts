@@ -34,5 +34,10 @@ export default function CreateRSAKeys(keyId: string) {
 
 	logInfo(`Saved new identity ${keyId}`);
 
-	return `${keys.dsa.public}|||${keys.kem.public}`;
+	const result = {
+		dsaPublic: keys.dsa.public,
+		kemPublic: keys.kem.public,
+	};
+
+	return result;
 }

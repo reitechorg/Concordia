@@ -6,7 +6,7 @@
 	import Toast from '../components/toasts/toast.svelte';
 	import { ws } from '#lib/ipc.ts';
 
-	ws.closeAll();
+	void ws.closeAll();
 	initServerListStorage();
 	initDeepLinks();
 	initWebSockets();

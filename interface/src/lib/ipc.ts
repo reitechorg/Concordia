@@ -1,19 +1,19 @@
 import type { WebsocketMessage } from '@concordia/core/types/WebsocketMessage';
 import type { RsaIdentity } from '@concordia/core/schema/rsaIdentitySchema';
+import wsCapacitor from './capacitor/wsPlugin';
+import rsaCapacitor from './capacitor/rsaPlugin';
 
 const OS = window.ws !== undefined ? 'Electron' : 'Capacitor';
 
 export const ws = {
 	closeAll: () => {
-		return OS === 'Electron' ? window.ws.closeAll() : null;
-		// TODO implement
+		return OS === 'Electron' ? window.ws.closeAll() : wsCapacitor.closeAll();
 	},
 	connect: (server: string, token: string) => {
-		return OS === 'Electron' ? window.ws.connect(server, token) : window.Capacitor.Plugins.ws.connect(server, token);
+		return OS === 'Electron' ? window.ws.connect(server, token) : wsCapacitor.connect(server, token);
 	},
 	message: (callback: (msg: WebsocketMessage) => void) => {
-		return OS === 'Electron' ? window.ws.message(callback) : null;
-		// TODO implement
+		return OS === 'Electron' ? window.ws.message(callback) : wsCapacitor.addListener('message', callback);
 	},
 };
 
@@ -25,22 +25,24 @@ export const dl = {
 
 export const rsa = {
 	create: (keyId: string) => {
-		return OS === 'Electron' ? window.rsa.create(keyId) : null;
+		console.log(OS);
+
+		return OS === 'Electron' ? window.rsa.create(keyId) : rsaCapacitor.create({ keyId });
 	},
 	getPublic: (keyId: string) => {
-		return OS === 'Electron' ? window.rsa.getPublic(keyId) : null;
+		return OS === 'Electron' ? window.rsa.getPublic(keyId) : rsaCapacitor.getPublic(keyId);
 	},
 	sign: (payload: string, keyId: string) => {
-		return OS === 'Electron' ? window.rsa.sign(payload, keyId) : null;
+		return OS === 'Electron' ? window.rsa.sign(payload, keyId) : rsaCapacitor.sign(payload, keyId);
 	},
 	delete: (keyId: string) => {
-		return OS === 'Electron' ? window.rsa.delete(keyId) : null;
+		return OS === 'Electron' ? window.rsa.delete(keyId) : rsaCapacitor.delete(keyId);
 	},
 	export: (identities: RsaIdentity[], password: string) => {
-		return OS === 'Electron' ? window.rsa.export(identities, password) : null;
+		return OS === 'Electron' ? window.rsa.export(identities, password) : rsaCapacitor.export(identities, password);
 	},
 	import: (content: string, password: string) => {
-		return OS === 'Electron' ? window.rsa.import(content, password) : null;
+		return OS === 'Electron' ? window.rsa.import(content, password) : rsaCapacitor.import(content, password);
 	},
 };
 

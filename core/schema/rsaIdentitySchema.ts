@@ -10,7 +10,10 @@ export type RsaIdentityUserDefaults = z.infer<typeof rsaIdentityUserDefaultsSche
 export const rsaIdentitySchema = z.object({
 	id: z.string(),
 	user: rsaIdentityUserDefaultsSchema,
-	publicKey: z.string(),
+	publicKeys: z.object({
+		dsaPublic: z.string(),
+		kemPublic: z.string(),
+	}),
 });
 export type RsaIdentity = z.infer<typeof rsaIdentitySchema>;
 

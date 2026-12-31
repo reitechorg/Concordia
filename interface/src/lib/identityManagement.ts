@@ -41,7 +41,7 @@ export function deleteIdentity(identityId: string) {
 	const identities = listIdentities();
 	const newIdentities = identities.filter(identity => identity.id !== identityId);
 	saveIdentities(newIdentities);
-	deleteRsaKeyPair(identityId);
+	void deleteRsaKeyPair(identityId);
 }
 
 export async function createIdentity(defaultUserProperties: RsaIdentityUserDefaults) {
@@ -50,7 +50,7 @@ export async function createIdentity(defaultUserProperties: RsaIdentityUserDefau
 	const identity = {
 		id: identityId,
 		user: defaultUserProperties,
-		publicKey,
+		publicKeys: publicKey,
 	};
 
 	const identities = listIdentities();
