@@ -3,6 +3,11 @@
 
 	import type { Server } from '@concordia/core/schema/serverSchema';
 	import { page } from '$app/state';
+	import { contextMenu } from '../../helpers/contextMenu.svelte';
+	import LeaveIcon from '../icons/LeaveIcon.svelte';
+	import logoutFromServer from '#lib/logoutFromServer.ts';
+	import { useModals } from '../../helpers/modal.svelte';
+	import DeleteModal from '../modals/DeleteModal.svelte';
 
 	type Props = {
 		server: Server;
@@ -13,11 +18,29 @@
 		void goto('/servers/' + server.id);
 	};
 
+	const modals = useModals();
+
 	const isActive = $derived(page.params.serverId === `${server.id}`);
 	const hasNewMessages = false; // TODO
 </script>
 
-<button class="group relative flex h-10 w-10 cursor-pointer" onclick={changeServer}>
+<button
+	class="group relative flex h-10 w-10 cursor-pointer"
+	onclick={changeServer}
+	{@attach contextMenu([
+		{
+			title: 'Leave server',
+			icon: LeaveIcon,
+			dangerous: true,
+			onclick: async () => {
+				const result = await modals.open(DeleteModal, {
+					title: `Leave ${server.name}?`,
+					message: 'You are going to be logged out of this server. Are you sure?',
+				});
+				if (result) void logoutFromServer(server);
+			},
+		},
+	])}>
 	<!-- Message indicator -->
 	<div class="justify-centers absolute top-0 -left-2.5 flex h-full w-1 items-center">
 		<div
