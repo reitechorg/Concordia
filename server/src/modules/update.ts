@@ -38,25 +38,30 @@ const updateHandler = async () => {
 	const response = await fetch(asset.browser_download_url);
 	if (!response.ok) return logError('Failed downloading update, response not ok');
 
-	const outputPath = process.execPath.replace('concordia-server', 'concordia-server-new');
-	const handle = await fs.promises.open(outputPath, 'w');
+	const outputPath = `${process.execPath}-new`;
 
 	try {
-		// eslint-disable-next-line @typescript-eslint/ban-ts-comment
-		//@ts-ignore
-		for await (const chunk of Readable.fromWeb(response.body)) {
-			await handle.write(chunk);
+		const handle = await fs.promises.open(outputPath, 'w');
+		try {
+			// eslint-disable-next-line @typescript-eslint/ban-ts-comment
+			//@ts-ignore
+			for await (const chunk of Readable.fromWeb(response.body)) {
+				// eslint-disable-next-line @typescript-eslint/no-unsafe-argument
+				await handle.writeFile(chunk);
+			}
+			await handle.chmod(0o755); // rwxr-xr-x
+		} finally {
+			await handle.close();
 		}
-	} catch {
-		logError('Failure during download of update file.');
-	} finally {
-		await handle.close();
-		logInfo('Update file downloaded');
+
+		logInfo('[Updater] Update file downloaded');
+		await fs.promises.rename(outputPath, process.execPath); // Replaces the old executable
+	} catch (e) {
+		logError('[Updater] Update failed, keeping current version', e);
+		await fs.promises.rm(outputPath, { force: true });
+		return;
 	}
 
-	// Replace current executable with new executable
-	fs.unlinkSync(process.execPath); // Delete original server
-	fs.renameSync(outputPath, process.execPath); // Replace with new one
 	process.exit(2); // Exit code 2 - Update
 };
 

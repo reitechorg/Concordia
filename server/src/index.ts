@@ -27,12 +27,18 @@ else if (process.env.DEV)
 else if (process.argv.includes('--start-child')) {
 	await import('./start.js');
 } else {
-	const child = spawn(process.execPath, ['--start-child'], {
-		stdio: 'inherit',
-	});
+	const startChild = () => {
+		const child = spawn(process.execPath, ['--start-child'], {
+			stdio: 'inherit',
+		});
 
-	child.on('error', console.error);
-	child.on('exit', code => {
-		logInfo('Child exited:', code);
-	});
+		child.on('error', console.error);
+		child.on('exit', code => {
+			logInfo('Child exited:', code);
+			if (code === 2) return startChild();
+			process.exitCode = code ?? 1;
+		});
+	};
+
+	startChild();
 }
