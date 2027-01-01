@@ -1,8 +1,9 @@
 import type { App, BrowserWindow } from 'electron';
 import { Menu, Tray } from 'electron';
+import { iconPath } from '../utils/icon.js';
 
 export function InitTray(win: BrowserWindow, app: App) {
-	const tray = new Tray('build/icon.png', '5b14e13c-25b3-4c06-b315-ce6aca80c78a');
+	const tray = new Tray(iconPath, '5b14e13c-25b3-4c06-b315-ce6aca80c78a');
 	const contextMenu = Menu.buildFromTemplate([
 		{ label: 'Open concordia', type: 'normal', click: () => ShowWindow(win) },
 		{ type: 'separator' },

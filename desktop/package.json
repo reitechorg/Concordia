@@ -45,6 +45,13 @@
 			"dist/main.js",
 			"dist/preload.js",
 			{
+				"from": "build",
+				"to": "build",
+				"filter": [
+					"icon.png"
+				]
+			},
+			{
 				"from": "dist/modules",
 				"to": "dist/modules",
 				"filter": [

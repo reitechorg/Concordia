@@ -1,4 +1,5 @@
 import { BrowserWindow, Notification } from 'electron';
+import { iconPath } from '../utils/icon.js';
 
 let _win: BrowserWindow | null = null;
 
@@ -10,7 +11,7 @@ export function ShowNotification(title: string, body: string) {
 	new Notification({
 		title,
 		body,
-		icon: '../../build/icon.png',
+		icon: iconPath,
 		subtitle: '123',
 		urgency: 'normal',
 	}).show();
