@@ -61,6 +61,7 @@ tasks:
     check:
         desc: Check the codebase for issues
         cmds:
+            - task: version-check
             - task: format-check
             - task: core:check
             - task: desktop:check
@@ -90,3 +91,12 @@ tasks:
         cmds:
             - task: interface:build
             - task: mobile:sync
+
+    version-sync:
+        desc: Copy versions.json into every package.json
+        cmds:
+            - node scripts/sync-versions.mjs
+
+    version-check:
+        cmds:
+            - node scripts/sync-versions.mjs --check
