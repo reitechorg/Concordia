@@ -1,5 +1,6 @@
 import type { RsaIdentity } from '@concordia/core/schema/rsaIdentitySchema';
 import { contextBridge, ipcRenderer } from 'electron';
+import type { UpdateState } from '@concordia/core/types/UpdateState';
 
 contextBridge.exposeInMainWorld('versions', {
 	node: () => process.versions.node,
@@ -33,10 +34,9 @@ contextBridge.exposeInMainWorld('dl', {
 });
 
 contextBridge.exposeInMainWorld('update', {
-	available: (callback: () => void) => {
-		ipcRenderer.on('update:available', _event => {
-			callback();
-		});
+	getState: () => ipcRenderer.invoke('update:getState'),
+	onState: (callback: (state: UpdateState) => void) => {
+		ipcRenderer.on('update:state', (_event, state: UpdateState) => callback(state));
 	},
 	install: () => ipcRenderer.invoke('update:install'),
 });

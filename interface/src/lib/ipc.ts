@@ -51,15 +51,6 @@ export const rsa = {
 	},
 };
 
-export const update = {
-	available: (callback: () => void) => {
-		return OS === 'Electron' ? window.update.available(callback) : null;
-	},
-	install: () => {
-		return OS === 'Electron' ? window.update.install() : null;
-	},
-};
-
 export const notifications = {
 	notify: (title: string, body: string) => {
 		return OS === 'Electron' ? window.notifications.notify(title, body) : null;

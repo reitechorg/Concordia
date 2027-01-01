@@ -7,12 +7,14 @@
 	import Toast from '../components/toasts/toast.svelte';
 	import { ws } from '#lib/ipc.ts';
 	import GlobalContextProviders from '../components/GlobalContextProviders.svelte';
+	import { initUpdater } from '#lib/updater.svelte.ts';
 	// import { drawer } from '../components/store.svelte';
 
 	void ws.closeAll();
 	initServerListStorage();
 	initDeepLinks();
 	initWebSockets();
+	void initUpdater();
 	onMount(initAppLock);
 
 	const { children }: { children: Snippet } = $props();

@@ -21,6 +21,43 @@
 	width: 100vw;
 }
 
+.fa-spin {
+	animation: fa-spin var(--fa-animation-duration, 2s) linear var(--fa-animation-delay, 0s) var(--fa-animation-iteration-count, infinite)
+		var(--fa-animation-direction, normal);
+}
+
+@keyframes fa-spin {
+	0% {
+		transform: rotate(0deg);
+	}
+	100% {
+		transform: rotate(360deg);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.fa-spin {
+		animation: none;
+	}
+}
+
+.fa-fade {
+	animation: fa-fade var(--fa-animation-duration, 1s) cubic-bezier(0.4, 0, 0.6, 1) var(--fa-animation-delay, 0s)
+		var(--fa-animation-iteration-count, infinite) var(--fa-animation-direction, normal);
+}
+
+@keyframes fa-fade {
+	50% {
+		opacity: var(--fa-fade-opacity, 0.4);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.fa-fade {
+		animation: none;
+	}
+}
+
 /* width */
 ::-webkit-scrollbar {
 	width: 0.5rem;

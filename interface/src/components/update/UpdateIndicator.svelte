@@ -1,46 +1,33 @@
 <script lang="ts">
-	import { installUpdate, updateInfo } from '#lib/updater.svelte.js';
+	import { installUpdate, update } from '#lib/updater.svelte.js';
 	import DownloadIcon from '../icons/DownloadIcon.svelte';
+	import SpinnerIcon from '../icons/SpinnerIcon.svelte';
 
-	function onclick() {
-		if (updateInfo.isAvailable && !updateInfo.isDownloading) {
-			installUpdate();
-		}
-	}
+	const info = $derived(update.current);
 </script>
 
-{#if updateInfo.isAvailable}
+{#if info.status !== 'idle'}
 	<button
-		class="group relative flex h-10 w-10 cursor-pointer flex-col items-center justify-center gap-1 rounded-xl bg-[#2c2c2c] transition-all hover:rounded-lg {updateInfo.isDownloading
-			? ''
-			: 'hover:bg-green-600'}"
-		{onclick}>
-		<div class="h-6 w-6">
-			<DownloadIcon />
-		</div>
-
-		<!-- Probably gonna delete, no longer used, download is done on background, install doesn't have progress-->
-		<!-- {#if updateInfo.isDownloading}
-			<div class="h-0.5 w-8/12 overflow-hidden rounded-full bg-neutral-600">
-				<div
-					class="h-full bg-green-500 transition-all"
-					style="width: {(100 * updateInfo.downloaded) / (updateInfo.totalLength || 1)}%">
+		class="hover:bg-accent relative flex h-10 w-10 cursor-pointer flex-col items-center justify-center gap-1 rounded-xl bg-[#2c2c2c] hover:rounded-lg disabled:cursor-default disabled:bg-[#2c2c2c]"
+		disabled={info.status !== 'available'}
+		title={info.status === 'available' && info.error ? `Update failed: ${info.error}` : `Update to ${info.version}`}
+		onclick={installUpdate}>
+		{#if info.status === 'downloading'}
+			<div class="fa-fade z-10 size-6">
+				<DownloadIcon />
+			</div>
+			<div
+				class="absolute inset-0 flex w-full flex-col items-center justify-center overflow-hidden rounded-lg transition-all duration-200">
+				<div style={`width: ${info.percent}%; height: ${info.percent}%`} class="bg-accent rounded-lg"></div>
+			</div>
+		{:else if info.status === 'installing'}
+			<div class="bg-accent flex size-full flex-col items-center justify-center rounded-xl">
+				<div class="fa-spin size-6">
+					<SpinnerIcon />
 				</div>
 			</div>
+		{:else}
+			<div class="h-6 w-6"><DownloadIcon /></div>
 		{/if}
-
-		<div class="invisible absolute top-1/2 left-10 flex -translate-y-1/2 transform items-center group-hover:visible">
-			<div class="transfrom -mr-2 ml-1.5 h-3 w-3 rotate-45 bg-black"></div>
-			<div class="z-10 rounded-md bg-black px-2 py-1 text-left">
-				<div class="text-sm text-nowrap text-white">
-					{updateInfo.isDownloading ? 'Downloading...' : 'Update available'}
-				</div>
-				<div class="text-xs text-nowrap text-neutral-400">
-					{updateInfo.isDownloading
-						? `${Math.round((100 * updateInfo.downloaded) / (updateInfo.totalLength || 1))}%`
-						: `Version ${updateInfo.newVersion}`}
-				</div>
-			</div>
-		</div> -->
 	</button>
 {/if}

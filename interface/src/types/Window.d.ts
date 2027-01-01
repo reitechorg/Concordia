@@ -1,5 +1,7 @@
 import type { RsaIdentity } from '@concordia/core/schema/rsaIdentitySchema';
+import type { UpdateState } from '@concordia/core/types/UpdateState';
 import type { WebsocketMessage } from '@concordia/core/types/WebsocketMessage';
+
 declare global {
 	interface Window {
 		rsa: {
@@ -22,8 +24,9 @@ declare global {
 		};
 
 		update: {
-			available: (callback: () => void) => void;
-			install: () => boolean;
+			getState: () => Promise<UpdateState>;
+			onState: (callback: (state: UpdateState) => void) => void;
+			install: () => Promise<void>;
 		};
 
 		notifications: {
