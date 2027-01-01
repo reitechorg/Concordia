@@ -4,6 +4,8 @@
 	import StyledButton from '../../../components/core/styledButton.svelte';
 	import EditIcon from '../../../components/icons/EditIcon.svelte';
 	import { serverList } from '../../../components/servers-ui/getServers.svelte';
+	import { pushErrorToast } from '../../../components/store.svelte';
+	import { resizePicture } from '#lib/resizePicture.ts';
 
 	type Props = {
 		identity: RsaIdentity;
@@ -30,26 +32,20 @@
 		}, 1000);
 	};
 
-	function change(
-		event: Event & {
-			currentTarget: EventTarget & HTMLInputElement;
-		},
-		id: string,
-	) {
-		const target = event.target as HTMLInputElement;
-		const files = target.files;
-		if (!files) return;
-		const [file] = files;
+	async function change(event: Event & { currentTarget: HTMLInputElement }, id: string) {
+		const file = event.currentTarget.files?.[0];
 		if (!file) return;
 
-		var fileReader = new FileReader();
-
-		fileReader.onload = fileLoadedEvent => {
-			setIdentityPicture(id, fileLoadedEvent.target!.result as string);
-		};
-		fileReader.readAsDataURL(file);
-
-		window.location.reload();
+		const url = URL.createObjectURL(file);
+		try {
+			setIdentityPicture(id, await resizePicture(url));
+			window.location.reload();
+		} catch (e) {
+			console.error(e);
+			pushErrorToast('Picture update failed', 'Could not read this image');
+		} finally {
+			URL.revokeObjectURL(url);
+		}
 	}
 </script>
 

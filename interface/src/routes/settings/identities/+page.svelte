@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { listIdentities, saveIdentities } from '#lib/identityManagement.js';
+	import { listIdentities, mergeIdentities } from '#lib/identityManagement.js';
 	import { getContext } from 'svelte';
 	import StyledButton from '../../../components/core/styledButton.svelte';
 	import ExportIcon from '../../../components/icons/ExportIcon.svelte';
@@ -75,9 +75,7 @@
 	const importContent = async (content: string) => {
 		scanning = false;
 		try {
-			const result = await rsa.import(content, '751842');
-			const ids = new Set(result.map(i => i.id));
-			saveIdentities([...listIdentities().filter(i => !ids.has(i.id)), ...result]);
+			mergeIdentities(await rsa.import(content, '751842'));
 			identities = listIdentities();
 		} catch (e) {
 			console.error(e);
