@@ -29,3 +29,24 @@ export default async function Authenticate(req: RequestWithUser, res: FastifyRep
 
 	req.user = user;
 }
+
+export async function ValidToken(token: string) {
+	console.log(token);
+
+	if (!token) return false;
+
+	const user = await db.user.findFirst({
+		where: {
+			tokens: {
+				some: { token: token },
+			},
+		},
+		omit: { password: true },
+		include: {
+			roles: { include: { permissions: true } },
+		},
+	});
+
+	if (!user) return false;
+	return true;
+}

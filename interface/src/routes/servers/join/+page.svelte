@@ -141,7 +141,7 @@
 		flex-direction: column;
 		gap: 1rem;
 		border-radius: 1rem;
-		max-width: 90%;
+		max-width: min(90%, 600px);
 		min-width: fit-content;
 		padding: 1.5rem;
 	}

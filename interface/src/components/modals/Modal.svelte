@@ -78,7 +78,7 @@
 	onclose={handleClose}
 	class="{typeClasses[
 		type
-	]} flex-col bg-[#1c1c1c] text-white backdrop:bg-black/50 backdrop:opacity-(--modal-progress,1) backdrop:backdrop-blur-[2px] open:flex">
+	]} flex-col bg-zinc-950 text-white backdrop:bg-black/50 backdrop:opacity-(--modal-progress,1) backdrop:backdrop-blur-[2px] open:flex">
 	{#if header}
 		<div id={titleId} class="shrink-0 grow-0 border-b border-white/10 px-4 py-2">
 			{@render header()}

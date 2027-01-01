@@ -11,6 +11,10 @@
 	import PfpIcon from '../../../components/icons/PfpIcon.svelte';
 	import { sendPfpUpdate } from '#lib/pfp/sendPfpUpdate.js';
 	import type { Component } from 'svelte';
+	import { useModals } from '../../../helpers/modal.svelte';
+	import ServerSettingsModal from '../../../components/server-ui/ServerSettingsModal.svelte';
+	import { activeServer } from '../../../components/store.svelte';
+	import { serverList } from '../../../components/servers-ui/getServers.svelte';
 
 	const { closeServerEdit, server }: { closeServerEdit: () => void; server: Server } = $props();
 
@@ -21,6 +25,8 @@
 		hasPermissions: () => boolean;
 		danger?: boolean;
 	};
+
+	const modals = useModals();
 
 	let actions: action[] = [
 		{
@@ -36,7 +42,9 @@
 			title: 'Server settings',
 			icon: Settings,
 			func: () => {
-				console.log("HAHA you thought I'd finish my code? Silly you");
+				void modals.open(ServerSettingsModal, {
+					title: serverList.servers.find(s => s.id === activeServer.serverId)?.name || 'Server settings',
+				});
 				closeServerEdit();
 			},
 			hasPermissions: () => hasPermission(Permissions.SERVER_UPDATE),

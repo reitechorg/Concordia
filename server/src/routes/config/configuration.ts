@@ -11,8 +11,8 @@ export default async function ApiConfig(req: RequestWithUser, res: FastifyReply)
 	res.send({
 		name: process.env.SERVER_NAME,
 		description: process.env.DESCRIPTION,
-		logEvents: process.env.LOG_EVENTS,
-		open: process.env.OPEN,
+		logEvents: process.env.LOG_EVENTS == 'true' ? true : false,
+		open: process.env.OPEN == 'true' ? true : false,
 		url: process.env.URL,
 		filePath: process.env.FILE_PATH,
 	});
