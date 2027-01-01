@@ -1,5 +1,5 @@
 import { PrismaMariaDb } from '@prisma/adapter-mariadb';
-import { PrismaClient } from '@concordia/core/types/prisma';
+import { PrismaClient } from '@concordia/core/types/Prisma';
 import dotenv from 'dotenv';
 dotenv.config();
 
