@@ -4,19 +4,28 @@ import { logError, logInfo } from '../../../utils/logger.js';
 export let websockets: {
 	server: string;
 	ws: Electron.WebSocket;
+	lastSeen: number;
+	lost: () => void;
 }[] = [];
 
-setInterval(() => {
-	// Heartbeat
-	websockets.forEach(ws => {
-		ws.ws.send('ping');
+const heartbeat = () => {
+	[...websockets].forEach(({ ws, lastSeen, lost }) => {
+		if (Date.now() - lastSeen > 45_000) {
+			lost(); // Don't wait for the close handshake
+			ws.close();
+			return;
+		}
+		ws.send('ping');
 	});
-}, 20 * 1000); // Every 20 seconds
+};
+setInterval(heartbeat, 20_000);
 
 let wsErrors: {
 	server: string;
 	count: number;
 }[] = [];
+
+export const closedByClient = new WeakSet<Electron.WebSocket>();
 
 export default function CreateWebSocket(server: string, win: BrowserWindow, token: string) {
 	if (websockets.some(x => x.server === server)) return;
@@ -33,6 +42,8 @@ export default function CreateWebSocket(server: string, win: BrowserWindow, toke
 		websockets.push({
 			server: server,
 			ws: ws,
+			lastSeen: Date.now(),
+			lost,
 		});
 		wsErrors = wsErrors.filter(errors => errors.server !== server);
 	};
@@ -41,16 +52,21 @@ export default function CreateWebSocket(server: string, win: BrowserWindow, toke
 		logError('WS error');
 	};
 
-	ws.onclose = (event: CloseEvent) => {
+	let handled = false;
+	const lost = () => {
+		if (handled) return;
+		handled = true;
 		logInfo(`WS closed ${server}/ws`);
-		switch (event.code) {
-			case 1006:
-				errorHandle(server, win, token);
-				break;
-		}
+		websockets = websockets.filter(x => x.ws !== ws);
+		if (!closedByClient.has(ws)) errorHandle(server, win, token);
 	};
 
+	ws.onclose = lost;
+
 	ws.onmessage = (msg: { data: string }) => {
+		const entry = websockets.find(x => x.ws === ws);
+		if (entry) entry.lastSeen = Date.now();
+
 		if (msg.data.startsWith('{')) return win.webContents.send('ws:message', JSON.parse(msg.data));
 
 		if (msg.data === 'Hello, world!' || msg.data === 'pong') return;
@@ -72,7 +88,7 @@ function errorHandle(server: string, win: BrowserWindow, token: string) {
 		wsErrors.push(error);
 	}
 
-	let retry = 1000 * error.count;
+	let retry = Math.min(1000 * error.count, 30_000);
 	if (error.count > 5) retry *= 2;
 
 	logError(`${server} failed ${error.count} time${error.count > 0 ? 's' : ''}, retrying in ${retry / 1000}s`);

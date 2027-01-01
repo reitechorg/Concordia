@@ -25,11 +25,10 @@ export function createWebsocket(server: string, token: string) {
 const handleWebsocketMessage = (data: WebsocketMessage) => {
 	try {
 		switch (data.type) {
-			case 'newMessage':
+			case 'newMessage': {
+				const { message, nonce } = data.data;
 				if (activeChannel.channelId === data.data.message.channelId) {
 					logInfo('[WS] Got new message');
-
-					const { message, nonce } = data.data;
 
 					// Already loaded over HTTP
 					if (messages.messages.some(m => m.id === message.id)) return;
@@ -48,16 +47,25 @@ const handleWebsocketMessage = (data: WebsocketMessage) => {
 					}
 
 					pushMessage(message);
+				}
+
+				if (!serverList.servers.find(s => message.authorId === s.identityId)) {
 					notifications.notify(`Message from ${message.author?.name ?? 'Unknown'}`, message.text ?? '---');
 				}
 				break;
-			case 'newAttachment':
-				if (activeChannel.channelId === data.data.message.channelId) {
+			}
+			case 'newAttachment': {
+				const { message } = data.data;
+				if (activeChannel.channelId === message.channelId) {
 					logInfo('[WS] Got new message');
 					pushMessage(data.data.message);
-					notifications.notify(`Message from ${data.data.message.author?.name ?? 'Unknown'}`, data.data.message.text ?? '---');
+				}
+
+				if (!serverList.servers.find(s => message.authorId === s.identityId)) {
+					notifications.notify(`Message from ${message.author?.name ?? 'Unknown'}`, message.text ?? '---');
 				}
 				break;
+			}
 			case 'newChannel':
 				if (activeServer.serverURL === data.serverURL) {
 					logInfo('[WS] Got new channel');

@@ -14,6 +14,7 @@ export default tseslint.config(
 			'interface/.svelte-kit',
 			'interface/src/generated',
 			'server/src/generated',
+			'scripts/*'
 		],
 	},
 

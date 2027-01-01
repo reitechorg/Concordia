@@ -66,3 +66,22 @@ export function setIdentityPicture(identityId: string, newPfp: string) {
 	identities[index].user.profilePictureUrl = newPfp;
 	saveIdentities(identities);
 }
+
+export function mergeIdentities(imported: RsaIdentity[]) {
+	const existing = listIdentities();
+	const importedIds = new Set(imported.map(i => i.id));
+
+	const merged = imported.map(identity => {
+		const local = existing.find(i => i.id === identity.id);
+		return {
+			...identity,
+			user: {
+				...identity.user,
+				// Keep the local picture if the import doesn't include one
+				profilePictureUrl: identity.user.profilePictureUrl ?? local?.user.profilePictureUrl,
+			},
+		};
+	});
+
+	saveIdentities([...existing.filter(i => !importedIds.has(i.id)), ...merged]);
+}

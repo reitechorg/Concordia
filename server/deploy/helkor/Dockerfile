@@ -10,12 +10,17 @@ FROM base AS build
 
 WORKDIR /repo
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+COPY patches ./patches
+COPY core ./core
 COPY server ./server
 
-RUN pnpm deploy --filter concordia-server --frozen-lockfile /app
+RUN pnpm install --frozen-lockfile --filter concordia-server...
 
-WORKDIR /app
-RUN pnpm prisma generate \
+# The Prisma client is generated into core, so core has to be built after it and before deploying
+RUN pnpm --filter concordia-server exec prisma generate --no-hints \
+	&& pnpm --filter @concordia/core build
+
+RUN pnpm deploy --filter concordia-server --frozen-lockfile /app \
 	&& chmod -R a+rX /app
 
 FROM base

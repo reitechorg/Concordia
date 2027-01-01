@@ -7,6 +7,9 @@
 client/dist
 interface/.svelte-kit
 
+core/dist
+core/generated
+
 server/build
 server/files
 server/src/generated

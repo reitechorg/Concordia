@@ -71,6 +71,8 @@ export default async function runHTTPServer() {
 			socket.on('error', (e: Error) => logError('Socket failed', e));
 
 			socket.on('close', code => {
+				const index = connections.indexOf(socket);
+				if (index !== -1) connections.splice(index, 1);
 				if (code === 1001 || code === 1000) return;
 				logWarn('Socket closed', code);
 			});

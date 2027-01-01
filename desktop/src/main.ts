@@ -9,6 +9,7 @@ import { logWarn } from './utils/logger.js';
 import OpenDeeplink from './modules/ipc/deeplink/open.js';
 import { initUpdates } from './modules/updater.js';
 import { InitTray } from './modules/tray.js';
+import { InitNotifications } from './modules/notifications.js';
 
 function spaPathToFilePath(path: string): string {
 	if (path === '' || path === '/') {
@@ -60,8 +61,9 @@ if (!appLock) {
 
 		win = createWindow();
 
-		InitTray(win, app);
 		initUpdates(win);
+		InitTray(win, app);
+		InitNotifications(win);
 	});
 
 	app.on('second-instance', (event, commandLine, _workingDirectory) => {

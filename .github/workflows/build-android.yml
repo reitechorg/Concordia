@@ -19,6 +19,8 @@ jobs:
               with:
                   runtime: node@26
                   install: false
+            - name: Check versions
+              run: node scripts/sync-versions.mjs --check
             - name: Setup task
               uses: go-task/setup-task@v2
             - name: Setup Java
