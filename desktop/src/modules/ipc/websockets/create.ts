@@ -18,6 +18,8 @@ let wsErrors: {
 	count: number;
 }[] = [];
 
+export const closedByClient = new WeakSet<Electron.WebSocket>();
+
 export default function CreateWebSocket(server: string, win: BrowserWindow, token: string) {
 	if (websockets.some(x => x.server === server)) return;
 
@@ -41,13 +43,12 @@ export default function CreateWebSocket(server: string, win: BrowserWindow, toke
 		logError('WS error');
 	};
 
-	ws.onclose = (event: CloseEvent) => {
+	ws.onclose = () => {
 		logInfo(`WS closed ${server}/ws`);
-		switch (event.code) {
-			case 1006:
-				errorHandle(server, win, token);
-				break;
-		}
+		websockets = websockets.filter(x => x.ws !== ws);
+
+		if (closedByClient.has(ws)) return;
+		errorHandle(server, win, token);
 	};
 
 	ws.onmessage = (msg: { data: string }) => {
